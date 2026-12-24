@@ -1,0 +1,9 @@
+{
+  "name": "map-glyph-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time helper that writes the map's glyph files. Not part of the product.",
+  "dependencies": {
+    "fontnik": "^0.7.7"
+  }
+}

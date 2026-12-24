@@ -1,0 +1,14 @@
+Files in this folder are served as static assets for the map.
+
+countries.json
+  Country outlines of Uzbekistan and its neighbours, simplified to two decimals.
+  Source: Natural Earth 1:50m, via the world-atlas package (public domain).
+  Made by docs/design/tools/build_map.mjs and docs/design/tools/export_geojson.mjs.
+
+fonts/
+  Glyph files (signed-distance-field protobufs) for the map labels.
+  Source: Source Serif 4, SIL Open Font License 1.1, see fonts/OFL.txt.
+  Made by web/tools/glyphs, see its README.
+
+Map tiles are not stored here. They come from OpenFreeMap (OpenMapTiles schema, data from
+OpenStreetMap) when VITE_TILES_URL allows it; the attribution is shown on the map.

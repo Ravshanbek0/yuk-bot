@@ -1,5 +1,11 @@
 # The web project is developed on Windows and run in Linux containers and CI.
 # CRLF would break Makefiles and shell scripts, so everything under web/ is LF.
 /web/** text eol=lf
+# Binary assets under web/ must never be line-ending converted: a glyph file that happens to contain
+# the bytes 0D 0A would be silently corrupted by the rule above.
+*.pbf binary
+*.woff2 binary
+*.png binary
+*.ico binary
 /.github/** text eol=lf
 *.sh text eol=lf
