@@ -237,3 +237,173 @@ added in Phase 3 with their own `EXPLAIN` evidence.
 The mutation check behind the tests: switching dedup off failed 6 tests, removing the
 "already ingested" check failed 1, announcing before commit failed 1. The order-independence
 test was passing vacuously with dedup off, so it now asserts that real reposts exist.
+
+## Phase 3: API and live stream (2026-12-24)
+
+### API
+
+- **One error body everywhere:** `{"error": {"code", "message", "details"}}`. It covers
+  validation (`details` has one list of messages per field), throttling (`details` has
+  `retry_after_seconds`, and the `Retry-After` header), unknown URLs, wrong methods and
+  server faults. A catch-all route under `/api/v1/` makes an unknown URL return this JSON
+  even with `DEBUG=True`, where Django would otherwise answer with an HTML page. A 500 never
+  contains exception text.
+- **Unknown query parameters are refused (400), not ignored.** `weight_mn=5` would
+  otherwise return unfiltered results that look like a correct answer.
+- **Throttling:** per client address, counted in the shared cache (Redis), so it holds
+  across processes. Public endpoints 240/min, stream 20/min, health 300/min (`THROTTLE_*`).
+  If the cache is down the limit is skipped (logged), because a broken limiter must not take
+  the demo down. `NUM_PROXIES=0` means `X-Forwarded-For` is ignored, so it cannot be used to
+  dodge the limit (tested); the production Compose file sets 1 behind the proxy (Phase 7).
+- **Pagination is keyset on `(posted_at, id)`**, newest first; the cursor is the last row's
+  pair. Unlike OFFSET it does not slow down on later pages and does not repeat or skip rows
+  when loads arrive between two requests (tested). The response is `{results, next_cursor}`;
+  there is no total count, because counting 100 000 rows on every request buys nothing the
+  map and the statistics do not already show.
+- **`status`:** `active` (default) means `status = 'active' AND expires_at > now`, so the API
+  stays right while the sweeper (every 10 s) is late. `expired` and `all` exist for history.
+  A load the sweeper is late for is, for a few seconds, in `all` only.
+- **A load that does not state a value never matches a filter on it** (weight, price,
+  truck, pickup day). Price filters require `currency`: sums and dollars are never compared.
+  An unknown region slug matches nothing instead of being an error.
+- **Times are UTC with `Z`, decimals are strings.** `posted_from` / `posted_to` are calendar
+  days in Asia/Tashkent. Showing Tashkent time is the frontend's job.
+- **Map (`/loads/map`):** active loads only, one entry per route plus a de-duplicated list of
+  places, so the page draws from one request. Cached 5 s: the same answer for everyone, one
+  new load per 10 to 25 s.
+- **Statistics:** medians (not means), per currency, `sample_size` always shown, `median_price`
+  is `null` below 5 priced loads, loads without a price are in no price figure. Every
+  response says `is_demo`. Overview is cached 15 s, routes 60 s.
+- **Autocomplete (`/locations?q=`)** matches names and aliases at the start of a word, one
+  entry per place, proper names ahead of recorded misspellings (`samar` offers "Samarqand",
+  not the typo "Samarkan"). `%` and `_` are punctuation, not wildcards (tested).
+- Endpoints not built because they are not in this phase: `POST /search/interpret` (Phase 5).
+
+### Live stream
+
+- **One Redis Stream (`lfm:events`, about 2000 entries) is both the channel and the replay
+  log.** The entry id is the SSE event id, so `Last-Event-ID` resume needs no second store.
+- **Events:** `load.created` (the same object `GET /loads` returns), `load.expired`
+  (`{"public_ids": [...]}`, at most 100 per event), `heartbeat` (every 15 s, no id, so it never
+  moves the resume position), `stream.resync`.
+- **Resume:** the `Last-Event-ID` header wins over `?last_event_id=`; a malformed id is a 400.
+  If the client's position is older than the oldest entry kept, or the log is empty, the
+  server sends `stream.resync` (reload the map) instead of silently skipping events. The
+  check is conservative: a client exactly at the trimmed edge also gets a resync, which costs
+  one reload and cannot lose data. Applying an event twice is harmless.
+- **Connections end after 900 s** and the browser reconnects with `Last-Event-ID`; `retry: 3000`.
+  At most 500 at once per process, then 503 `stream_busy` with `Retry-After`.
+- **Cost model:** one async task and one Redis connection per open stream. Fine for a demo
+  and easy to explain; thousands of readers would need one shared reader fanning out in
+  process (`docs/LATER.md`).
+- **Events are published after the transaction commits** (`transaction.on_commit`), so a
+  client is never told about a load it cannot fetch (tested). Publishing never raises: if
+  Redis is down the load is already in PostgreSQL, the stream misses one event, and a client
+  that reconnects is told to resync.
+
+### The demo kept alive
+
+- `ingest.demo_drip` runs every second, but a Redis `add` key with a random 10 to 25 s
+  lifetime lets exactly one release through per window, however many workers run. It uses the
+  same generator and the same ingestion as the history; nothing downstream can tell.
+- A released load lives 1 to 6 hours, so the active count settles near rate x mean lifetime:
+  1/17.5 s x 3.5 h, about 720. That is arithmetic, not a measurement over hours. A backstop
+  (`DEMO_ACTIVE_LIMIT`, 2000) stops releases if anything ever pushes the total past it.
+  Tested: with the limit at 5, forty release windows leave exactly 5 active.
+- `ingest.expire_due` every 10 s expires loads and announces them; `ingest.demo_prune`
+  hourly deletes demo loads older than 90 days, so the table does not grow without end.
+  Beat ticks carry `expires`, so a worker that was down does not replay thousands of stale ticks.
+- **Worker and beat do not reload on code changes** (the backend does): after editing task
+  code run `docker compose -p lfm restart worker beat`.
+
+### Privacy additions
+
+- The mandatory privacy test now also searches every API response, every event on the stream
+  and every log line for the planted phone numbers, handles and names.
+- **Found by a new test of what a visitor types:** Django logs the path of every 4xx
+  request, and uvicorn's access line ends with the query string, which is where a search box
+  text lands. Now `django.request` logs server errors only and a filter cuts the query string
+  from uvicorn's access line (`apps/core/log_filters.py`, `LOGGING` in `base.py`). The path
+  itself is still logged; the frontend never puts free text in a path. The reverse proxy added
+  in Phase 7 must do the same with its own access log.
+
+### Indexes
+
+One new index, `loads_posted_idx` on `(posted_at DESC, id DESC)`, migration `loads/0002`.
+`EXPLAIN (ANALYZE, BUFFERS)` on the real querysets (the code the views run), 104 389 loads,
+median of 7 runs, same statistics before and after (`ANALYZE` in both):
+
+| Query | Without | With | Plan change |
+|---|---|---|---|
+| `/loads?status=all`, first page | 130.3 ms | 0.69 ms | parallel seq scan + sort -> index scan |
+| keyset page 10 000 rows deep (history) | 125.4 ms | 4.44 ms | seq scan + sort -> index scan |
+| `/stats/routes`, 30 days | 42.3 ms | 12.0 ms | seq scan -> bitmap range scan |
+| route history, Tashkent to Samarkand, `status=all` | 18.3 ms | 16.8 ms | unchanged: this index is not what it needs |
+
+Every active-list variant (default, route, region, cargo, truck and weight) runs in 1.1 to 8
+ms with the partial index from Phase 2, so none of them needed another.
+
+**Rejected:** a route index `(origin_id, destination_id, posted_at DESC, id DESC)`. It took
+the route-history query from 18.3 to 9.1 ms, only 2x, on a query already far under the
+target, for 5 MB and a write cost. Reading the plan, Postgres cannot use its ordering through
+the slug join; resolving the slugs to ids first would, at the price of more code.
+
+### Measured (dev machine, Docker Desktop on Windows, 2026-12-24; every figure is rerunnable)
+
+| What | Command | Result |
+|---|---|---|
+| Tests | `make test-backend` | 516 passed in 33.8 s (361 before this phase, 155 new) |
+| Static checks | `make lint-backend` | ruff, ruff format, mypy on 106 files: clean |
+| Schema | `make schema` | validates with `--fail-on-warn`; 8 paths; `make types` regenerates the TypeScript |
+| Stack | `make smoke` | proxy, API, database, Redis, Celery: ok |
+| `GET /loads` p95 | `tools/bench_loads.py` (see `web/README.md`) | **31.6, 31.2, 31.5 ms** in three runs on a freshly built database of 104 831 loads (874 active); p50 about 24 ms, slowest request 72 ms |
+
+The `/loads` benchmark: 600 requests per run over 11 scenarios (default list, route, region,
+cargo, truck and weight, price, history first page, expired only, one route's history, last
+30 days, 100 pages deep in history), one after another, one uvicorn process, `DEBUG=False`,
+no rate limit. Target was p95 under 200 ms: met. The figure moves with how busy the machine
+is, so the other runs are listed too: with the same index but other conditions, 38.1, 37.2
+and 46.7 ms (database of 104 389 loads), and 124.4 ms in the first run, taken right after
+Docker had restarted the containers of every stack on this machine. Without `loads_posted_idx`, on that
+first database and a quiet machine: 92.7 and 92.4 ms, with history pages at 89 to 102 ms; that
+comparison, run back to back and repeated, is the HTTP-level evidence for the index. (In the
+busy first run the same comparison gave 124 ms with and 211 ms without, which would have missed
+the target; that pair is not a controlled comparison.)
+
+Where the time goes: a request to the cheapest DRF endpoint (`/health`) takes 11.6 to 34 ms
+depending on load, a plain Django view 6.4 ms. Opening a new PostgreSQL connection takes about
+17 ms (median in-process, measured while `/health` took 31.6 ms), `SELECT 1` on an open one 0.5 ms,
+a Redis ping 0.4 ms. So at that moment about half of the cheapest request was the connection that
+Django opens and closes per request. Setting
+`CONN_MAX_AGE=60` changed nothing (`/health` 33.9 to 36.7 ms), probably because Django's ASGI
+handler runs each request's sync code in a new thread and a connection belongs to a thread
+(not verified). Django's connection pool (`OPTIONS.pool`, needs `psycopg-pool`) would remove
+it; not adopted, see `docs/LATER.md`.
+
+The mutation check behind the tests: with each of four changes made on purpose, the intended
+test failed. The active filter without `expires_at` failed `test_expired_loads_are_hidden_unless_asked_for`;
+a cursor without the id tie-break failed `test_loads_posted_in_the_same_instant_are_split_by_id_not_lost`;
+resume that ignores `Last-Event-ID` failed `test_reconnecting_with_last_event_id_replays_exactly_what_was_missed`;
+a price threshold of 3 instead of 5 failed `test_too_few_priced_loads_hide_the_price_but_keep_the_count`.
+Four of my tests were wrong at first (a median of seven values taken for six, `%` expected to
+match nothing when it is in fact ignored, `XTRIM` being approximate by default, a response closed
+outside a database test) and were fixed, not loosened.
+
+### An incident, and what is and is not known
+
+While running `EXPLAIN` on the 104 389-row database, a PostgreSQL parallel worker was killed
+by signal 7 (bus error), recovery crashed the same way, and the backend container exited with
+code 135 (SIGBUS). Docker Desktop's engine then failed to start for a while ("wsl-bootstrap,
+exit status 11"; the `docker-desktop` WSL distro was stopped), which also stopped the bot and
+the other Compose stacks on this machine; they came back with `restart: unless-stopped`.
+Data was intact afterwards. At the time `C:` had 0.4 GB free and the machine 7.7 GB of RAM with
+2.2 GB free.
+
+**The cause is not proven.** Containers get a 64 MB `/dev/shm`, and parallel queries use shared
+memory there, which fits the PostgreSQL crash but not the backend container's. Low disk space
+or memory pressure on the WSL VM fits both and is more likely. `compose.yaml` now sets
+`shm_size: 256mb` on the database as hardening. After that the same workload (the ten-query
+`EXPLAIN` script four times, the 600-request benchmark eleven times) ran without a crash, which is
+consistent with the shared memory explanation and does not prove it. `C:` was still at 99%
+(about 1.2 GB free) at the end of the phase: that is a risk on this machine that the code
+cannot fix.
