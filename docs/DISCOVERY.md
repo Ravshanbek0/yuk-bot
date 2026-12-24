@@ -298,7 +298,11 @@ Phases follow the brief. Adjustments I propose:
 
 ---
 
-## 13. Open question that blocks Phase 1
+## 13. Repository layout (resolved)
+
+**Decision (2026-12-24, owner): option B, one repository.** `git init` was run at the root, the bot system was committed unchanged as the baseline, and the three files with a plaintext password or real group names are listed in `.gitignore` so they never enter history. Consequence: the repository must not be made public until those files are cleaned and the ignore lines removed (recorded in `docs/DECISIONS.md`).
+
+The options as they were put to the owner:
 
 **Where does the web project live, and will it be published?**
 

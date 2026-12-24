@@ -3,10 +3,12 @@
 Two separate things share this folder. Do not mix them.
 
 1. **The existing bot system (read-only for this work):** `backend/`, `bot/`, `scraper/`, `frontend/`, `docker-compose.yml`, `START.bat`, `STOP.bat`, `.env`. Read it to learn, never edit, rename, migrate or connect to its database.
-2. **Live Freight Map (new):** a public website with a live map of freight loads across Uzbekistan and natural-language search. **Demo data only.** All new code goes under `web/` (repository layout is awaiting the owner's decision; see `docs/DISCOVERY.md` section 13).
+2. **Live Freight Map (new):** a public website with a live map of freight loads across Uzbekistan and natural-language search. **Demo data only.** All new code goes under `web/`.
 
-Status: Phase 0 done (`docs/DISCOVERY.md`). Phase 1 starts after the owner's review.
-Source of truth for scope and phases: the owner's brief. Source of truth for how the bot works: `docs/DISCOVERY.md` and the code.
+**One git repository holds both** (owner's decision). Never commit `.env`, `*.session`, `db.sqlite3`, or the three bot files listed at the end of `.gitignore` (plaintext password, real group names). The repository must not be made public until those are cleaned.
+
+Status: Phase 0 done. Phase 1 (foundation) built; its `make dev` check under Docker is still to be run by the owner's Docker Desktop (see `docs/DECISIONS.md`).
+Source of truth for scope and phases: the owner's brief. Source of truth for how the bot works: `docs/DISCOVERY.md` and the code. Choices made along the way: `docs/DECISIONS.md`.
 
 ## Hard rules
 
@@ -33,10 +35,15 @@ Existing bot system (reference only):
 
 - **Do not run `docker compose up` in this folder's root casually.** It starts the Telethon scraper and the bot against live Telegram. Starting Docker Desktop alone also restarts them (`restart: unless-stopped`).
 
-Web project (**planned for Phase 1, none of these exist yet**):
+Web project, run from `web/` (`make help` lists everything; recipes work in cmd, PowerShell and sh):
 
-- `make dev` start everything; `make seed` build the deterministic demo dataset; `make reset-demo` restore it in one step
-- `make test`, `make lint`, `make types` (regenerate API types), `make eval` (AI evaluation; paid, ask first)
+- `make dev` build and start the stack in the foreground; `make up` detached; `make down`; `make clean` (also deletes the DB volume); `make logs`; `make ps`
+- `make smoke` proves proxy, API, database, Redis and Celery are wired together
+- `make test`, `make lint`, `make format`
+- `make schema` / `make types` regenerate `web/openapi/schema.yaml` and `web/frontend/src/lib/api/schema.d.ts`. Commit both whenever the API changes; CI fails if they are stale.
+- Not built yet: `make seed`, `make reset-demo` (Phase 2), `make eval` (Phase 5; paid, ask first)
+
+Without Docker, the same checks run natively: backend in `web/backend` with `.venv\Scripts\ruff`, `mypy`, `pytest` (needs a PostgreSQL via `DATABASE_URL`), frontend in `web/frontend` with `npm run lint | typecheck | format:check | test | build`.
 
 ## Conventions for the new code
 
@@ -50,6 +57,6 @@ Web project (**planned for Phase 1, none of these exist yet**):
 
 ## Environment notes (Windows)
 
-- Shells: PowerShell and Git Bash. `make` is not installed yet (Phase 1 installs GNU Make with `winget`).
+- Shells: PowerShell and Git Bash. GNU Make 4.4.1 is installed (winget); a shell opened before the install may need a restart to see it. `sh` is not on the PowerShell PATH, so keep Makefile recipes portable.
 - Ports already in use on this machine: 3000 and 8000 (bot stack, when running), 5173 (a Node dev server), 5432 (a native PostgreSQL service; never connect to it). The web stack uses its own Compose project name `lfm` and other host ports: API 8100, frontend 5180, PostgreSQL 5440, Redis 6380.
 - Python 3.12, Node 22, Docker 29 (daemon may be off).
