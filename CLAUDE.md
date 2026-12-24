@@ -7,7 +7,7 @@ Two separate things share this folder. Do not mix them.
 
 **One git repository holds both** (owner's decision). Never commit `.env`, `*.session`, `db.sqlite3`, or the three bot files listed at the end of `.gitignore` (plaintext password, real group names). The repository must not be made public until those are cleaned.
 
-Status: Phase 0 done. Phase 1 (foundation) built and verified under Docker (`make up`, `make smoke`, `make test`, `make lint`, `make types` all pass; see `docs/DECISIONS.md`). Waiting for the owner's review before Phase 2.
+Status: Phase 0 done. Phase 1 (foundation) built and verified under Docker. Phase 2 (data: models, location seed, `LoadSource`, `DemoSource`, ingestion, privacy filter, demo generator) built and verified under Docker: `make seed`, `make reset-demo`, `make test` (361 tests), `make lint` pass; see `docs/DECISIONS.md`. Waiting for the owner's review before Phase 3.
 Source of truth for scope and phases: the owner's brief. Source of truth for how the bot works: `docs/DISCOVERY.md` and the code. Choices made along the way: `docs/DECISIONS.md`.
 
 ## Hard rules
@@ -23,7 +23,7 @@ Source of truth for scope and phases: the owner's brief. Source of truth for how
 ## Working agreements
 
 - Talk to the owner in **Uzbek**. Code, comments, commits and docs are in **English**.
-- One phase at a time. At the end of each phase report: what works, how to check it, what was measured, what is unfinished or uncertain. Then add the three questions an interviewer would most likely ask, with short answers. Then stop and wait.
+- One phase at a time. At the end of each phase report briefly: what works, how to check it, what was measured, what is unfinished or uncertain. The owner withdrew the interview-questions part of the report. Then stop and wait.
 - Run the code before saying it works. If something fails, show the failure. Never weaken or skip a test to make it pass.
 - Small decisions: choose, record in `docs/DECISIONS.md`, continue. Ask before anything destructive, paid (for example real OpenAI calls for `make eval`) or that touches the bot.
 - Prefer the simple solution. The owner must be able to explain every part in an interview.
@@ -41,7 +41,8 @@ Web project, run from `web/` (`make help` lists everything; recipes work in cmd,
 - `make smoke` proves proxy, API, database, Redis and Celery are wired together
 - `make test`, `make lint`, `make format`
 - `make schema` / `make types` regenerate `web/openapi/schema.yaml` and `web/frontend/src/lib/api/schema.d.ts`. Commit both whenever the API changes; CI fails if they are stale.
-- Not built yet: `make seed`, `make reset-demo` (Phase 2), `make eval` (Phase 5; paid, ask first)
+- `make seed` fills the database with the demo dataset (does nothing if it is already filled); `make reset-demo` deletes the demo loads and rebuilds them around the current time
+- Not built yet: `make eval` (Phase 5; paid, ask first)
 
 Without Docker, the same checks run natively: backend in `web/backend` with `.venv\Scripts\ruff`, `mypy`, `pytest` (needs a PostgreSQL via `DATABASE_URL`), frontend in `web/frontend` with `npm run lint | typecheck | format:check | test | build`.
 

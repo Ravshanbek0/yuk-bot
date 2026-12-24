@@ -106,3 +106,134 @@ Measured on the dev machine (Docker Desktop, base images already pulled): `make 
 clean state (no containers, no volumes) took 35 s and ended with every service healthy; a
 second start after `make down` took 23 s and did not reinstall `node_modules`. The first
 run that pulled the images was not timed.
+
+## Phase 2: data (2026-12-24)
+
+### Data model
+
+- **The web database has no free-text column.** Places are foreign keys to `Location`;
+  cargo and truck are controlled codes (`CargoType`, `TruckType`); the only strings left
+  are codes, an opaque `source_ref` and a hash. A phone number, a handle or a name has
+  nowhere to be stored, so privacy does not depend on a filter being perfect. Unknown cargo
+  becomes `other`; an unknown truck stays `NULL` (never guessed). A test lists the text
+  columns of `Load` and fails if one is added.
+- **Missing is `NULL`.** Weight, volume, price, currency, truck, pickup date and
+  confidence are nullable; money and weight are `Decimal`. Database constraints reject a
+  non-positive weight or price, a price without a currency, an expiry before the post, a
+  route from a place to itself, and coordinates off the planet.
+- **A load without a destination is rejected.** The product is a map of routes. Rejections
+  are counted by reason (`unknown_origin`, `missing_destination`, `unknown_destination`,
+  `same_place`, `posted_in_future`) and reported, never silently dropped.
+- **`public_id` is derived from `(source, source_ref)`** (UUID v5), so reseeding gives the
+  same URLs. `source_ref` for demo data is `sha256("demo|seed|index|variant")`; for any
+  real source it would be an HMAC with a server secret.
+- **`expires_at` defaults to `posted_at + 48 h`**, which is how long the existing bot keeps
+  a listing active. Status is `active` if that moment is in the future, else `expired`.
+- **Pydantic 2 for the validated source type.** `SourceLoad` is frozen, rejects unknown
+  fields and bounds every number. `raw_text` and `contact` exist on it only so that a source
+  can hand them over and the privacy tests can prove they are dropped; they are hidden from
+  `repr` and from `model_dump`.
+
+### Places
+
+- **Coordinates and IDs come from GeoNames (CC BY 4.0)**, read with `geonamescache 3.0.2`
+  by `web/tools/build_locations.py`, a one-off tool that writes
+  `apps/geo/data/locations.json`. Attribution is in the file's `meta` block and in the README.
+  The tool is deterministic (re-running it gave a byte-identical file, checked by hash).
+- **Names and aliases are typed by hand**, not scraped. 25 of the Russian names were *not*
+  found among GeoNames alternate names, so they are unconfirmed by that source (the builder
+  prints them on every run). They are common spellings, but nobody has verified them
+  against an authority.
+- **99 places and 658 aliases:** 14 regional centres, 58 district towns, 27 foreign
+  destinations; Uzbek Latin and Cyrillic, Russian, English, variants, misspellings, and
+  region-level names ("Farg'ona viloyati").
+- **Region-level names point at the regional centre.** The bot's prompt turns districts into
+  regions, so real data would be region-level anyway. Jalal-Abad is not included. Nurafshon
+  is GeoNames' "Tŭytepa" (ID 1512524).
+- **The resolver is conservative.** Exact alias or the longest alias in the text (up to three
+  words); a town beats a region named beside it; two different places in one text means
+  "ambiguous" and the load is rejected. Uzbek suffixes ("Toshkentdan") are *not* guessed,
+  because a wrong place on the map is worse than a rejected load. The generated data uses
+  plain names in the structured fields, so none of this costs demo data anything: 0 rows
+  were rejected in a full seed.
+
+### Ingestion
+
+- **Fingerprint v1** = SHA-256 of `v1 | origin id | destination id | cargo code | weight
+  rounded to 0.1 t (or "-") | truck code (or "-")`. **No phone**, because the bot's
+  `listing_key` is a hash of nine digits and can be brute-forced. Cost: two different
+  shippers posting the same route, cargo, weight and truck inside the window are merged.
+- **De-duplication window: 48 h on `posted_at`, anchored at the first post.** A repost
+  raises `repost_count` on that load. It does not slide: with posts at 0 h, 30 h and 60 h,
+  the third is a new load (tested). The bot measures the window on `created_at`, so a
+  backlog import makes old posts look new; this does not.
+- **Atomic and ordered.** Each batch runs in one transaction behind
+  `pg_advisory_xact_lock` (one global key, so two ingesters cannot both decide "new"), and
+  `UNIQUE(source, source_ref)` is the backstop. Within a batch, records are processed in
+  `(posted_at, source_ref)` order, so the result does not depend on arrival order. Across
+  batches the earliest post to arrive becomes the canonical load, so feed records roughly
+  in time order (the generator does). Batches are 1000 records; bulk queries replace
+  per-record ones.
+- **Events after commit.** `on_created` is registered with `transaction.on_commit`; a test
+  shows it is not called before the commit and not called at all when nothing was created.
+- **`redact()` runs on place, cargo and truck text before lookup.** Honest note: today this
+  has no visible effect on what is stored (the resolver ignores unknown words and nothing
+  keeps the text), so no test can fail because of it. It stays as a cheap second layer and
+  as the tool the privacy tests use.
+- **A privacy bug found by a test:** the phone pattern let a line break count as a
+  separator, so digits on separate lines joined into one run of more than 15 digits; the
+  match stopped short and left the last two digits of a real phone number in the output
+  (`[phone]-67`). Line breaks are no longer separators; `test_numbers_on_lines_above_a_phone_do_not_swallow_part_of_it`
+  covers it.
+
+### Demo data
+
+- **Deterministic generator, no database.** The same seed and the same `now` give the same
+  posts in the same order; `make reset-demo` with a fixed `--now` rebuilds an identical
+  dataset (tested). Times are relative to `now`.
+- **Shape.** Hubs pull harder than their size alone (`weight ** 1.7`); with exponent 1.0
+  the ten busiest domestic corridors would carry 4.6% of domestic volume, with 1.7 they
+  carry 16.6% (computed from the pair weights). Weekday factors Mon 1.10, Tue 1.15, Wed
+  1.15, Thu 1.10, Fri 0.95, Sat 0.70, Sun 0.50 and a Tashkent-time hourly curve. 12% of
+  loads involve a foreign place; 12% of loads are posted again once or twice, 15 minutes to
+  10 hours later, with a different phone, name and wording, so de-duplication has real work.
+- **Fake personal data on purpose.** Phones use operator code `00`, which should not be a
+  live mobile code (not checked against the regulator's numbering plan), in seven layouts; names say "Namuna", "Test", "Demo", "Sinov" or "Тест", "Демо",
+  "Образец", "Пример"; handles start `@namuna_yuk_`. Tests rely on all three facts.
+- **Messages exist only to be parsed.** They are written from the structured facts, in Uzbek
+  Latin (50%), Russian (30%) and Uzbek Cyrillic (20%), with shouting, emoji and mixed
+  separators, and are dropped by ingestion. Their numbers are demo values, not statistics.
+- **`make seed` does nothing if demo data exists** (the dataset is built around "now", so a
+  second build would add an overlapping history). `make reset-demo` deletes the demo loads
+  and rebuilds around the current time.
+- **Deferred to Phase 3:** the scheduled task that releases a new load every 10 to 25
+  seconds and expires old ones. It belongs with the live stream, which is its only consumer.
+  Until then the active count falls as the seeded loads reach their expiry.
+
+### Measured (dev machine, Docker Desktop, 2026-12-24; rerun the command to reproduce)
+
+| What | Command | Result |
+|---|---|---|
+| Seed size | `make reset-demo` | 39 207 posts read, 34 070 loads created, 5 137 reposts folded, 0 rejected, 765 active (the active count shifts with the hour it is run) |
+| Seed time | same | 11.5 s inside the container (the command prints it) |
+| Re-seed | `make seed` | does nothing, 4 s wall |
+| Busy vs quiet corridors | ORM count over `Load` | 4 075 corridors; the 10 busiest hold 14.8% of loads, the 50 busiest 35.1%; 2 723 corridors have 3 loads or fewer |
+| Tests | `make test-backend` | 361 passed in 13.5 s (the first 15 are Phase 1) |
+| Static checks | `make lint-backend` | ruff, ruff format, mypy on 68 files: clean |
+
+Index evidence (`EXPLAIN (ANALYZE, BUFFERS)` on the 34 070-row table, median of nine runs,
+the same query with index scans disabled for comparison):
+
+| Query | Index | With | Without |
+|---|---|---|---|
+| De-duplication lookup, 50 fingerprints inside a time range | `loads_fingerprint_posted_idx` (bitmap scan) | 0.288 ms, 346 buffers | 5.038 ms, 1262 buffers (about 17x) |
+| Expiry sweep: active loads past their time | `loads_active_expires_idx`, partial, 48 kB (index scan) | 0.053 ms, 26 buffers | 3.367 ms, 1262 buffers (about 64x) |
+
+At this size every query is fast either way; the figures show the planner uses the indexes
+and how the gap scales, not that the site would be slow without them. The fingerprint
+index is the large one (9.8 MB of the table's indexes). Indexes for the API's filters are
+added in Phase 3 with their own `EXPLAIN` evidence.
+
+The mutation check behind the tests: switching dedup off failed 6 tests, removing the
+"already ingested" check failed 1, announcing before commit failed 1. The order-independence
+test was passing vacuously with dedup off, so it now asserts that real reposts exist.
