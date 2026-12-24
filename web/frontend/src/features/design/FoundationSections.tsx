@@ -27,24 +27,24 @@ import { Section, Spec } from "./Specimen";
 export function PrinciplesSection() {
   const rules: readonly (readonly [string, string])[] = [
     [
-      "Paper, not glass",
-      "Warm paper, ink and one stamp colour. No gradients, no blur, no glowing shapes.",
+      "Calm, not loud",
+      "A cool grey page, white cards, slate ink and one teal accent. No gradients, no blur, no glowing shapes.",
     ],
     [
       "One accent, one meaning",
-      "The stamp colour marks what is live and what you can act on. It never decorates, so when it appears it means something.",
+      "The accent colour marks what is live and what you can act on. It never decorates, so when it appears it means something.",
     ],
     [
-      "Borders over shadows",
-      "Structure is a ruled line. Only a layer that floats above the page (a toast, a popover) casts a shadow.",
+      "Hairlines over shadows",
+      "A resting card has a one-pixel line and the faintest shadow. Only a layer that floats above the page (a toast, a popover, the map controls) casts a real one.",
     ],
     [
-      "Typewritten facts",
-      "Numbers are set in a monospaced face with fixed-width figures, so a list of weights and prices lines up and never jumps.",
+      "Figures that stay put",
+      "Numbers use fixed-width figures, so a list of weights and prices lines up and a changing count never moves its neighbours.",
     ],
     [
-      "A load is a document",
-      "Each load reads like the waybill that travels with the cargo: serial, route line, facts, perforation, stub. The same route line is drawn on the map, so a card and its route are one object.",
+      "The list leads, the map helps",
+      "A driver reads the list. The map stays quiet until a load is opened, then it shows where that one load goes: both ends named, the line in the accent colour. The same hollow-to-solid line is on the card and on the map.",
     ],
     [
       "State is never colour alone",
@@ -55,7 +55,7 @@ export function PrinciplesSection() {
     <Section
       id="principles"
       title="Principles"
-      lead="Direction B, “Waybill”, chosen from three directions (docs/design). Six rules that every token and component follows."
+      lead="A calm, modern interface: list first, map second. Six rules that every token and component follows."
     >
       <ul className="ds-principles">
         {rules.map(([name, text]) => (
@@ -70,9 +70,9 @@ export function PrinciplesSection() {
 }
 
 const colorGroups: readonly (readonly [string, readonly ColorName[]])[] = [
-  ["Surfaces and text", ["paper", "sheet", "ink", "ink2", "ink3"]],
+  ["Surfaces and text", ["canvas", "surface", "ink", "ink2", "ink3"]],
   ["Lines", ["rule", "rule2", "edge"]],
-  ["Accent: live and primary action", ["stamp", "stampFg", "stampSoft"]],
+  ["Accent: live and primary action", ["accent", "accentFg", "accentSoft"]],
   ["State", ["ok", "okSoft", "warn", "warnSoft", "danger", "dangerSoft"]],
   [
     "Map",
@@ -96,7 +96,7 @@ export function ColourSection() {
     <Section
       id="colour"
       title="Colour"
-      lead="Light and dark are two palettes built separately, not one inverted: dark surfaces get lighter as they rise, and the stamp is brightened to keep its contrast on a dark ground. Every value below comes from src/design/tokens.ts, the same file the CSS and the map style are generated from."
+      lead="Light and dark are two palettes built separately, not one inverted: dark surfaces get lighter as they rise, and the accent is brightened to keep its contrast on a dark ground. Every value below comes from src/design/tokens.ts, the same file the CSS and the map style are generated from."
     >
       {colorGroups.map(([group, names]) => (
         <Spec key={group} title={group}>
@@ -191,7 +191,7 @@ export function TypeSection() {
     <Section
       id="type"
       title="Type"
-      lead="Two self-hosted families. Source Serif 4 sets the interface and the place names; Source Code Pro sets facts and figures, the way a typewriter fills in a form. Both cover Uzbek Latin, Uzbek Cyrillic and Russian (checked glyph by glyph, see docs/DECISIONS.md)."
+      lead="One self-hosted family. Onest is a variable sans with tabular figures; it sets the interface, the figures and the map labels. It covers Uzbek Latin, Uzbek Cyrillic and Russian (checked glyph by glyph, see docs/DECISIONS.md)."
     >
       <Spec
         title="Scale"
@@ -269,7 +269,7 @@ export function TypeSection() {
               <span>20,25</span>
               <span>3 300 000</span>
             </span>
-            <p className="ds-caption">tabular figures, mono</p>
+            <p className="ds-caption">tabular figures</p>
           </div>
         </div>
       </Spec>
@@ -303,7 +303,7 @@ export function ScalesSection() {
 
       <Spec
         title="Radius, border, elevation"
-        note="Waybills are paper, so corners are barely rounded: nothing is larger than 4 px except a dot. Structure is carried by lines; only a floating layer gets a shadow."
+        note="Soft, not round: a control is 6 px, a card 10 px, a sheet or dialog 14 px; only a dot is a circle. Structure is carried by hairlines; only a floating layer gets a real shadow."
       >
         <div className="ds-states">
           {Object.entries(radius).map(([name, value]) => (

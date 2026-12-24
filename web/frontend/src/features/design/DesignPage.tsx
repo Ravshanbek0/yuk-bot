@@ -4,12 +4,12 @@ import { useTheme } from "../../design/ThemeProvider";
 import { useI18n } from "../../i18n/I18nProvider";
 import { languages, type Lang } from "../../i18n/translate";
 import { IconButton } from "../../ui/Button";
-import { Banner, Stamp } from "../../ui/Feedback";
+import { Badge, Banner } from "../../ui/Feedback";
 import { Segmented } from "../../ui/Segmented";
 import { ControlsSection } from "./ControlSections";
 import { FeedbackSection } from "./FeedbackSection";
 import { ColourSection, PrinciplesSection, ScalesSection, TypeSection } from "./FoundationSections";
-import { WaybillSection } from "./LoadSections";
+import { LoadCardSection } from "./LoadSections";
 import { MapSection, StressSection } from "./MapAndStressSections";
 
 const sections = [
@@ -19,7 +19,7 @@ const sections = [
   ["scales", "Space and motion"],
   ["controls", "Controls"],
   ["feedback", "Feedback"],
-  ["waybill", "Waybill"],
+  ["load-card", "Load card"],
   ["map", "Map"],
   ["stress", "Stress tests"],
 ] as const;
@@ -61,16 +61,16 @@ export function DesignPage() {
             label={theme === "dark" ? t("theme.toLight") : t("theme.toDark")}
             onClick={toggle}
           />
-          <Stamp size="sm" tone="ink">
+          <Badge size="sm" tone="ink">
             {t("badge.demo")}
-          </Stamp>
+          </Badge>
         </div>
       </div>
 
       <main>
         <header className="ds-hero">
-          <span className="ui-label">Design system · direction B</span>
-          <h1>Waybill</h1>
+          <span className="ui-label">Design system</span>
+          <h1>Design system</h1>
           <p>
             Tokens, components and map styles of the Live Freight Map. Every component is shown in
             every state it can be in; the page is also the reference the interface is built from.
@@ -88,7 +88,7 @@ export function DesignPage() {
         <ScalesSection />
         <ControlsSection />
         <FeedbackSection />
-        <WaybillSection />
+        <LoadCardSection />
         <MapSection />
         <StressSection />
       </main>

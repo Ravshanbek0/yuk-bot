@@ -24,14 +24,14 @@ describe("palettes", () => {
   });
 
   it("builds dark separately: the page is dark and the text is light", () => {
-    expect(contrast(palettes.dark.ink, palettes.dark.paper)).toBeGreaterThan(10);
-    expect(palettes.dark.paper).not.toBe(palettes.light.paper);
-    // Surfaces get lighter as they rise: the sheet is lighter than the page in dark, the reverse in light.
-    expect(contrast(palettes.dark.sheet, "#000000")).toBeGreaterThan(
-      contrast(palettes.dark.paper, "#000000"),
+    expect(contrast(palettes.dark.ink, palettes.dark.canvas)).toBeGreaterThan(10);
+    expect(palettes.dark.canvas).not.toBe(palettes.light.canvas);
+    // Surfaces get lighter as they rise: the card is lighter than the page in dark, the reverse in light.
+    expect(contrast(palettes.dark.surface, "#000000")).toBeGreaterThan(
+      contrast(palettes.dark.canvas, "#000000"),
     );
-    expect(contrast(palettes.light.sheet, "#000000")).toBeGreaterThan(
-      contrast(palettes.light.paper, "#000000"),
+    expect(contrast(palettes.light.surface, "#000000")).toBeGreaterThan(
+      contrast(palettes.light.canvas, "#000000"),
     );
   });
 });

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { Load, LocationRef } from "../../lib/domain";
-import { WaybillCard, WaybillSkeleton } from "../loads/WaybillCard";
+import { LoadCard, LoadSkeleton } from "../loads/LoadCard";
 import { Section, Spec, States } from "./Specimen";
 import { fixtures } from "./fixtures";
 
@@ -64,18 +64,18 @@ const variants = {
   },
 };
 
-export function WaybillSection() {
+export function LoadCardSection() {
   const [selected, setSelected] = useState<string | null>(fixtures.loads[1]?.public_id ?? null);
   const none = () => undefined;
-  const card = (load: Load, props: Partial<Parameters<typeof WaybillCard>[0]> = {}) => (
-    <WaybillCard load={load} now={NOW} onSelect={none} {...props} />
+  const card = (load: Load, props: Partial<Parameters<typeof LoadCard>[0]> = {}) => (
+    <LoadCard load={load} now={NOW} onSelect={none} {...props} />
   );
 
   return (
     <Section
-      id="waybill"
-      title="The waybill"
-      lead="The signature component. A load is drawn as the paper that travels with the cargo: a serial in the corner, origin and destination joined by a ruled route line (hollow dot where the cargo starts, solid where it ends), the facts typed in, and, once opened, a perforation and a stub with the price. The same route line is drawn on the map."
+      id="load-card"
+      title="The load card"
+      lead="The component the product is made of. Three beats: where the load goes (origin and destination joined by a line, hollow dot where the cargo starts, solid where it ends), what it is (cargo, weight, truck as quiet chips), what it pays (right, bold). Opened, the card shows every field and the contact action in place. The same line is drawn on the map."
     >
       <Spec
         title="States"
@@ -88,7 +88,7 @@ export function WaybillSection() {
             ["focus", card(variants.full, { force: "focus" }), "wide"],
             ["selected: open", card(variants.full, { selected: true }), "wide"],
             ["fresh: just arrived", card(variants.full, { fresh: true }), "wide"],
-            ["skeleton", <WaybillSkeleton />, "wide"],
+            ["skeleton", <LoadSkeleton />, "wide"],
           ]}
         />
       </Spec>
@@ -123,7 +123,7 @@ export function WaybillSection() {
       >
         <div className="ds-list" role="listbox" aria-label="Loads">
           {fixtures.loads.slice(0, 6).map((load, index) => (
-            <WaybillCard
+            <LoadCard
               key={load.public_id}
               load={load}
               now={NOW}
@@ -143,8 +143,8 @@ export function WaybillSection() {
 function LongPair() {
   return (
     <div className="ds-list">
-      <WaybillCard load={variants.long} now={NOW} onSelect={() => undefined} />
-      <WaybillCard load={variants.long} now={NOW} selected onSelect={() => undefined} />
+      <LoadCard load={variants.long} now={NOW} onSelect={() => undefined} />
+      <LoadCard load={variants.long} now={NOW} selected onSelect={() => undefined} />
     </div>
   );
 }

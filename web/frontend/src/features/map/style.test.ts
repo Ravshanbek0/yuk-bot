@@ -7,7 +7,16 @@ import { describe, expect, it } from "vitest";
 
 import { colorNames, palettes, themeNames } from "../../design/tokens";
 import { languages } from "../../i18n/translate";
-import { FONTS, LAYERS, SOURCES, OPENFREEMAP_URL, buildMapStyle, withAlpha } from "./style";
+import {
+  FONTS,
+  LAYERS,
+  MINOR_PLACES_ZOOM,
+  SOURCES,
+  OPENFREEMAP_URL,
+  buildMapStyle,
+  placeFilters,
+  withAlpha,
+} from "./style";
 
 const publicDir = fileURLToPath(new URL("../../../public/map/", import.meta.url));
 
@@ -56,7 +65,7 @@ describe("buildMapStyle", () => {
       for (const name of colorNames) {
         const hex = palettes[theme][name];
         allowed.add(hex);
-        for (const alpha of [0.28, 0.45, 0.5, 1]) allowed.add(withAlpha(hex, alpha));
+        for (const alpha of [0.35, 0.45, 0.5, 1]) allowed.add(withAlpha(hex, alpha));
       }
       const text = JSON.stringify(
         buildMapStyle({ theme, lang: "en", tilesUrl: OPENFREEMAP_URL }).layers,
@@ -94,7 +103,7 @@ describe("glyphs", () => {
     for (const theme of themeNames) {
       const style = buildMapStyle({ theme, lang: "uz", tilesUrl: OPENFREEMAP_URL });
       const named = new Set(
-        [...JSON.stringify(style.layers).matchAll(/Source Serif 4 [A-Za-z]+/g)].map((m) => m[0]),
+        [...JSON.stringify(style.layers).matchAll(/Onest [A-Za-z]+/g)].map((m) => m[0]),
       );
       expect(named.size).toBeGreaterThan(0);
       for (const name of named) expect(stacks, name).toContain(name);
@@ -136,5 +145,36 @@ describe("bundled outline", () => {
     expect(countries.features.filter((f) => f.properties.uz).map((f) => f.properties.code)).toEqual(
       ["UZ"],
     );
+  });
+});
+
+describe("places", () => {
+  const layer = (style: ReturnType<typeof buildMapStyle>, id: string) =>
+    style.layers.find((item) => item.id === id);
+
+  it("always draws regional centres and draws the smaller places only when zoomed in", () => {
+    const style = buildMapStyle({ theme: "light", lang: "uz" });
+    expect(layer(style, LAYERS.placeLabels)).not.toHaveProperty("minzoom", MINOR_PLACES_ZOOM);
+    expect(layer(style, `${LAYERS.placeLabels}-minor`)).toMatchObject({
+      minzoom: MINOR_PLACES_ZOOM,
+    });
+    expect(layer(style, `${LAYERS.placeDots}-minor`)).toMatchObject({ minzoom: MINOR_PLACES_ZOOM });
+  });
+
+  it("steps the ends of the open route aside, so they are not named twice", () => {
+    const none = JSON.stringify(placeFilters([]));
+    const some = JSON.stringify(placeFilters(["tashkent", "samarkand"]));
+    expect(none).toContain('["literal",[]]');
+    expect(some).toContain('["literal",["tashkent","samarkand"]]');
+    expect(placeFilters(["a"]).centres[0]).toBe("all");
+    expect(placeFilters(["a"]).minor[0]).toBe("all");
+  });
+
+  it("names the two ends of the open route in a layer of their own", () => {
+    const style = buildMapStyle({ theme: "dark", lang: "en" });
+    expect(layer(style, LAYERS.endLabels)).toMatchObject({
+      type: "symbol",
+      source: SOURCES.ends,
+    });
   });
 });

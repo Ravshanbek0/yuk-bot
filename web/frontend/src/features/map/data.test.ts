@@ -84,12 +84,13 @@ describe("placesGeoJson", () => {
 
 describe("endsGeoJson", () => {
   it("is empty without a selected route", () => {
-    expect(endsGeoJson(null, places).features).toEqual([]);
+    expect(endsGeoJson(null, places, "en").features).toEqual([]);
   });
 
   it("marks the origin and the destination", () => {
-    const ends = endsGeoJson({ origin: "tashkent", destination: "samarkand" }, places);
+    const ends = endsGeoJson({ origin: "tashkent", destination: "samarkand" }, places, "en");
     expect(ends.features.map((f) => f.properties.role)).toEqual(["origin", "destination"]);
+    expect(ends.features.map((f) => f.properties.name)).toEqual(["tashkent-en", "samarkand-en"]);
     expect(ends.features[1]?.geometry.coordinates).toEqual([66.96, 39.65]);
   });
 });

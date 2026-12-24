@@ -7,7 +7,7 @@ countries.json
 
 fonts/
   Glyph files (signed-distance-field protobufs) for the map labels.
-  Source: Source Serif 4, SIL Open Font License 1.1, see fonts/OFL.txt.
+  Source: Onest, SIL Open Font License 1.1, see fonts/OFL.txt.
   Made by web/tools/glyphs, see its README.
 
 Map tiles are not stored here. They come from OpenFreeMap (OpenMapTiles schema, data from

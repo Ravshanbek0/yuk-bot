@@ -1,13 +1,14 @@
 // The map's look, once per theme. A style is plain data: no network, no map instance, so it is
-// tested without a browser. Every colour comes from the design tokens (map* and the ink, sheet
-// and stamp colours); nothing here is a default tile style with a new colour.
+// tested without a browser. Every colour comes from the design tokens (map* and the ink, surface
+// and accent colours); nothing here is a default tile style with a new colour.
 //
 // What is drawn, bottom to top:
 //   land and sea from a bundled outline of Central Asia (always available, even offline),
 //   water, rivers, regional borders and only the main roads from vector tiles (OpenMapTiles
 //   schema; optional: without `tilesUrl` the map still shows land, borders, routes and places),
-//   the route arcs, the focused route, and the place dots and names, which come from our own
-//   data and are set in the same serif as the waybill cards.
+//   the route arcs (a faint texture: the map is for seeing where one load goes, not for reading
+//   the whole network), the focused route, and the place dots and names, which come from our own
+//   data and are set in the same typeface as the page.
 
 import type {
   DataDrivenPropertyValueSpecification,
@@ -25,6 +26,7 @@ export const SOURCES = {
   routes: "routes",
   places: "places",
   ends: "ends",
+  fresh: "fresh",
 } as const;
 
 export const LAYERS = {
@@ -32,25 +34,35 @@ export const LAYERS = {
   routesHover: "routes-hover",
   routesSelectedCasing: "routes-selected-casing",
   routesSelected: "routes-selected",
+  routesFresh: "routes-fresh",
   ends: "route-ends",
+  endLabels: "route-end-labels",
   placeDots: "place-dots",
   placeLabels: "place-labels",
 } as const;
 
 export const FONTS = {
-  italic: ["Source Serif 4 Italic"],
-  semibold: ["Source Serif 4 SemiBold"],
-  bold: ["Source Serif 4 Bold"],
+  medium: ["Onest Medium"],
+  semibold: ["Onest SemiBold"],
+  bold: ["Onest Bold"],
 } as const;
+
+/** From this zoom on the map also names district towns and places across the border. */
+export const MINOR_PLACES_ZOOM = 6;
 
 /** The zoom range the product uses: the whole country down to a city. */
 export const MAP_LIMITS = {
   minZoom: 3.2,
   maxZoom: 9,
-  /** [west, south], [east, north]: panning outside the bundled outline would show bare sea. */
+  /**
+   * [west, south], [east, north]. On a phone the map is a tall full-screen canvas and the bottom
+   * sheet hides its lower part, so the camera has to sit well south of the country to keep the
+   * country in the free part above the sheet; the bounds also limit how far out the map may go.
+   * The bundled outline covers the whole world, so nothing outside them is bare.
+   */
   maxBounds: [
-    [48, 33],
-    [84, 49],
+    [40, 14],
+    [92, 58],
   ] as [[number, number], [number, number]],
   /** Uzbekistan and its neighbours' border towns, the view the page opens on. */
   home: [
@@ -73,6 +85,20 @@ export const DEFAULT_COUNTRIES_URL = "/map/countries.json";
 /** Free, keyless, OpenMapTiles schema. The production deployment can host its own (docs/DECISIONS.md). */
 export const OPENFREEMAP_URL = "https://tiles.openfreemap.org/planet";
 
+/**
+ * Filters of the place layers. `hidden` are places the open route already names with its own
+ * markers, so they are not drawn twice. Regional centres are always shown, everything else only
+ * when zoomed in (the minor layers carry the zoom limit).
+ */
+export function placeFilters(hidden: readonly string[]): {
+  centres: ExpressionSpecification;
+  minor: ExpressionSpecification;
+} {
+  const isCentre: ExpressionSpecification = ["==", ["get", "kind"], "region_centre"];
+  const shown: ExpressionSpecification = ["!", ["in", ["get", "slug"], ["literal", [...hidden]]]];
+  return { centres: ["all", isCentre, shown], minor: ["all", ["!", isCentre], shown] };
+}
+
 export function withAlpha(hex: string, alpha: number): string {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${String((n >> 16) & 255)}, ${String((n >> 8) & 255)}, ${String(n & 255)}, ${String(alpha)})`;
@@ -86,8 +112,9 @@ function tileName(lang: Lang): ExpressionSpecification {
   return ["coalesce", ["get", `name:${lang}`], ["get", "name:latin"], ["get", "name"]];
 }
 
+/** Busy routes show a little more than quiet ones; with a route in focus all of them step back. */
 export function routeOpacity(focused: boolean): DataDrivenPropertyValueSpecification<number> {
-  return focused ? 0.1 : ["+", 0.2, ["*", ["get", "weight"], 0.5]];
+  return focused ? 0.05 : ["+", 0.05, ["*", ["get", "weight"], 0.2]];
 }
 
 export function buildMapStyle({
@@ -217,10 +244,10 @@ export function buildMapStyle({
           filter: ["==", ["get", "class"], "country"],
           layout: {
             "text-field": tileName(lang),
-            "text-font": [...FONTS.italic],
-            "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 6, 13],
+            "text-font": [...FONTS.semibold],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 3, 9.5, 6, 12],
             "text-transform": "uppercase",
-            "text-letter-spacing": 0.22,
+            "text-letter-spacing": 0.14,
             "text-max-width": 8,
           },
           paint: { "text-color": c.ink3, "text-opacity": 0.85 },
@@ -241,9 +268,9 @@ export function buildMapStyle({
           ["linear"],
           ["line-progress"],
           0,
-          withAlpha(c.ink, 0.28),
+          withAlpha(c.ink2, 0.35),
           1,
-          withAlpha(c.ink, 1),
+          withAlpha(c.ink2, 1),
         ],
         "line-opacity": routeOpacity(false),
         "line-width": [
@@ -251,11 +278,11 @@ export function buildMapStyle({
           ["linear"],
           ["zoom"],
           3,
-          width(0.5, 2.2),
+          width(0.4, 1),
           6,
-          width(0.7, 4.2),
+          width(0.6, 2),
           9,
-          width(1.2, 8),
+          width(1, 4),
         ],
       },
     },
@@ -295,7 +322,7 @@ export function buildMapStyle({
       filter: idIs(NONE_ID),
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
-        "line-color": c.sheet,
+        "line-color": c.surface,
         "line-opacity": 0.92,
         "line-width": [
           "interpolate",
@@ -322,9 +349,9 @@ export function buildMapStyle({
           ["linear"],
           ["line-progress"],
           0,
-          withAlpha(c.stamp, 0.5),
+          withAlpha(c.accent, 0.5),
           1,
-          withAlpha(c.stamp, 1),
+          withAlpha(c.accent, 1),
         ],
         "line-width": [
           "interpolate",
@@ -340,14 +367,48 @@ export function buildMapStyle({
       },
     },
     {
+      // A load that has just arrived draws its route once: the page feeds this source a line that
+      // grows from origin to destination, then fades. It is empty the rest of the time.
+      id: LAYERS.routesFresh,
+      type: "line",
+      source: SOURCES.fresh,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": c.accent,
+        "line-opacity": 0,
+        "line-width": ["interpolate", ["linear"], ["zoom"], 3, 2.6, 6, 3.6, 9, 6],
+      },
+    },
+    {
       id: LAYERS.ends,
       type: "circle",
       source: SOURCES.ends,
       paint: {
-        "circle-radius": ["match", ["get", "role"], "origin", 5.5, 6.5],
-        "circle-color": ["match", ["get", "role"], "origin", c.sheet, c.stamp],
-        "circle-stroke-color": ["match", ["get", "role"], "origin", c.stamp, c.sheet],
-        "circle-stroke-width": ["match", ["get", "role"], "origin", 2.5, 2],
+        "circle-radius": ["match", ["get", "role"], "origin", 6, 7],
+        "circle-color": ["match", ["get", "role"], "origin", c.surface, c.accent],
+        "circle-stroke-color": ["match", ["get", "role"], "origin", c.accent, c.surface],
+        "circle-stroke-width": ["match", ["get", "role"], "origin", 3, 2.5],
+      },
+    },
+    {
+      // The two ends of the open route are always named, whatever else the map has room for.
+      id: LAYERS.endLabels,
+      type: "symbol",
+      source: SOURCES.ends,
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": [...FONTS.bold],
+        "text-size": 14,
+        "text-variable-anchor": ["top", "bottom", "right", "left"],
+        "text-radial-offset": 1,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
+        "text-max-width": 9,
+      },
+      paint: {
+        "text-color": c.ink,
+        "text-halo-color": c.surface,
+        "text-halo-width": 2,
       },
     },
   ];
@@ -366,31 +427,41 @@ export function buildMapStyle({
     foreign,
   ];
 
-  const places: LayerSpecification[] = [
+  // Regional centres are always on the map; smaller towns and places across the border appear
+  // only when zoomed in. The open load's two ends are named by their own layer, at any zoom.
+  const filters = placeFilters([]);
+  const placeLayers = (
+    suffix: "" | "-minor",
+    filter: ExpressionSpecification,
+    minzoom: number,
+  ): LayerSpecification[] => [
     {
-      id: LAYERS.placeDots,
+      id: `${LAYERS.placeDots}${suffix}`,
       type: "circle",
       source: SOURCES.places,
+      minzoom,
+      filter,
       paint: {
         "circle-radius": kindMatch(3.6, 2.6, 2.6),
-        "circle-color": kindMatch(c.ink, c.sheet, c.mapLandOther),
-        "circle-stroke-color": kindMatch(c.sheet, c.ink, c.ink3),
+        "circle-color": kindMatch(c.ink, c.surface, c.mapLandOther),
+        "circle-stroke-color": kindMatch(c.surface, c.ink, c.ink3),
         "circle-stroke-width": kindMatch(1.5, 1.25, 1.25),
       },
     },
     {
-      id: LAYERS.placeLabels,
+      id: `${LAYERS.placeLabels}${suffix}`,
       type: "symbol",
       source: SOURCES.places,
+      minzoom,
+      filter,
       layout: {
         "text-field": ["get", "name"],
-        // Regional centres in semibold, everything else in italic.
         "text-font": [
           "match",
           ["get", "kind"],
           "region_centre",
           ["literal", [...FONTS.semibold]],
-          ["literal", [...FONTS.italic]],
+          ["literal", [...FONTS.medium]],
         ],
         "text-size": [
           "interpolate",
@@ -416,10 +487,14 @@ export function buildMapStyle({
       },
     },
   ];
+  const places: LayerSpecification[] = [
+    ...placeLayers("", filters.centres, 0),
+    ...placeLayers("-minor", filters.minor, MINOR_PLACES_ZOOM),
+  ];
 
   return {
     version: 8,
-    name: `waybill-${theme}`,
+    name: `lfm-${theme}`,
     glyphs: glyphsUrl ?? DEFAULT_GLYPHS_URL,
     sources: {
       [SOURCES.countries]: {
@@ -446,6 +521,7 @@ export function buildMapStyle({
       },
       [SOURCES.places]: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       [SOURCES.ends]: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      [SOURCES.fresh]: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
     },
     layers: [...base, ...detail, ...borders, ...countryLabels, ...routes, ...places],
   };

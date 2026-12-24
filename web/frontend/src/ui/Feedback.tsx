@@ -3,19 +3,18 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "./Button";
 import { Icon, type IconName } from "./Icon";
 
-// ── stamp ────────────────────────────────────────────────────────────────
+// ── badge ────────────────────────────────────────────────────────────────
 
-interface StampProps {
+interface BadgeProps {
   children: ReactNode;
-  tone?: "stamp" | "ok" | "warn" | "danger" | "ink";
+  tone?: "accent" | "ok" | "warn" | "danger" | "ink";
   size?: "sm" | "md";
-  /** A slight tilt, as if it were pressed by hand. Used once per card at most. */
-  tilt?: boolean;
 }
 
-export function Stamp({ children, tone = "stamp", size = "md", tilt = false }: StampProps) {
+/** A short status word in a tinted pill: "Demo", "Expired". The word carries the meaning, not the colour. */
+export function Badge({ children, tone = "accent", size = "md" }: BadgeProps) {
   return (
-    <span className="ui-stamp" data-tone={tone} data-size={size} data-tilt={tilt || undefined}>
+    <span className="ui-badge" data-tone={tone} data-size={size}>
       {children}
     </span>
   );

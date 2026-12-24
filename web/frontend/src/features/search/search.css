@@ -16,7 +16,6 @@
   .interp__hint {
     font-size: var(--text-xs);
     line-height: var(--text-xs--line-height);
-    font-style: italic;
     color: var(--ink-3);
   }
   .interp__grid {
@@ -32,8 +31,8 @@
     color: var(--ink-2);
   }
   .interp__count b {
-    font-family: var(--font-mono);
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
-    color: var(--stamp);
+    color: var(--accent);
   }
 }

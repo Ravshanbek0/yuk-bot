@@ -56,6 +56,9 @@ export interface PlaceProps {
   kind: MapPlace["kind"];
 }
 
+const labelOf = (place: MapPlace, lang: Lang) =>
+  lang === "ru" ? place.name_ru : lang === "en" ? place.name_en : letters(place.name_uz);
+
 export function placesGeoJson(
   places: readonly MapPlace[],
   lang: Lang,
@@ -64,12 +67,7 @@ export function placesGeoJson(
     type: "FeatureCollection",
     features: places.map((place) => ({
       type: "Feature",
-      properties: {
-        slug: place.slug,
-        name:
-          lang === "ru" ? place.name_ru : lang === "en" ? place.name_en : letters(place.name_uz),
-        kind: place.kind,
-      },
+      properties: { slug: place.slug, name: labelOf(place, lang), kind: place.kind },
       geometry: { type: "Point", coordinates: [place.longitude, place.latitude] },
     })),
   };
@@ -78,12 +76,15 @@ export function placesGeoJson(
 export interface EndProps {
   role: "origin" | "destination";
   routeId: string;
+  /** The place's name in the page language: the map labels the two ends of the open route. */
+  name: string;
 }
 
-/** The two dots of one route: hollow where the cargo starts, solid where it ends, as on a waybill. */
+/** The two dots of one route: hollow where the cargo starts, solid where it ends. */
 export function endsGeoJson(
   route: Pick<MapRoute, "origin" | "destination"> | null,
   places: readonly MapPlace[],
+  lang: Lang,
 ): FeatureCollection<Point, EndProps> {
   if (!route) return { type: "FeatureCollection", features: [] };
   const bySlug = new Map(places.map((place) => [place.slug, place]));
@@ -97,7 +98,7 @@ export function endsGeoJson(
     if (place) {
       features.push({
         type: "Feature",
-        properties: { role, routeId: id },
+        properties: { role, routeId: id, name: labelOf(place, lang) },
         geometry: { type: "Point", coordinates: [place.longitude, place.latitude] },
       });
     }

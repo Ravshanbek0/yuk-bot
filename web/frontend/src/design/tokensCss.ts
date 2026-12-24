@@ -26,6 +26,7 @@ import {
 function themeBlock(selector: string, theme: ThemeName, indent = ""): string {
   const palette = palettes[theme];
   const lines = colorNames.map((name) => `${indent}  ${colorVar(name)}: ${palette[name]};`);
+  lines.push(`${indent}  --card-shadow: ${shadows[theme].card};`);
   lines.push(`${indent}  --popover-shadow: ${shadows[theme].popover};`);
   lines.push(`${indent}  color-scheme: ${theme};`);
   return `${indent}${selector} {\n${lines.join("\n")}\n${indent}}`;
@@ -34,7 +35,7 @@ function themeBlock(selector: string, theme: ThemeName, indent = ""): string {
 export function renderTokensCss(): string {
   const stat: string[] = ["  --*: initial;"];
   for (const [key, value] of Object.entries(fonts)) stat.push(`  --font-${key}: ${value};`);
-  stat.push("  --default-font-family: var(--font-serif);");
+  stat.push("  --default-font-family: var(--font-sans);");
   stat.push("  --default-mono-font-family: var(--font-mono);");
   for (const [key, value] of Object.entries(fontWeights))
     stat.push(`  --font-weight-${key}: ${String(value)};`);
@@ -60,6 +61,7 @@ export function renderTokensCss(): string {
   const inline: string[] = colorNames.map(
     (name) => `  --color-${kebab(name)}: var(${colorVar(name)});`,
   );
+  inline.push("  --shadow-card: var(--card-shadow);");
   inline.push("  --shadow-popover: var(--popover-shadow);");
 
   return [

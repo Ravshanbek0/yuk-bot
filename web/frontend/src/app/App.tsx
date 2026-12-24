@@ -4,7 +4,8 @@ import { createBrowserRouter, RouterProvider } from "react-router";
 import { ThemeProvider } from "../design/ThemeProvider";
 import { I18nProvider } from "../i18n/I18nProvider";
 import { ToastProvider } from "../ui/ToastProvider";
-import { HomePage } from "./HomePage";
+import { HomePage } from "../features/home/HomePage";
+import { NotFoundPage } from "./NotFoundPage";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -17,7 +18,7 @@ const router = createBrowserRouter([
     path: "/design",
     lazy: async () => ({ Component: (await import("../features/design/DesignPage")).DesignPage }),
   },
-  { path: "*", element: <p>Page not found.</p> },
+  { path: "*", element: <NotFoundPage /> },
 ]);
 
 export function App() {

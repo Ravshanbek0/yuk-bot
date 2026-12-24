@@ -40,7 +40,7 @@ describe("/design", () => {
       "Space, shape, motion",
       "Controls",
       "Status and feedback",
-      "The waybill",
+      "The load card",
       "Map",
       "Stress tests",
     ]) {
@@ -65,7 +65,7 @@ describe("/design", () => {
     expect(document.querySelectorAll(".ds-pass").length).toBeGreaterThan(50);
   });
 
-  it("shows the waybill in every state a card can have", () => {
+  it("shows the load card in every state a card can have", () => {
     renderPage();
     for (const caption of [
       "rest",

@@ -1,0 +1,85 @@
+/* Things that open over the page: the suggestion list of a combobox and the dialog. */
+
+@layer components {
+  /* ── combobox ───────────────────────────────────────── */
+  .ui-combo {
+    position: relative;
+  }
+  .ui-combo__list {
+    position: absolute;
+    z-index: var(--z-popover);
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 264px;
+    margin: var(--spacing-1) 0 0;
+    padding: var(--spacing-1) 0;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--popover-shadow);
+  }
+  .ui-combo__list > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--spacing-2);
+    min-height: 36px;
+    margin: 0 var(--spacing-1);
+    padding: 6px var(--spacing-2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--ink);
+  }
+  .ui-combo__list > li[data-active] {
+    background: var(--accent-soft);
+  }
+  .ui-combo__detail {
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+  }
+  .ui-combo__empty {
+    color: var(--ink-3);
+    cursor: default;
+  }
+
+  /* ── dialog ─────────────────────────────────────────── */
+  .ui-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--popover-shadow);
+    max-width: calc(100vw - var(--spacing-6));
+    max-height: calc(100dvh - var(--spacing-6));
+  }
+  .ui-dialog::backdrop {
+    background: rgb(11 16 23 / 0.5);
+  }
+  .ui-dialog[open] {
+    animation: ui-dialog-in var(--duration-slow) var(--ease-enter);
+  }
+  .ui-dialog[data-variant="top"] {
+    width: min(640px, calc(100vw - var(--spacing-6)));
+    margin: 12dvh auto auto;
+  }
+  .ui-dialog[data-variant="full"] {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  @keyframes ui-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

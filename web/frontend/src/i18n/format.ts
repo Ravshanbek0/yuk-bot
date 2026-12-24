@@ -94,7 +94,7 @@ export function dateLabel(date: string, t: Translate): string {
   });
 }
 
-/** The short number printed in the corner of a waybill: first eight hex digits of the public id. */
+/** The short reference printed in the corner of a card: first eight hex digits of the public id. */
 export function loadSerial(publicId: string): string {
   const hex = publicId.replace(/-/g, "").toUpperCase();
   return `${hex.slice(0, 4)}-${hex.slice(4, 8)}`;

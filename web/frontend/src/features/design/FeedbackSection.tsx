@@ -8,7 +8,7 @@ import {
   ConnectionStatus,
   FreshTag,
   Skeleton,
-  Stamp,
+  Badge,
   Stat,
   StatePanel,
   Toast,
@@ -70,27 +70,21 @@ export function FeedbackSection() {
       </Spec>
 
       <Spec
-        title="Stamp and tags"
-        note="A stamp is pressed on the document: a status, DEMO, a new arrival. It tilts at most once per card."
+        title="Badges and tags"
+        note="A badge is one short word in a tinted pill: a status, Demo, a new arrival. The word carries the meaning, the tint only helps."
       >
         <States
           items={[
-            ["live", <Stamp>{t("load.status.active")}</Stamp>],
-            ["live, tilted", <Stamp tilt>{t("load.status.active")}</Stamp>],
-            [
-              "expired",
-              <Stamp tone="warn" tilt>
-                {t("load.status.expired")}
-              </Stamp>,
-            ],
-            ["closed", <Stamp tone="ink">{t("load.status.closed")}</Stamp>],
-            ["error", <Stamp tone="danger">{t("status.offline")}</Stamp>],
-            ["ok", <Stamp tone="ok">OK</Stamp>],
+            ["live", <Badge>{t("load.status.active")}</Badge>],
+            ["expired", <Badge tone="warn">{t("load.status.expired")}</Badge>],
+            ["closed", <Badge tone="ink">{t("load.status.closed")}</Badge>],
+            ["error", <Badge tone="danger">{t("status.offline")}</Badge>],
+            ["ok", <Badge tone="ok">OK</Badge>],
             [
               "demo, small",
-              <Stamp size="sm" tone="ink">
+              <Badge size="sm" tone="ink">
                 {t("badge.demo")}
-              </Stamp>,
+              </Badge>,
             ],
             ["new", <FreshTag>{t("badge.fresh")}</FreshTag>],
           ]}

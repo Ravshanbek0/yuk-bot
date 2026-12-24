@@ -70,7 +70,7 @@ export function ControlsSection() {
     >
       <Spec
         title="Button"
-        note="Primary is ink and washes to the stamp colour on hover. Secondary has an outlined edge. Ghost is for quiet actions on a busy surface. A loading button keeps its width and ignores clicks."
+        note="Primary is the accent colour and darkens on hover. Secondary has an outlined edge and a hairline shadow. Ghost is for quiet actions on a busy surface. A loading button keeps its width and ignores clicks."
       >
         <ButtonMatrix />
         <States
@@ -156,7 +156,7 @@ export function ControlsSection() {
 
       <Spec
         title="Text field"
-        note="A line on a form, typed in typewriter type. Errors carry an icon and words, not only a colour. A unit sits after the value, so the number stays a number."
+        note="A filled box with a visible edge; focus draws the accent edge and a soft ring. Errors carry an icon and words, not only a colour. A unit sits after the value, so the number stays a number."
       >
         <States
           items={[

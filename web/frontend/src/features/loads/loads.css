@@ -1,265 +1,221 @@
-/* The waybill: the signature element. A load reads like the paper that travels with the cargo:
- * a serial in the corner, origin and destination joined by a ruled route line, the facts typed
- * in, and, once opened, a perforation and a stub with the price. The same line, hollow dot to
- * solid dot, is drawn on the map, so a card and its route are visibly one object.
+/* The load card: the one component the product is made of. It reads in three beats: where it
+ * goes (origin to destination, big), what it is (cargo, weight, truck as quiet chips), and what
+ * it pays (right, bold). Opened, it shows every field and the contact action in place, so the
+ * list never loses its position. The line between the two places carries the same hollow dot to
+ * solid dot as the map's markers, so a card and its route are visibly one object.
  */
 
 @layer components {
-  .wb {
+  .lc {
     position: relative;
     min-width: 0;
-    background: var(--sheet);
-    border: var(--border-strong) solid var(--rule-2);
-    border-radius: var(--radius-sm);
+    padding: var(--spacing-3) var(--spacing-4);
+    background: var(--surface);
+    border: var(--border-hair) solid var(--rule);
+    border-radius: var(--radius-md);
+    box-shadow: var(--card-shadow);
     color: var(--ink);
     cursor: pointer;
     text-align: left;
   }
-  .wb:is(:hover, [data-force~="hover"]) {
-    border-color: var(--ink);
+  .lc:is(:hover, [data-force~="hover"]) {
+    border-color: var(--edge);
   }
-  .wb[aria-selected="true"] {
-    border-color: var(--ink);
+  .lc[aria-selected="true"] {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 1px var(--accent),
+      var(--card-shadow);
+    cursor: default;
   }
-  .wb[aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 var(--border-hair) var(--ink);
-    pointer-events: none;
+  /* A new card appears just after the others have slid out of its way (see useFlip), so the two
+     movements never overlap. `backwards` keeps it invisible during the delay. */
+  .lc[data-fresh="true"] {
+    animation: lc-enter var(--duration-base) var(--ease-enter) 120ms backwards;
   }
-  .wb[data-fresh="true"] {
-    animation: wb-enter var(--duration-slow) var(--ease-enter);
-  }
-  .wb[aria-busy="true"] {
+  .lc[aria-busy="true"] {
     cursor: progress;
-    border-color: var(--rule-2);
+    border-color: var(--rule);
   }
-  .wb[data-closed="true"] .wb__strip {
+  .lc[data-closed="true"] .lc__route {
     opacity: 0.6;
   }
-  @keyframes wb-enter {
+  @keyframes lc-enter {
     from {
       opacity: 0;
       transform: translateY(-8px);
     }
   }
 
-  .wb__bar {
+  .lc__bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     column-gap: var(--spacing-3);
-    padding: 9px var(--spacing-4) 0;
-    font: var(--font-weight-medium) 11.5px / 16px var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
     color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
   }
-  .wb[aria-selected="true"] .wb__bar {
-    padding-top: var(--spacing-3);
-  }
-  .wb__serial {
-    letter-spacing: 0.04em;
+  .lc__time {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--spacing-2);
   }
 
-  .wb__strip {
+  .lc__route {
     display: grid;
-    grid-template-columns: minmax(0, max-content) minmax(28px, 1fr) minmax(0, max-content);
-    align-items: end;
-    gap: 10px;
-    padding: var(--spacing-1) var(--spacing-4) 0;
+    grid-template-columns: minmax(0, max-content) minmax(24px, 1fr) minmax(0, max-content);
+    align-items: center;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-1);
   }
-  .wb__place {
+  .lc__place {
     overflow: hidden;
-    font-size: var(--text-lg);
-    line-height: var(--text-lg--line-height);
-    font-weight: var(--font-weight-strong);
-    letter-spacing: -0.005em;
+    font-size: var(--text-md);
+    line-height: var(--text-md--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-tight);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  /* the route line: ticks like a ruled form, a hollow dot where the cargo starts, a solid one where it ends */
-  .wb__line {
+  /* the line between the two places */
+  .lc__line {
     position: relative;
-    height: 26px;
-    align-self: end;
-    color: var(--ink);
+    height: 10px;
+    color: var(--ink-3);
   }
-  .wb__line::before {
+  .lc__line::before {
     content: "";
     position: absolute;
     left: 5px;
     right: 5px;
-    bottom: 10px;
-    height: var(--border-strong);
+    top: 4px;
+    height: 2px;
+    border-radius: var(--radius-round);
     background: currentColor;
+    opacity: 0.45;
   }
-  .wb__line::after {
-    content: "";
+  .lc__line > i {
     position: absolute;
-    left: 5px;
-    right: 5px;
-    bottom: 4px;
-    height: 5px;
-    background: repeating-linear-gradient(90deg, var(--ink-3) 0 1px, transparent 1px 12px);
-  }
-  .wb__line > i {
-    position: absolute;
-    bottom: 5px;
+    top: 0;
     width: 10px;
     height: 10px;
-    border-radius: var(--radius-round);
     box-sizing: border-box;
     border: var(--border-strong) solid currentColor;
-    background: var(--sheet);
-    z-index: 1;
+    border-radius: var(--radius-round);
+    background: var(--surface);
   }
-  .wb__line > i:first-child {
+  .lc__line > i:first-child {
     left: 0;
   }
-  .wb__line > i:last-child {
+  .lc__line > i:last-child {
     right: 0;
     background: currentColor;
   }
-  .wb[aria-selected="true"] .wb__line,
-  .wb__line[data-tone="stamp"] {
-    color: var(--stamp);
+  .lc[aria-selected="true"] .lc__line {
+    color: var(--accent);
   }
-  .wb[aria-selected="true"] .wb__line::before {
-    height: 2.5px;
-  }
-  .wb[aria-selected="true"] .wb__line::after {
-    background: repeating-linear-gradient(90deg, var(--stamp) 0 1px, transparent 1px 12px);
-  }
-  .wb__line > i:first-child {
-    border-width: 2px;
+  .lc[aria-selected="true"] .lc__line::before {
+    opacity: 1;
   }
 
-  .wb__facts {
+  .lc__facts {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 14px;
-    row-gap: 2px;
-    padding: 6px var(--spacing-4) var(--spacing-3);
-    font: var(--font-weight-regular) var(--text-sm) / var(--text-sm--line-height) var(--font-mono);
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-3);
+  }
+  .lc__chip {
+    padding: 0 var(--spacing-2);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
     color: var(--ink-2);
+    font-size: var(--text-xs);
+    line-height: 22px;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .wb__facts > span + span:not(.wb__price)::before {
-    content: "/";
-    margin-right: 14px;
-    color: var(--rule-2);
-  }
-  .wb__price {
+  .lc__price {
     margin-left: auto;
     color: var(--ink);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .wb__none {
+  .lc__none {
     color: var(--ink-3);
     font-weight: var(--font-weight-regular);
   }
 
-  .wb__full {
-    animation: wb-open var(--duration-base) var(--ease-enter);
+  .lc__full {
+    animation: lc-open var(--duration-base) var(--ease-enter);
   }
-  @keyframes wb-open {
+  @keyframes lc-open {
     from {
       opacity: 0;
       transform: translateY(-4px);
     }
   }
-  .wb__fields {
+  .lc__fields {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: var(--spacing-3) var(--spacing-4) 0;
-    border-top: var(--border-hair) solid var(--rule-2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3) var(--spacing-4);
+    margin: var(--spacing-4) 0 0;
+    padding-top: var(--spacing-4);
+    border-top: var(--border-hair) solid var(--rule);
   }
-  .wb__field {
+  .lc__field {
     min-width: 0;
-    padding: var(--spacing-2) 0 10px;
-    border-bottom: var(--border-hair) solid var(--rule);
   }
-  .wb__field:nth-child(3n + 2),
-  .wb__field:nth-child(3n) {
-    padding-left: var(--spacing-3);
-    border-left: var(--border-hair) solid var(--rule);
-  }
-  .wb__field dd {
-    margin: 2px 0 0;
-    overflow-wrap: anywhere;
-    font: var(--font-weight-medium) var(--text-base) / var(--text-base--line-height)
-      var(--font-mono);
-  }
-  .wb__field dt {
+  .lc__field dt {
     margin: 0;
   }
-  /* The status is the last cell. It takes two columns, so a long stamp ("MUDDATI OʻTGAN", or the
-     Russian words, about 30% longer) has room on a 328 px card; if it still does not fit, it wraps. */
-  .wb__field:last-child {
-    grid-column: span 2;
+  .lc__field dd {
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
-  .wb__field .ui-stamp {
+  /* A long status ("Muddati oʻtgan", or the Russian words, about 30% longer) wraps instead of
+     pushing the card wider. */
+  .lc__field .ui-badge {
     max-width: 100%;
     white-space: normal;
-    text-wrap: balance;
   }
-  .wb__field .wb__none {
-    font-weight: var(--font-weight-regular);
-  }
-  .wb__perf {
-    position: relative;
-    margin-top: var(--spacing-3);
-    border-top: var(--border-strong) dashed var(--rule-2);
-  }
-  /* the notches punched out of the stub's edge */
-  .wb__perf::before,
-  .wb__perf::after {
-    content: "";
-    position: absolute;
-    top: -8px;
-    width: 16px;
-    height: 16px;
-    box-sizing: border-box;
-    border: var(--border-strong) solid var(--ink);
-    border-radius: var(--radius-round);
-    background: var(--paper);
-  }
-  .wb__perf::before {
-    left: -9px;
-    clip-path: inset(0 0 0 50%);
-  }
-  .wb__perf::after {
-    right: -9px;
-    clip-path: inset(0 50% 0 0);
-  }
-  .wb__stub {
+  .lc__foot {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-2) var(--spacing-3);
-    padding: 11px var(--spacing-4) var(--spacing-3);
+    margin-top: var(--spacing-4);
+    padding-top: var(--spacing-4);
+    border-top: var(--border-hair) solid var(--rule);
   }
-  .wb__stubprice {
-    font: var(--font-weight-semibold) var(--text-lg) / var(--text-lg--line-height) var(--font-mono);
-    letter-spacing: -0.01em;
+  .lc__footprice {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
   }
-  .wb__stubprice small {
-    margin-left: var(--spacing-1);
-    font: var(--font-weight-medium) var(--text-xs) / 1 var(--font-mono);
-    color: var(--ink-3);
-  }
-  .wb__stubprice[data-missing="true"] {
+  .lc__footprice[data-missing="true"] {
     font-size: var(--text-md);
     font-weight: var(--font-weight-regular);
     color: var(--ink-3);
   }
 
-  /* the stack: a column of waybills */
-  .wb-list {
+  /* the stack: a column of cards */
+  .lc-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;

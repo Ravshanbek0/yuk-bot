@@ -1,0 +1,623 @@
+/* The home page: header, running totals, the list of loads and the map beside it. The list is the
+ * product and comes first; the map shows where the load you opened goes. Four layouts, chosen by
+ * `data-layout` (phone, tablet, laptop, wide screen), each drawn on purpose rather than stretched.
+ */
+
+@layer components {
+  .hm {
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 0;
+    background: var(--canvas);
+    color: var(--ink);
+  }
+  .hm__skip {
+    position: absolute;
+    z-index: var(--z-toast);
+    left: var(--spacing-2);
+    top: -64px;
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--canvas);
+  }
+  .hm__skip:focus {
+    top: var(--spacing-2);
+  }
+
+  /* ── header ─────────────────────────────────────────── */
+  .mh {
+    background: var(--surface);
+    border-bottom: var(--border-hair) solid var(--rule);
+  }
+  .mh__top {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 560px) minmax(220px, 1fr);
+    align-items: center;
+    gap: var(--spacing-6);
+    padding: 10px var(--spacing-5);
+  }
+  .mh__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    min-width: 0;
+  }
+  .mh__logo {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .mh__brand h1 {
+    margin: 0;
+    font: var(--font-weight-bold) var(--text-md) / var(--text-md--line-height) var(--font-sans);
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+  }
+  .mh__find {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    width: 100%;
+    min-height: 40px;
+    padding: 0 var(--spacing-3);
+    border: var(--border-hair) solid var(--rule-2);
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    color: var(--ink-3);
+    text-align: left;
+    cursor: pointer;
+  }
+  .mh__find:hover {
+    border-color: var(--edge);
+    background: var(--surface);
+  }
+  .mh__q {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font: var(--font-weight-regular) var(--text-base) / var(--text-base--line-height)
+      var(--font-sans);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mh__tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-2);
+  }
+
+  /* ── totals: connection, loads, routes, last day ─────── */
+  .ledger {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-5);
+    min-width: 0;
+    padding: 10px var(--spacing-5) 10px;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--ink-2);
+  }
+  .ledger__cell {
+    display: flex;
+    align-items: baseline;
+    flex: none;
+  }
+  .ledger__note {
+    min-width: 0;
+    margin: 0 0 0 auto;
+    overflow: hidden;
+    color: var(--ink-3);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── the field: list and map ────────────────────────── */
+  .hm__main {
+    display: grid;
+    grid-template-columns: 460px minmax(0, 1fr);
+    gap: var(--spacing-4);
+    min-height: 0;
+    padding: 0 var(--spacing-4) var(--spacing-4);
+  }
+  .hm__map {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+  .hm__map .map.hm__mapview {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+  }
+  .hm__list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .hm__listhead {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    padding: 0 2px var(--spacing-3);
+  }
+  .hm__title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-2);
+    margin: 0;
+    font: var(--font-weight-bold) var(--text-lg) / var(--text-lg--line-height) var(--font-sans);
+    letter-spacing: var(--tracking-tight);
+  }
+  .hm__count {
+    min-width: 7ch;
+    font: var(--font-weight-medium) var(--text-sm) / var(--text-sm--line-height) var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+  }
+  .hm__filters {
+    flex: none;
+    max-height: min(56dvh, 560px);
+    margin-bottom: var(--spacing-3);
+    overflow-y: auto;
+    padding: var(--spacing-4);
+    border: var(--border-hair) solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  .hm__route {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-3);
+    padding: 4px 4px 4px var(--spacing-3);
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--ink);
+  }
+  .hm__route > .ui-icon {
+    color: var(--accent);
+  }
+  .hm__route > span {
+    display: -webkit-box;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .hm__listbody {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hm__rail {
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--spacing-4);
+    border: var(--border-hair) solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  .hm__railtitle {
+    margin: 0 0 var(--spacing-4);
+    font: var(--font-weight-bold) var(--text-md) / var(--text-md--line-height) var(--font-sans);
+  }
+
+  /* ── the filter form ────────────────────────────────── */
+  .fp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-4);
+  }
+  .fp__pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3) var(--spacing-4);
+  }
+  .fp__group {
+    display: grid;
+    gap: var(--spacing-2);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fp__group > legend {
+    float: left;
+    width: 100%;
+    margin-bottom: var(--spacing-1);
+    padding: 0;
+  }
+  .fp__group > legend + * {
+    clear: both;
+  }
+  .fp__select .ui-select {
+    display: flex;
+  }
+  .fp__select select {
+    width: 100%;
+    height: 36px;
+  }
+  .fp > .ui-btn {
+    justify-self: start;
+  }
+  /* In the panel under the list heading there is room for two columns; in the narrow rail and on
+     a phone the form is one column. */
+  .hm__filters .fp {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-3) var(--spacing-4);
+  }
+  .hm__filters .fp > :is(.fp__group, .fp__pair, .ui-btn) {
+    grid-column: 1 / -1;
+  }
+
+  /* ── active filters ─────────────────────────────────── */
+  .fc {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 var(--spacing-3);
+    padding: 0;
+    list-style: none;
+  }
+  .fc__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-height: 32px;
+    padding: 0 var(--spacing-2) 0 var(--spacing-3);
+    border: var(--border-hair) solid var(--rule-2);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .fc__chip:hover {
+    border-color: var(--edge);
+  }
+  .fc__chip:hover .ui-icon {
+    color: var(--ink);
+  }
+  .fc__chip .ui-icon {
+    color: var(--ink-3);
+  }
+  .fc__k {
+    flex: none;
+    font: var(--font-weight-regular) var(--text-xs) / var(--text-xs--line-height) var(--font-sans);
+    color: var(--ink-3);
+  }
+  .fc__v {
+    min-width: 0;
+    overflow: hidden;
+    font: var(--font-weight-semibold) var(--text-sm) / var(--text-sm--line-height) var(--font-sans);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── the list ───────────────────────────────────────── */
+  /* The list and the "N new" button that floats over its lower edge, outside the scrolling box. */
+  .ll-wrap {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .ll {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--spacing-3);
+    min-height: 0;
+    /* A little room around the cards, so their ring and the focus outline are not clipped by the
+       scroll box. */
+    margin-inline: -6px;
+    padding: 4px 6px var(--spacing-6);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .ll__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--spacing-3);
+  }
+  .ll__linked {
+    display: grid;
+    gap: 6px;
+  }
+  .ll__pill {
+    position: absolute;
+    z-index: var(--z-raised);
+    right: 0;
+    bottom: var(--spacing-4);
+    left: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .ll__pill > .ui-btn {
+    pointer-events: auto;
+    box-shadow: var(--popover-shadow);
+  }
+  .ll__more {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-2) 0;
+  }
+  .ll__relax {
+    display: grid;
+    gap: var(--spacing-2);
+    justify-items: start;
+  }
+  .ll__relax-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  /* ── tablet: a narrower list beside the map ─────────── */
+  .hm[data-layout="tablet"] .hm__main {
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: var(--spacing-3);
+    padding: 0 var(--spacing-3) var(--spacing-3);
+  }
+  .hm[data-layout="tablet"] .mh__top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--spacing-4);
+    padding: 8px var(--spacing-4);
+  }
+  .hm[data-layout="tablet"] .ledger {
+    padding: 8px var(--spacing-4);
+  }
+  .hm[data-layout="tablet"] .ledger__note,
+  .hm[data-layout="tablet"] .ledger__day {
+    display: none;
+  }
+
+  /* ── wide screen: the filters get their own column ──── */
+  .hm[data-layout="wide"] .hm__main {
+    grid-template-columns: 300px 500px minmax(0, 1fr);
+    gap: var(--spacing-5);
+    padding: 0 var(--spacing-5) var(--spacing-5);
+  }
+  .hm[data-layout="wide"] .mh__top,
+  .hm[data-layout="wide"] .ledger {
+    padding-inline: var(--spacing-6);
+  }
+
+  /* ── phone: the map fills the screen, the list is a sheet over it ─ */
+  .hm[data-layout="mobile"] .mh__top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--spacing-1);
+    padding: 6px var(--spacing-3) 6px var(--spacing-4);
+  }
+  .hm[data-layout="mobile"] .mh__brand {
+    gap: var(--spacing-2);
+  }
+  .hm[data-layout="mobile"] .mh__logo {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+  }
+  .hm[data-layout="mobile"] .mh__brand h1 {
+    overflow: hidden;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    text-overflow: ellipsis;
+  }
+  .hm[data-layout="mobile"] .mh__tools .ui-select select {
+    border-color: transparent;
+    background: var(--rule);
+    font-weight: var(--font-weight-semibold);
+  }
+  .hm[data-layout="mobile"] .mh__demo,
+  .hm[data-layout="mobile"] .mh__q,
+  .hm[data-layout="mobile"] .mh__find .ui-kbd {
+    display: none;
+  }
+  .hm[data-layout="mobile"] .mh__find {
+    justify-content: center;
+    width: var(--target-touch);
+    min-height: var(--target-touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+  }
+  .hm[data-layout="mobile"] .ledger {
+    flex-wrap: wrap; /* Russian is about 30 % longer: the row breaks instead of being cut off */
+    gap: 0 var(--spacing-4);
+    padding: 6px var(--spacing-4);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
+  .hm[data-layout="mobile"] .ledger__note,
+  .hm[data-layout="mobile"] .ledger__day {
+    display: none;
+  }
+  .hm[data-layout="mobile"] .hm__main {
+    position: relative;
+    display: block;
+    padding: 0;
+  }
+  .hm[data-layout="mobile"] .hm__map {
+    position: absolute;
+    inset: 0;
+  }
+  .hm[data-layout="mobile"] .hm__map .map.hm__mapview {
+    border: 0;
+    border-radius: 0;
+  }
+  .hm[data-layout="mobile"] .hm__listhead {
+    padding: 0 var(--spacing-4) var(--spacing-2);
+  }
+  .hm[data-layout="mobile"] .fc {
+    margin-inline: var(--spacing-4);
+  }
+  .hm[data-layout="mobile"] .hm__route {
+    margin-inline: var(--spacing-4);
+  }
+  .hm[data-layout="mobile"] .ll {
+    margin-inline: 0;
+    padding: 4px var(--spacing-4) var(--spacing-5);
+  }
+
+  .sheet {
+    position: absolute;
+    z-index: var(--z-sticky);
+    inset: 0 0 0;
+    top: 8px;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--canvas);
+    box-shadow: var(--popover-shadow);
+    transform: translateY(var(--sheet-offset, calc(100% - 96px)));
+  }
+  .sheet:not([data-dragging]) {
+    transition: transform var(--duration-slow) var(--ease-standard);
+  }
+  .sheet__grab {
+    flex: none;
+    touch-action: none;
+    cursor: grab;
+  }
+  .sheet__handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    width: 100%;
+    min-height: 32px;
+    border: 0;
+    background: none;
+    color: var(--ink-3);
+    cursor: inherit;
+  }
+  .sheet__handle > span {
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-round);
+    background: var(--rule-2);
+  }
+  .sheet__handle:hover > span {
+    background: var(--edge);
+  }
+  .sheet__handle:focus-visible {
+    outline: none;
+  }
+  .sheet__handle:focus-visible > span {
+    outline: var(--border-heavy) solid var(--accent);
+    outline-offset: 4px;
+  }
+  .sheet__header {
+    flex: none;
+  }
+  .sheet__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    /* The sheet is taller than what shows of it; this keeps the end of the list above the edge. */
+    padding-bottom: var(--sheet-offset, 0);
+  }
+
+  .hm__sheetfilters {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100dvh;
+    background: var(--canvas);
+  }
+  .hm__sheetbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4);
+    background: var(--surface);
+    border-bottom: var(--border-hair) solid var(--rule);
+  }
+  .hm__sheetbody {
+    overflow-y: auto;
+    padding: var(--spacing-4);
+  }
+  .hm__sheetfoot {
+    padding: var(--spacing-3) var(--spacing-4);
+    border-top: var(--border-hair) solid var(--rule);
+    background: var(--surface);
+  }
+  .hm__sheetfoot .ui-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── 404 ────────────────────────────────────────────── */
+  .nf {
+    display: grid;
+    justify-items: start;
+    gap: var(--spacing-3);
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 18dvh var(--spacing-6) var(--spacing-8);
+  }
+  .nf__code {
+    margin: 0;
+    font: var(--font-weight-bold) var(--text-display) / var(--text-display--line-height)
+      var(--font-sans);
+    letter-spacing: var(--tracking-tight);
+    color: var(--accent);
+  }
+  .nf__title {
+    margin: 0;
+    font: var(--font-weight-bold) var(--text-2xl) / var(--text-2xl--line-height) var(--font-sans);
+    letter-spacing: var(--tracking-tight);
+  }
+  .nf__hint {
+    margin: 0 0 var(--spacing-3);
+    color: var(--ink-2);
+  }
+  .nf__back {
+    text-decoration: none;
+  }
+
+  @media (pointer: coarse) {
+    .fc__chip {
+      min-height: var(--target-touch);
+    }
+    .mh__find {
+      min-height: var(--target-touch);
+    }
+    .sheet__handle {
+      min-height: var(--target-touch);
+    }
+    .fp__select select {
+      height: var(--target-touch);
+    }
+  }
+}

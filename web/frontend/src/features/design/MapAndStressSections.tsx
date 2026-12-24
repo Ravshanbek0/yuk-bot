@@ -8,7 +8,7 @@ import { FieldChip } from "../../ui/Field";
 import { routeId } from "../map/data";
 import { LazyMap } from "../map/LazyMap";
 import { tilesUrl } from "../map/config";
-import { WaybillCard } from "../loads/WaybillCard";
+import { LoadCard } from "../loads/LoadCard";
 import { Section, Spec } from "./Specimen";
 import { fixtures } from "./fixtures";
 import { NOW, variants } from "./LoadSections";
@@ -56,7 +56,7 @@ export function MapSection() {
           />
         </div>
         <p className="ds-caption">
-          left: pointer on a route, nothing selected. right: busiest route selected (stamp colour,
+          left: pointer on a route, nothing selected. right: busiest route selected (accent colour,
           ends marked: hollow origin, solid destination), another route under the pointer.
         </p>
       </Spec>
@@ -105,7 +105,7 @@ export function StressSection() {
                 <I18nProvider initialLang={l} scoped>
                   <div className="ds-phone">
                     <div className="ds-list" style={{ width: "100%" }}>
-                      <WaybillCard
+                      <LoadCard
                         load={variants.full}
                         now={NOW}
                         selected
