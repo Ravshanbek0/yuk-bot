@@ -407,3 +407,141 @@ or memory pressure on the WSL VM fits both and is more likely. `compose.yaml` no
 consistent with the shared memory explanation and does not prove it. `C:` was still at 99%
 (about 1.2 GB free) at the end of the phase: that is a risk on this machine that the code
 cannot fix.
+
+## Phase 4A: design directions (2026-12-24)
+
+Step one of 4A: three static home screens for the owner to choose from (`docs/design/`). The owner
+chose **B, Waybill**. Step two (the system: tokens, the `/design` page, the map styles) follows
+below, after the step-one notes.
+
+- **Static pages, not React.** Three plain HTML files with the same real content and no build
+  step. The owner can open them with a double click, and a rejected direction costs nothing to
+  throw away. Nothing here is imported by `web/`.
+- **Real content, not placeholders.** `tools/export_content.py` snapshots the local API:
+  loads, route counts, overview, and the brief's example search with its real filters and its
+  three real results. Edge cases appear on purpose: a load without weight, without price, a USD
+  price, a negotiable price, a foreign endpoint.
+- **A static SVG map.** Country outlines from Natural Earth through `d3-geo`, projected with
+  Mercator, routes drawn as arcs that bend to the left of travel (opposite directions separate),
+  width and opacity by `sqrt(count / max)`. It is only for judging composition. The product map
+  is MapLibre; the tile source (OpenFreeMap or self-hosted Protomaps) is a Phase 4B decision.
+- **Fonts were chosen by checking the files.** `tools/check_fonts.py` reads each family's cmap for
+  Uzbek Latin including U+02BB and U+02BC, Uzbek Cyrillic (ў қ ғ ҳ), Russian, digits and the
+  tabular-figure feature. Full coverage: Onest, Source Serif 4, Inter, IBM Plex Mono, Source Code
+  Pro, Fira Sans Condensed, Bitter, Commissioner, Oswald. Missing letters: Manrope, JetBrains Mono,
+  Roboto Condensed, Roboto Mono, PT Mono, Sofia Sans, Golos, Geologica, Fira Code, Martian Mono,
+  Anonymous Pro (U+02BB and/or ғ қ ҳ). IBM Plex Sans Condensed has no basic Cyrillic in the
+  fontsource build. No tested family has the arrows ← → ↗ except Onest (→ and ←), so arrows in the
+  pages are drawn as SVG icons.
+- **Uzbek apostrophes.** Data uses a plain `'` (`Farg'ona`). Display uses U+02BB for oʻ and gʻ
+  (`F.letters()` converts `([oOgG])'`) and U+02BC for the glottal stop (`ma'lumot`). This must
+  become a rule in the product: store plain, render correct, and make search ignore all three.
+- **Three directions.** A dispatch board (table first, dark, amber), B waybill (paper, serif and
+  typewriter numerals, route line tethered from the selected card to its arc on the map), C route
+  sign (full-bleed map, green plates, docked sheet). Recommendation: B, because its signature
+  element is the data model itself. The honest costs of each are in `docs/design/index.html`.
+- **Not measured.** No figure about the design (contrast, load time, density) is claimed.
+  The load counts in the chooser (12, 5 or 6, and 9) are rows or cards visible at 1440 x 900,
+  counted in the browser during the review, not benchmarks.
+
+Disk: the design tools' `node_modules` (about 30 MB) and npm cache live under
+`docs/design/tools` on `D:` and are ignored by git. `C:` stayed near 99% full.
+
+### Step two: the system for B (2026-12-24)
+
+Built in `web/frontend/`; look at it at `http://localhost:5180/design` after `make up`.
+
+**Tokens**
+
+- **One source, generated CSS.** `src/design/tokens.ts` is the only place a colour, size, duration
+  or easing is written. `npm run tokens` turns it into `src/design/tokens.css` (Tailwind v4
+  `@theme`, plus the light and dark variable blocks). A test fails if the file on disk differs from
+  what the generator produces, so the two cannot drift. Regenerating twice gives identical bytes.
+- **Dark is built, not inverted.** Both palettes are written out by hand, and `contrastPairs` lists
+  every foreground and background that meet in the product (29 pairs per theme: 21 text pairs that
+  need 4.5, 8 edge and icon pairs that need 3). A test checks all of them in both themes, and the
+  `/design` page shows the live ratios. Measured: the tightest text pair is `ink-3` on the map's
+  other-country land in light (4.87) and `ink-3` on the sheet in dark (5.74); the tightest edge
+  pair is the map border on land, 3.28 in light and 3.05 in dark. The stamp red had to be darkened
+  to `#b53a16` to pass as text on paper.
+- **Tailwind is reset (`--*: initial`).** Only tokens exist as utilities, so there is no stray
+  `p-3` or `rounded-xl`. Consequence: components use their own classes in `@layer components`
+  (`ui.css`); Tailwind utilities are used only for a few static ones such as `sr-only`.
+- **Components never transition colour.** The brief allows animating only `transform` and
+  `opacity`, so hover, focus and pressed states change at once; soft fades are opacity on an
+  overlay. A global `prefers-reduced-motion` rule shortens whatever is left. Forced states for the
+  `/design` page use `data-force`, so the page shows the real CSS, not a copy of it.
+- **Type.** Source Serif 4 for the interface and Source Code Pro for data (tabular figures, so
+  numbers do not jump), self-hosted through fontsource variable packages. Checked in step one for
+  Uzbek Latin (oʻ gʻ), Uzbek Cyrillic and Russian.
+- **Touch targets.** Under `@media (pointer: coarse)` every control is at least 44 px. Bug found
+  and fixed on the way: the first version put that block *before* the rules it overrides, so the
+  compact sizes won silently. It is now the last block of `ui.css`. Measured with the 360 px
+  emulation in the browser pane: every button, link, select, checkbox label and field box on
+  `/design` is at least 44 px high (the three shortest page-nav links were also widened to 44).
+- **Languages.** Typed dictionaries `uz.ts` (the source of the key set), `ru.ts`, `en.ts`; plurals
+  by `Intl.PluralRules`. Tests check that the key sets are identical, no string is empty, the
+  `{placeholders}` match, every cargo and truck type has a label, and Uzbek uses U+02BB. The
+  `/design` prose is English on purpose: it is documentation for developers, not product text.
+  A scoped `I18nProvider` shows a subtree in another language without touching `<html lang>`; the
+  stress section uses it to show three languages side by side at 328 px.
+
+**Map**
+
+- **Tiles.** OpenFreeMap (OpenMapTiles schema) is the optional tile source, switched with
+  `VITE_TILES_URL` (`none` turns it off). The style is ours, not a stock one: colours come from the
+  tokens, and a test fails if the style contains a colour that is not a token. Choosing a hosted
+  tile server over self-hosted Protomaps keeps the repository small; the cost is one external
+  dependency, and the next point is why it is not a hard one.
+- **The map works without tiles.** Country outlines are bundled (`public/map/countries.json`,
+  Natural Earth, 12 countries, 190 KB), and the place names, routes and cities come from our own
+  API data. If the tile server is down the map loses roads and water and shows a notice, nothing
+  else. Rule 3 asks the site to work with outside services offline; this is how the map meets it.
+- **Own glyph files.** Place names use `Source Serif 4` glyph files served from `public/map/fonts/`
+  (about 0.8 MB, 1 MB with the outline file; provenance and the OFL licence in `public/map/NOTICE.txt`
+  and `web/tools/glyphs/`). Reason: self-hosting guarantees that Uzbek `oʻ gʻ` and Cyrillic
+  `ў қ ғ ҳ` exist in the serif the design uses, and that labels do not depend on a third party (a
+  hosted glyph server was not tested). A test checks the blocks exist for every stack.
+- **Arcs.** Quadratic Bézier bending to the left of travel, computed in Web Mercator so the curve
+  looks even on screen (opposite directions of a corridor separate). Width is
+  `sqrt(count / busiest)`, so a route is `0.5 + 2.2 * weight` px at zoom 3, `0.7 + 4.2 * weight`
+  at zoom 6 and `1.2 + 8 * weight` at zoom 9 (interpolated between). The widths were thinned once
+  after a look at the dense Tashkent–Fergana corridor, where the first values merged into a bar. A
+  gradient along each line (faint at the origin, solid at the destination) gives the direction
+  without arrowheads; a selected route is drawn in the stamp colour with a hollow origin and a solid
+  destination. Hit testing picks the busiest route within 7 px.
+- **Limits.** Zoom 3.2 to 9, panning confined to Central Asia, home view on Uzbekistan. Beyond
+  that the map has nothing to show.
+- **Two traps worth remembering.** (1) MapLibre's stylesheet is *unlayered*, so it beats any rule
+  in a CSS `@layer`: the map container gets no layout styles of its own, and overrides of
+  `.maplibregl-*` are written unlayered. (2) Under Vite the pre-bundled `maplibre-gl` cannot find
+  its worker; the worker file is imported with `?url` and passed to `setWorkerUrl`.
+- **Motion.** `fitBounds` to a selected route runs only if the route is off screen, and takes 0 ms
+  with `prefers-reduced-motion`.
+
+**Fixtures.** `/design` shows real demo data, not Lorem ipsum: `docs/design/tools/export_fixtures.mjs`
+turns the step-one snapshot into `src/features/design/fixtures.ts` (14 loads, the 3 search results,
+92 places, the 60 busiest routes). The snapshot has no `latest_posted_at` per route, so the export
+uses the snapshot time as a stand-in; this only affects a field the design page does not display.
+A test checks the fixtures hold no phone-like digit runs, `@names` or links.
+
+**Measured (rerun: `npm test`, `npm run build` in `web/frontend`, or `make test-frontend`)**
+
+- 155 frontend tests in 10 files pass natively and under Docker; `lint`, `typecheck` and
+  `format:check` are clean.
+- Production build, gzip in brackets: main chunk 374 kB (119), `/design` page 89 kB (24), map chunk
+  989 kB (263) loaded only when a map is on screen, CSS 53 kB (13) + map CSS 71 kB (10). The map
+  chunk is MapLibre itself; Vite warns about it being over 500 kB. Splitting it further is not
+  possible without dropping MapLibre, so the warning stays.
+- Checked by eye in the built-in browser: light and dark page, Uzbek and Russian, 360, 768 and
+  desktop widths (no horizontal scroll at 360), hover and click on a route, clearing the selection,
+  maps with and without tiles. Not done: a screen-reader pass, Safari or Firefox, a real phone.
+
+**Not in this step (4B or later).** Combobox, command palette and bottom sheet (the brief puts
+them in 4B), a 404 page, the real product layout at the four widths, Playwright screenshots, and
+`docs/LATER.md` ideas. The map is not connected to the API yet; it renders fixtures.
+
+**Open question.** Source Serif 4's licence copy that ships with fontsource names no Reserved Font
+Name, so the glyph stacks keep the family name. If a stricter reading of the OFL is wanted, the
+three directories under `public/map/fonts/` and the `FONTS` constants in `style.ts` can be renamed.
+
