@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Route sign — Yuk xaritasi</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* Direction C: a route sign. The map fills the screen; everything else is a plate or a
+     sheet laid on it. Highway-sign green with white lettering is the one colour; one
+     typeface (Onest) at signage weights. The list is a docked sheet, the same on phone. */
+  :root {
+    color-scheme: light;
+    --sea: #c7d9e0;
+    --land: #fdfefd;
+    --land-other: #e6ece8;
+    --border: #7d8c85;
+    --ink: #13201a;
+    --ink-2: #435149;
+    --ink-3: #62706a;
+    --line: #d3dbd6;
+    --sheet: #ffffff;
+    --sign: #0a6b4b;
+    --sign-dark: #064733;
+    --sign-soft: #e2f0ea;
+    --on-sign: #ffffff;
+    --font: 'Onest', 'Segoe UI', system-ui, sans-serif;
+    --icon-w: 1.75;
+    --r: 6px;
+    --sheet-h: 248px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; background: var(--sea); color: var(--ink); font: 400 14px/20px var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: var(--icon-w); stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+
+  /* ── map ─────────────────────────────────────────────── */
+  #map { position: fixed; inset: 0; }
+  #map > svg { position: absolute; inset: 0; display: block; }
+  .sea { fill: var(--sea); }
+  .land-uz { fill: var(--land); stroke: var(--border); stroke-width: 1.25; stroke-linejoin: round; }
+  .land-other { fill: var(--land-other); stroke: var(--border); stroke-opacity: 0.45; stroke-width: 0.75; stroke-linejoin: round; }
+  .route { stroke: var(--sign); stroke-linecap: round; }
+  .routes.dim .route { opacity: 0.1 !important; }
+  .route-case { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; }
+  .route-sel { fill: none; stroke: var(--sign-dark); stroke-width: 4.5; stroke-linecap: round; }
+  .place-dot { fill: #fff; stroke: var(--ink-2); stroke-width: 1.25; }
+  .place-label { font: 500 12px/14px var(--font); fill: var(--ink-2); paint-order: stroke; stroke: var(--land); stroke-width: 3.5; stroke-linejoin: round; }
+  .place.hub .place-label { font-weight: 700; fill: var(--ink); letter-spacing: 0.01em; }
+  .place.hub .place-dot { fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+  .place.foreign .place-label { fill: var(--ink-3); font-weight: 400; stroke: var(--land-other); }
+  .place.foreign .place-dot { fill: none; stroke: var(--ink-3); }
+  .sign rect { fill: var(--sign); }
+  .sign .ring { fill: none; stroke: #fff; stroke-width: 1.5; }
+  .sign text { font: 700 13px/16px var(--font); letter-spacing: 0.04em; fill: #fff; text-transform: uppercase; }
+  .sign.from rect { fill: #fff; stroke: var(--sign); stroke-width: 2; }
+  .sign.from text { fill: var(--sign); }
+  .sign .stem { stroke: var(--sign); stroke-width: 2; }
+  .dot-from { fill: #fff; stroke: var(--sign-dark); stroke-width: 3; }
+  .dot-to { fill: var(--sign-dark); stroke: #fff; stroke-width: 2.5; }
+
+  /* ── floating controls ───────────────────────────────── */
+  .float { position: fixed; z-index: 3; }
+  .brand { left: 16px; top: 16px; display: flex; align-items: center; gap: 10px; }
+  .plate { background: var(--sign); color: var(--on-sign); border-radius: 4px; outline: 2px solid #fff; outline-offset: -5px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; line-height: 20px; min-height: 40px; }
+  .plate svg { width: 28px; height: 18px; }
+  .demo { height: 28px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 4px; background: #fff; border: 1px solid var(--line); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-2); }
+  .find { left: 50%; top: 16px; width: min(640px, calc(100vw - 720px)); min-width: 460px; transform: translateX(-50%); }
+  .search { width: 100%; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 16px; background: #fff; border: 1px solid #aeb9b3; border-radius: var(--r); text-align: left; color: var(--ink-3); font-size: 17px; line-height: 24px; }
+  .search:hover { border-color: var(--ink); }
+  .search .q { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.searching .search .q { color: var(--ink); }
+  .search kbd { font: 600 12px/18px var(--font); padding: 1px 7px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-3); background: #f4f7f5; }
+  .search .go { width: 36px; height: 36px; display: grid; place-items: center; background: var(--sign); color: #fff; border-radius: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 10px; border-radius: 4px; background: var(--sign); color: #fff; font-weight: 600; font-size: 13px; }
+  .chip i { font-style: normal; font-weight: 400; opacity: 0.8; }
+  .chip button { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 3px; }
+  .chip button:hover { background: rgba(255, 255, 255, 0.2); }
+  .chip button .i { width: 13px; height: 13px; }
+  .try { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; background: #fff; border: 1px solid var(--line); border-radius: 4px; font-weight: 500; font-size: 13px; color: var(--ink-2); }
+  .try:hover { border-color: var(--sign); color: var(--sign); }
+  .try b { font-weight: 700; color: var(--ink); margin-left: 6px; }
+  .interp-only { display: none; }
+  body.searching .interp-only { display: contents; }
+  body.searching .plain-only { display: none; }
+  .tools { right: 16px; top: 16px; display: flex; gap: 8px; align-items: center; }
+  .seg { display: flex; background: #fff; border: 1px solid #aeb9b3; border-radius: 4px; overflow: hidden; }
+  .seg button { height: 38px; padding: 0 11px; font-weight: 600; font-size: 13px; color: var(--ink-3); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .seg button:hover:not([aria-pressed='true']) { background: #eef3f0; color: var(--ink); }
+  .sq { width: 38px; height: 38px; display: grid; place-items: center; background: #fff; border: 1px solid #aeb9b3; border-radius: 4px; color: var(--ink-2); }
+  .sq:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* corridor plates, stacked like signs on a gantry */
+  .gantry { left: 16px; top: 76px; width: 300px; display: grid; gap: 6px; }
+  .gantry h2 { margin: 0 0 2px; font-size: 12px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--ink-2); background: #fff; padding: 6px 10px; border-radius: 4px; border: 1px solid var(--line); }
+  .corridor { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 14px 8px 14px; background: var(--sign); color: #fff; border-radius: 4px; outline: 2px solid #fff; outline-offset: -4px; text-align: left; }
+  .corridor .to { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; line-height: 18px; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  .corridor .from { display: block; font-weight: 500; font-size: 12px; line-height: 16px; opacity: 0.88; }
+  .corridor .n { font-weight: 800; font-size: 26px; line-height: 28px; letter-spacing: -0.02em; }
+  .corridor:hover, .corridor[aria-pressed='true'] { background: var(--sign-dark); }
+  .corridor .i { width: 16px; height: 16px; stroke-width: 2.25; }
+
+  .legend { left: 16px; bottom: calc(var(--sheet-h) + 16px); padding: 10px 12px; width: 232px; background: #fff; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; line-height: 16px; color: var(--ink-2); }
+  .legend .keys { display: grid; gap: 7px; margin-top: 8px; }
+  .legend .keys div { display: grid; grid-template-columns: 50px 1fr; align-items: center; gap: 10px; white-space: nowrap; }
+  .legend svg { width: 50px; height: 8px; } .legend line { stroke: var(--sign); stroke-linecap: round; }
+  .zoom { right: 16px; bottom: calc(var(--sheet-h) + 16px); display: grid; background: #fff; border: 1px solid #aeb9b3; border-radius: 4px; }
+  .zoom button { width: 38px; height: 38px; display: grid; place-items: center; color: var(--ink-2); }
+  .zoom button + button { border-top: 1px solid var(--line); }
+  .zoom button:hover { background: #eef3f0; color: var(--ink); }
+  .credit { right: 64px; bottom: calc(var(--sheet-h) + 22px); font-size: 11px; color: var(--ink-2); }
+
+  /* ── docked sheet ────────────────────────────────────── */
+  .sheet { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--sheet-h); background: var(--sheet); border-top: 1px solid #aeb9b3; border-radius: 12px 12px 0 0; display: flex; flex-direction: column; }
+  .grab { display: grid; place-items: center; height: 20px; cursor: grab; }
+  .grab::before { content: ''; width: 40px; height: 4px; border-radius: 2px; background: #b9c4be; }
+  .sheet-head { display: flex; align-items: center; gap: 16px; padding: 0 20px 10px; }
+  .sheet-head h2 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+  .sheet-head h2 span { color: var(--ink-3); font-weight: 500; margin-left: 6px; }
+  .live { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: var(--sign); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--sign); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
+  .sheet-head .grow { flex: 1; }
+  .btn { height: 34px; padding: 0 12px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #aeb9b3; border-radius: 4px; font-weight: 600; font-size: 13px; background: #fff; color: var(--ink); }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--sign); border-color: var(--sign); color: #fff; }
+  .btn.primary:hover { background: var(--sign-dark); }
+  .rows { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); grid-auto-flow: column; border-top: 1px solid var(--line); }
+  .load { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-content: center; padding: 0 20px; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; }
+  .load:nth-child(n + 4) { border-left: 1px solid var(--line); }
+  .load:hover { background: #f1f6f3; }
+  .load[aria-selected='true'] { background: var(--sign-soft); }
+  .load[aria-selected='true']::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--sign); }
+  .load .r { font-weight: 700; font-size: 15px; line-height: 20px; display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .load .r span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .load .r .i { width: 15px; height: 15px; stroke-width: 2.25; color: var(--sign); }
+  .load .m { font-size: 13px; line-height: 18px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .load .p { text-align: right; font-weight: 700; font-size: 14px; line-height: 20px; white-space: nowrap; }
+  .load .p small { font-weight: 500; font-size: 12px; color: var(--ink-3); }
+  .load .t { text-align: right; font-size: 13px; line-height: 18px; color: var(--ink-3); white-space: nowrap; }
+  .none { color: var(--ink-3); font-weight: 400; }
+  .newtag { font-size: 10px; line-height: 14px; font-weight: 800; letter-spacing: 0.1em; padding: 0 5px; border-radius: 3px; background: var(--sign); color: #fff; flex: none; }
+
+  @media (min-width: 861px) {
+    /* a few results sit side by side in one row instead of one short column */
+    body.searching .rows { grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: 54px; align-content: start; }
+    body.searching .load:nth-child(n + 4) { border-left: 0; }
+    body.searching .load:nth-child(3n + 2), body.searching .load:nth-child(3n + 3) { border-left: 1px solid var(--line); }
+  }
+
+  /* ── phone ───────────────────────────────────────────── */
+  @media (max-width: 1180px) { .gantry { display: none; } .credit { left: 16px; } .find { width: calc(100vw - 440px); min-width: 400px; left: 224px; transform: none; } }
+  @media (max-width: 860px) {
+    :root { --sheet-h: 44vh; }
+    .brand .demo { display: none; }
+    .brand .plate { padding: 6px 10px; font-size: 13px; min-height: 36px; }
+    .brand .plate svg { display: none; }
+    .find { left: 12px; right: 12px; top: 64px; width: auto; min-width: 0; transform: none; }
+    .search { height: 48px; font-size: 15px; }
+    .search kbd { display: none; }
+    .tools { right: 12px; top: 12px; }
+    .tools .seg { display: none; }
+    .legend, .zoom, .credit { display: none; }
+    .rows { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; overflow: auto; }
+    .load { min-height: 60px; padding: 8px 16px; }
+    .load { border-left: 0 !important; }
+    .sheet-head { padding: 0 16px 10px; gap: 10px; }
+    .sheet-head .btn:not(.primary), .btn .lbl { display: none; }
+    .sheet-head h2 { white-space: nowrap; font-size: 16px; }
+    .live { white-space: nowrap; font-size: 12px; }
+    .chips .plain-only { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="map"><svg id="svg" role="img" aria-label="Oʻzbekiston xaritasi, yuk yoʻnalishlari bilan"></svg></div>
+
+<div class="float brand">
+  <div class="plate"><svg viewBox="0 0 28 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14C6 2 20 2 24 12"/><path d="M19 12l5 1 1-5"/></svg>Yuk xaritasi</div>
+  <span class="demo">DEMO</span>
+</div>
+
+<div class="float find">
+  <button class="search" id="search" type="button" aria-label="Qidirish">
+    <svg class="i"><use href="#i-search"/></svg>
+    <span class="q" id="q"></span>
+    <kbd>Ctrl K</kbd>
+    <span class="go"><svg class="i"><use href="#i-arrow"/></svg></span>
+  </button>
+  <div class="chips">
+    <span class="plain-only"><span class="try">Misol:<b>Samarqanddan Toshkentga</b></span></span>
+    <span class="plain-only"><span class="try">Misol:<b>20 tonna, fura, bugun</b></span></span>
+    <span class="interp-only">
+      <span class="chip"><i>dan</i> Fargʻona <button aria-label="Olib tashlash"><svg class="i"><use href="#i-close"/></svg></button></span>
+      <span class="chip"><i>ga</i> Toshkent <button aria-label="Olib tashlash"><svg class="i"><use href="#i-close"/></svg></button></span>
+      <span class="chip"><i>ogʻirlik</i> 10 t dan <button aria-label="Olib tashlash"><svg class="i"><use href="#i-close"/></svg></button></span>
+      <span class="chip"><i>yuklash</i> ertaga, 25-dek <button aria-label="Olib tashlash"><svg class="i"><use href="#i-close"/></svg></button></span>
+    </span>
+  </div>
+</div>
+
+<div class="float tools">
+  <div class="seg" role="group" aria-label="Til"><button aria-pressed="true">UZ</button><button aria-pressed="false">RU</button><button aria-pressed="false">EN</button></div>
+  <button class="sq" aria-label="Mavzu"><svg class="i"><use href="#i-moon"/></svg></button>
+</div>
+
+<nav class="float gantry" aria-label="Eng gavjum yoʻnalishlar" id="gantry"></nav>
+
+<div class="float legend"><b style="font-weight:700;color:var(--ink)">Chiziq qalinligi</b> — yoʻnalishdagi yuklar soni<div class="keys" id="legend"></div></div>
+<div class="float zoom"><button aria-label="Kattalashtirish"><svg class="i"><use href="#i-plus"/></svg></button><button aria-label="Kichraytirish"><svg class="i"><use href="#i-minus"/></svg></button></div>
+<div class="float credit">Chegaralar: Natural Earth · demo maʼlumotlar</div>
+
+<section class="sheet" aria-label="Yuklar roʻyxati">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="title">Yangi yuklar<span id="count"></span></h2>
+    <span class="live"><i></i>Jonli · <span id="stamp"></span></span>
+    <span class="grow"></span>
+    <button class="btn"><svg class="i"><use href="#i-sliders"/></svg>Filtrlar</button>
+    <button class="btn primary" aria-label="Hammasini koʻrsatish"><svg class="i"><use href="#i-list"/></svg><span class="lbl">Hammasini koʻrsatish</span><svg class="i"><use href="#i-up"/></svg></button>
+  </div>
+  <div class="rows" id="rows" role="listbox" aria-label="Yuklar"></div>
+</section>
+
+<script src="shared/content.js"></script>
+<script src="shared/geo.js"></script>
+<script src="shared/format.js"></script>
+<script src="shared/icons.js"></script>
+<script src="shared/map.js"></script>
+<script>
+(function () {
+  const D = window.FREIGHT, F = window.F, M = window.FMap
+  const BOX = { west: 55.6, east: 75.0, south: 36.9, north: 45.9 }
+  const state = { searching: false, selected: 1, corridor: -1 }
+  const list = () => (state.searching ? D.search.loads : D.loads)
+  const q = document.getElementById('q')
+  const idle = F.letters("ertaga Farg'onadan Toshkentga 10 tonna")
+  q.textContent = 'Qidiring: ' + idle
+  const arrow = '<svg class="i"><use href="#i-arrow"/></svg>'
+
+  // ── sheet ──
+  function rowHtml(l, i) {
+    const w = F.weight(l.weight), p = F.price(l.price, l.currency), truck = F.truck(l.truck)
+    const price = p ? p.replace(/\u00a0soʻm$/, '') + (l.currency === 'UZS' ? ' <small>soʻm</small>' : '') : (l.negotiable ? '<span class="none">kelishiladi</span>' : '<span class="none">—</span>')
+    return `<button class="load" role="option" data-i="${i}" aria-selected="${i === state.selected}">
+      <span class="r">${i === 0 && !state.searching ? '<span class="newtag">YANGI</span>' : ''}<span>${F.place(l.origin)}</span>${arrow}<span>${F.place(l.destination)}</span></span>
+      <span class="p">${price}</span>
+      <span class="m">${F.cargo(l.cargo)} · ${w || '—'}${truck ? ' · ' + truck : ''}</span>
+      <span class="t">${F.clock(l.posted)}</span>
+    </button>`
+  }
+  function renderSheet() {
+    const items = list().slice(0, 9)
+    document.getElementById('rows').innerHTML = items.map(rowHtml).join('')
+    document.getElementById('count').textContent = state.searching ? String(D.search.loads.length) : F.number(D.overview.activeLoads)
+    document.getElementById('title').firstChild.textContent = state.searching ? 'Topilgan yuklar' : 'Yangi yuklar'
+  }
+
+  // ── gantry: the busiest corridors right now ──
+  const top = D.routes.slice().sort((a, b) => b[2] - a[2]).slice(0, 6)
+  document.getElementById('gantry').innerHTML = '<h2>Hozir eng gavjum</h2>' + top.map(([o, d, n], i) => `<button class="corridor" data-c="${i}" aria-pressed="false"><span><span class="to">${F.place(d)}</span><span class="from">← ${F.place(o)}</span></span><span class="n">${n}</span></button>`).join('')
+
+  // ── map ──
+  const host = document.getElementById('map'), svg = document.getElementById('svg')
+  const HUBS = new Set(['tashkent', 'samarkand', 'bukhara', 'fergana', 'andijan', 'namangan', 'nukus', 'urgench', 'termez', 'qarshi', 'navoi', 'jizzakh', 'gulistan'])
+  const SIDES = { tashkent: 'ne', samarkand: 'se', bukhara: 'sw', navoi: 'w', qarshi: 'se', termez: 'e', fergana: 's', andijan: 'ne', namangan: 'ne', gulistan: 'sw', jizzakh: 'sw', urgench: 's', nukus: 'n', almaty: 'e', bishkek: 'ne', dushanbe: 's', shymkent: 'ne', ashgabat: 'e', osh: 'se', khujand: 'se' }
+  function groupRoutes(loads) { const m = new Map(); for (const l of loads) { const k = l.origin + '>' + l.destination; m.set(k, (m.get(k) || 0) + 1) } return [...m].map(([k, n]) => [...k.split('>'), n]) }
+
+  // a destination sign laid on the map: green plate, white lettering, a short stem to the dot
+  function sign(root, x, y, text, kind) {
+    const down = kind === 'from', g = M.el('g', { class: 'sign ' + kind, transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` }, root)
+    const t = M.el('text', { x: 0, y: 0, 'text-anchor': 'middle' }, g); t.textContent = text
+    const wdt = t.getComputedTextLength() + 22, top = down ? 14 : -44
+    M.el('path', { d: down ? 'M0,-4V14' : 'M0,4V-14', class: 'stem' }, g)
+    M.el('rect', { x: -wdt / 2, y: top, width: wdt, height: 30, rx: 3 }, g)
+    if (kind === 'to') M.el('rect', { x: -wdt / 2 + 3, y: top + 3, width: wdt - 6, height: 24, rx: 1.5, class: 'ring' }, g)
+    g.appendChild(t); t.setAttribute('y', top + 20)
+    return g
+  }
+
+  const redraw = M.mount(host, svg, (root, w, h) => {
+    const wide = w > 860
+    const view = M.makeView({ width: w, height: h, box: BOX, free: wide ? { top: 100, bottom: 248 + 28, left: w > 1180 ? 332 : 24, right: 24 } : { top: 124, bottom: h * 0.44 + 8, left: 4, right: 4 } })
+    M.el('rect', { width: w, height: h, class: 'sea' }, root)
+    M.drawLand(root, view)
+    const sel = list()[state.selected]
+    const corridor = state.corridor >= 0 ? top[state.corridor] : null
+    const routes = state.searching ? groupRoutes(D.search.loads) : D.routes
+    const g = M.drawRoutes(root, view, routes, state.searching ? { mode: 'line', minW: 4, maxW: 4, minOpacity: 0.85, maxOpacity: 0.85, max: 1 } : { mode: 'line', minW: 0.9, maxW: 6, max: 250, minOpacity: 0.38, maxOpacity: 0.88 })
+    if (sel || corridor) g.classList.add('dim')
+    if (corridor) { const [o, d] = corridor; const a = view.project(D.places[o].lon, D.places[o].lat), b = view.project(D.places[d].lon, D.places[d].lat); M.el('path', { d: M.arcPath(a, b, 0.16), class: 'route-case' }, root); M.el('path', { d: M.arcPath(a, b, 0.16), class: 'route-sel' }, root) }
+    const items = Object.keys(SIDES).map((slug) => ({ slug, side: SIDES[slug], r: HUBS.has(slug) ? 3.8 : 2.6, className: (HUBS.has(slug) ? 'hub ' : '') + (D.places[slug].kind === 'foreign' ? 'foreign' : '') }))
+    const hide = new Set(corridor ? corridor.slice(0, 2) : sel ? [sel.origin, sel.destination] : [])
+    const small = w < 600, keep = new Set(['tashkent', 'samarkand', 'bukhara', 'fergana', 'nukus', 'termez', 'andijan'])
+    M.drawPlaces(root, view, items.filter((i) => !hide.has(i.slug)).map((i) => (small && !keep.has(i.slug) ? Object.assign(i, { label: false }) : i)))
+    const ends = corridor ? [corridor[0], corridor[1]] : sel ? [sel.origin, sel.destination] : null
+    if (!ends) return
+    const a = view.project(D.places[ends[0]].lon, D.places[ends[0]].lat), b = view.project(D.places[ends[1]].lon, D.places[ends[1]].lat)
+    if (!corridor) { M.el('path', { d: M.arcPath(a, b, 0.16), class: 'route-case' }, root); M.el('path', { d: M.arcPath(a, b, 0.16), class: 'route-sel' }, root) }
+    M.el('circle', { cx: a[0], cy: a[1], r: 6, class: 'dot-from' }, root)
+    M.el('circle', { cx: b[0], cy: b[1], r: 6.5, class: 'dot-to' }, root)
+    sign(root, a[0], a[1], F.place(ends[0]), 'from')
+    sign(root, b[0], b[1], F.place(ends[1]), 'to')
+  })
+
+  document.getElementById('legend').innerHTML = [[1, '1 yuk'], [25, '25 yuk'], [250, '250 yuk']].map(([n, t]) => { const wd = 0.9 + (6 - 0.9) * Math.sqrt(n / 250); return `<div><svg viewBox="0 0 50 8"><line x1="3" x2="47" y1="4" y2="4" stroke-width="${wd.toFixed(1)}"/></svg><span>${t}</span></div>` }).join('')
+
+  // ── wiring ──
+  document.getElementById('rows').addEventListener('click', (e) => { const r = e.target.closest('.load'); if (!r) return; state.selected = +r.dataset.i; state.corridor = -1; for (const c of document.querySelectorAll('.corridor')) c.setAttribute('aria-pressed', 'false'); renderSheet(); redraw() })
+  document.getElementById('gantry').addEventListener('mouseover', (e) => { const c = e.target.closest('.corridor'); if (!c) return; state.corridor = +c.dataset.c; for (const x of document.querySelectorAll('.corridor')) x.setAttribute('aria-pressed', String(x === c)); redraw() })
+  document.getElementById('gantry').addEventListener('mouseleave', () => { state.corridor = -1; for (const x of document.querySelectorAll('.corridor')) x.setAttribute('aria-pressed', 'false'); redraw() })
+  function setSearching(on) { state.searching = on; state.selected = on ? 0 : 1; state.corridor = -1; document.body.classList.toggle('searching', on); q.textContent = on ? F.letters(D.search.query) : 'Qidiring: ' + idle; renderSheet(); redraw() }
+  document.getElementById('search').addEventListener('click', () => setSearching(!state.searching))
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSearching(false); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearching(true) } })
+  document.getElementById('stamp').textContent = F.clock(D.generatedAt)
+  renderSheet(); redraw()
+  document.fonts.ready.then(redraw)
+  if (location.hash === '#search') setSearching(true)
+  if (location.hash === '#corridor') { state.corridor = 0; for (const x of document.querySelectorAll('.corridor')) x.setAttribute('aria-pressed', String(x.dataset.c === '0')); redraw() }
+})()
+</script>
+</body>
+</html>

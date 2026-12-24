@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Waybill — Yuk xaritasi</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  /* Direction B: a waybill. Warm paper, ink, one vermilion stamp. Serif for the printed
+     form, typewriter mono for what was filled in. The selected waybill's route line leaves
+     the card and lands on the map. */
+  :root {
+    color-scheme: light;
+    --paper: #f1ece0;
+    --sheet: #fbf8f1;
+    --ink: #1c1a16;
+    --ink-2: #4f4b41;
+    --ink-3: #6d685b;
+    --rule: #ddd5c3;
+    --rule-2: #b7ad95;
+    --stamp: #c1401a;
+    --stamp-soft: rgba(193, 64, 26, 0.09);
+    --sea: #d5ddda;
+    --land-other: #e6dfcd;
+    --land: #f8f4e8;
+    --border: #8f8671;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --mono: 'Source Code Pro', ui-monospace, monospace;
+    --icon-w: 1.5;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 15px/22px var(--serif); font-optical-sizing: auto;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    -webkit-font-smoothing: antialiased;
+  }
+  .i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: var(--icon-w); stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .label { font: 600 10.5px/14px var(--serif); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+
+  /* ── masthead ────────────────────────────────────────── */
+  .masthead { border-bottom: 2px solid var(--ink); background: var(--paper); }
+  .top { display: grid; grid-template-columns: 340px minmax(0, 1fr) auto; align-items: end; gap: 24px; padding: 14px 24px 10px; }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand h1 { margin: 0; font: 650 28px/30px var(--serif); letter-spacing: -0.015em; }
+  .brand .demo { font: 600 10px/14px var(--mono); letter-spacing: 0.14em; color: var(--stamp); border: 1.5px solid var(--stamp); padding: 1px 6px; transform: rotate(-3deg); }
+  .find { max-width: 640px; width: 100%; justify-self: center; }
+  .find button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 4px 0 6px; border-bottom: 1.5px solid var(--ink); text-align: left; }
+  .find .q { flex: 1; min-width: 0; font: 400 16px/24px var(--mono); color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.searching .find .q { color: var(--ink); }
+  .find .go { height: 22px; padding: 0 8px; display: grid; place-items: center; font: 600 11px/22px var(--mono); border: 1.5px solid var(--ink); border-radius: 2px; }
+  .find:hover button { border-bottom-color: var(--stamp); }
+  .meta { display: flex; align-items: center; gap: 12px; padding-bottom: 6px; }
+  .seg { display: flex; font: 600 12px/18px var(--serif); letter-spacing: 0.08em; }
+  .seg button { padding: 0 8px; color: var(--ink-3); border-bottom: 2px solid transparent; }
+  .seg button[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--ink); }
+  .seg button:hover { color: var(--ink); }
+  .iconbtn { width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink-2); border-radius: 2px; }
+  .iconbtn:hover { background: var(--rule); color: var(--ink); }
+  .ledger { display: flex; align-items: baseline; gap: 0; padding: 0 24px 10px; font-size: 13px; line-height: 18px; color: var(--ink-2); }
+  .ledger .cell { display: flex; align-items: baseline; gap: 8px; padding-right: 20px; margin-right: 20px; border-right: 1px solid var(--rule-2); }
+  .ledger .cell:last-of-type { border-right: 0; }
+  .ledger b { font: 600 17px/22px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ledger .live { color: var(--stamp); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .ledger .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--stamp); animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .ledger .live i { animation: none; } }
+  .ledger .dateline { margin-left: auto; }
+
+  /* ── field: map + waybills ───────────────────────────── */
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 480px; min-height: 0; }
+  .map { position: relative; min-height: 0; min-width: 0; background: var(--sea); overflow: hidden; border-right: 1px solid var(--ink); }
+  .map > svg { position: absolute; inset: 0; display: block; }
+  .sea { fill: var(--sea); }
+  .land-uz { fill: var(--land); stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 1; stroke-linejoin: round; }
+  .land-other { fill: var(--land-other); stroke: var(--border); stroke-opacity: 0.5; stroke-width: 0.75; stroke-linejoin: round; }
+  .route { fill: var(--ink); stroke: none; }
+  .routes.dim .route { opacity: 0.1 !important; }
+  .route-sel { fill: var(--stamp); stroke: var(--sheet); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; }
+  .place-dot { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.25; }
+  .place-label { font: italic 500 12px/14px var(--serif); fill: var(--ink-2); paint-order: stroke; stroke: var(--land); stroke-width: 3.5; stroke-linejoin: round; }
+  .place.hub .place-label { font-style: normal; font-weight: 600; fill: var(--ink); font-size: 12.5px; }
+  .place.hub .place-dot { fill: var(--ink); stroke: var(--sheet); stroke-width: 1.5; }
+  .place.foreign .place-label { fill: var(--ink-3); stroke: var(--land-other); font-weight: 400; }
+  .place.foreign .place-dot { fill: none; stroke: var(--ink-3); }
+  .place.sel .place-dot { fill: var(--stamp); stroke: var(--sheet); stroke-width: 2; }
+  .place.sel.from .place-dot { fill: var(--sheet); stroke: var(--stamp); stroke-width: 2.5; }
+  .place.sel .place-label { font: 650 15px/18px var(--serif); font-style: normal; fill: var(--ink); stroke: var(--land); stroke-width: 5; }
+  .scale line { stroke: var(--ink); stroke-width: 1.5; }
+  .scale text { font: 500 10.5px/12px var(--mono); fill: var(--ink-2); }
+  .north { stroke: var(--ink); fill: none; stroke-width: 1.25; }
+  .tether { fill: none; stroke: var(--stamp); stroke-width: 1.5; }
+  .tether-dot { fill: var(--stamp); }
+
+  .panel { position: absolute; z-index: 2; background: var(--sheet); border: 1px solid var(--ink); border-radius: 2px; }
+  .legend { left: 16px; bottom: 16px; padding: 10px 12px 12px; width: 232px; }
+  .legend .rows { display: grid; gap: 6px; margin-top: 8px; font: 500 11px/14px var(--mono); color: var(--ink-2); }
+  .legend .rows div { display: grid; grid-template-columns: 54px 1fr; align-items: center; gap: 10px; }
+  .legend svg { width: 54px; height: 10px; }
+  .legend path { fill: var(--ink); }
+  .zoom { right: 16px; bottom: 16px; display: grid; }
+  .zoom button { width: 32px; height: 32px; display: grid; place-items: center; color: var(--ink-2); }
+  .zoom button + button { border-top: 1px solid var(--rule-2); }
+  .zoom button:hover { background: var(--rule); color: var(--ink); }
+  .credit { right: 56px; bottom: 20px; font-size: 11px; color: var(--ink-2); position: absolute; z-index: 2; }
+  .interp { left: 16px; top: 16px; width: 372px; padding: 12px 14px 14px; display: none; }
+  body.searching .interp { display: block; }
+  .interp header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .interp .hint { font-size: 12px; color: var(--ink-3); font-style: italic; }
+  .interp dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 0; }
+  .interp dt { font: 600 10px/14px var(--serif); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .interp dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 3px; border-bottom: 1.5px solid var(--ink); font: 500 14px/22px var(--mono); }
+  .interp dd button { color: var(--ink-3); }
+  .interp dd button:hover { color: var(--stamp); }
+  .interp dd .i { width: 13px; height: 13px; }
+  .interp .count { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+  .interp .count b { font: 600 13px var(--mono); color: var(--stamp); }
+  #tether-layer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+  /* ── the stack of waybills ───────────────────────────── */
+  .stack { display: flex; flex-direction: column; min-height: 0; background: var(--paper); }
+  .stack-head { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 20px 10px; border-bottom: 1px solid var(--rule-2); }
+  .stack-head h2 { margin: 0; font: 650 17px/22px var(--serif); }
+  .stack-head h2 span { font: 500 13px var(--mono); color: var(--ink-3); margin-left: 6px; }
+  .tools { display: flex; align-items: center; gap: 4px; }
+  .tool { height: 28px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); border: 1px solid var(--rule-2); border-radius: 2px; }
+  .tool:hover { color: var(--ink); border-color: var(--ink); }
+  .list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 14px 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+
+  .bill { position: relative; min-width: 0; background: var(--sheet); border: 1px solid var(--rule-2); border-radius: 2px; cursor: pointer; }
+  .bill:hover { border-color: var(--ink); }
+  .bill[aria-selected='true'] { border-color: var(--ink); border-width: 1.5px; background: var(--sheet); }
+  .bill .bar { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 16px 0; font: 500 11.5px/16px var(--mono); color: var(--ink-3); }
+  .bill .bar .serial { letter-spacing: 0.04em; }
+  .fresh-tag { color: var(--stamp); font-weight: 600; letter-spacing: 0.1em; }
+  .strip { display: grid; grid-template-columns: auto minmax(28px, 1fr) auto; align-items: end; gap: 10px; padding: 4px 16px 0; }
+  .strip .place-name { font: 650 20px/26px var(--serif); letter-spacing: -0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  .strip .to { text-align: right; }
+  .line { position: relative; height: 26px; align-self: end; }
+  .line svg { position: absolute; left: 0; right: 0; bottom: 5px; width: 100%; height: 12px; overflow: visible; }
+  .line .track { stroke: var(--ink); stroke-width: 1.5; }
+  .line .ticks { stroke: var(--ink-3); stroke-width: 1; }
+  .bill[aria-selected='true'] .line .track { stroke: var(--stamp); stroke-width: 2.5; }
+  .bill[aria-selected='true'] .line .ticks { stroke: var(--stamp); }
+  .line .o { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; }
+  .line .d { fill: var(--ink); }
+  .bill[aria-selected='true'] .line .o { stroke: var(--stamp); stroke-width: 2.5; }
+  .bill[aria-selected='true'] .line .d { fill: var(--stamp); }
+  .facts { display: flex; align-items: baseline; gap: 14px; padding: 6px 16px 12px; font: 400 13px/18px var(--mono); color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+  .facts .price { margin-left: auto; color: var(--ink); font-weight: 500; }
+  .facts .none { color: var(--ink-3); }
+  .facts .sep { color: var(--rule-2); }
+
+  .full { display: none; }
+  .bill[aria-selected='true'] .full { display: block; }
+  .bill[aria-selected='true'] .facts.brief { display: none; }
+  .bill[aria-selected='true'] .bar { padding-top: 12px; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 14px 16px 0; border-top: 1px solid var(--rule-2); }
+  .field { padding: 8px 0 10px; border-bottom: 1px solid var(--rule); }
+  .field:nth-child(3n + 2), .field:nth-child(3n) { padding-left: 14px; border-left: 1px solid var(--rule); }
+  .field dd { margin: 2px 0 0; font: 500 15px/22px var(--mono); }
+  .field dd.none { color: var(--ink-3); font-weight: 400; }
+  .field dt { margin: 0; }
+  .perf { position: relative; margin-top: 14px; border-top: 1.5px dashed var(--rule-2); }
+  .perf::before, .perf::after { content: ''; position: absolute; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+  .perf::before { left: -9px; clip-path: inset(0 0 0 50%); }
+  .perf::after { right: -9px; clip-path: inset(0 50% 0 0); }
+  .stub { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px 12px; }
+  .stub .price { font: 600 20px/26px var(--mono); letter-spacing: -0.01em; }
+  .stub .price small { font: 500 12px var(--mono); color: var(--ink-3); margin-left: 4px; }
+  .stub .price.none { font: 400 16px var(--mono); color: var(--ink-3); }
+  .stamp { display: inline-block; margin-top: 3px; transform: rotate(-5deg); transform-origin: left center; padding: 0 9px; border: 2px solid var(--stamp); color: var(--stamp); font: 700 13px/20px var(--mono); letter-spacing: 0.18em; border-radius: 2px; }
+  .take { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; background: var(--ink); color: var(--sheet); font: 600 13px/18px var(--serif); border-radius: 2px; letter-spacing: 0.02em; }
+  .take:hover { background: var(--stamp); }
+
+  .status { display: flex; gap: 24px; padding: 8px 24px; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--rule-2); background: var(--paper); }
+
+  /* ── phone ───────────────────────────────────────────── */
+  @media (max-width: 1100px) { main { grid-template-columns: minmax(0, 1fr) 420px; } .top { grid-template-columns: 260px minmax(0, 1fr) auto; } }
+  @media (max-width: 860px) {
+    body { grid-template-rows: auto minmax(0, 1fr); }
+    .top { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 10px 16px 8px; }
+    .find { grid-column: 1 / -1; order: 3; max-width: none; }
+    .meta .seg { display: none; }
+    .ledger { padding: 0 16px 8px; overflow: hidden; }
+    .ledger .dateline, .ledger .cell:nth-child(3) { display: none; }
+    main { grid-template-columns: 1fr; grid-template-rows: 36% minmax(0, 1fr); }
+    .map { border-right: 0; border-bottom: 1px solid var(--ink); }
+    .legend, .credit, .interp, #tether-layer { display: none !important; }
+    .stack-head { padding: 10px 16px 8px; }
+    .list { padding: 12px 16px 24px; }
+    .strip .place-name { font-size: 18px; max-width: 130px; }
+    .facts { gap: 8px; padding: 6px 12px 12px; font-size: 12px; }
+    .facts .sep { display: none; }
+    .take { padding: 0 10px; font-size: 12px; }
+    .stub { padding: 10px 12px 12px; gap: 8px; }
+    .stub .price { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="top">
+    <div class="brand"><h1>Yuk xaritasi</h1><span class="demo">DEMO</span></div>
+    <div class="find">
+      <div class="label" style="margin-bottom:2px">Qidiruv</div>
+      <button id="search" type="button" aria-label="Qidirish">
+        <svg class="i"><use href="#i-search"/></svg>
+        <span class="q" id="q"></span>
+        <span class="go">Ctrl K</span>
+      </button>
+    </div>
+    <div class="meta">
+      <div class="seg" role="group" aria-label="Til"><button aria-pressed="true">UZ</button><button aria-pressed="false">RU</button><button aria-pressed="false">EN</button></div>
+      <button class="iconbtn" aria-label="Mavzu"><svg class="i"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+  <div class="ledger">
+    <span class="cell"><span class="live"><i></i>Jonli</span></span>
+    <span class="cell"><b id="f-active"></b> faol yuk</span>
+    <span class="cell"><b id="f-routes"></b> yoʻnalish</span>
+    <span class="cell"><b id="f-24h"></b> soʻnggi 24 soatda</span>
+    <span class="dateline" id="dateline"></span>
+  </div>
+</header>
+
+<main>
+  <section class="map" id="map" aria-label="Xarita">
+    <svg id="svg" role="img" aria-label="Oʻzbekiston xaritasi, yuk yoʻnalishlari bilan"></svg>
+    <div class="panel interp" aria-label="Soʻrov talqini">
+      <header><span class="label">Soʻrov talqini</span><span class="hint">tahrirlash mumkin</span></header>
+      <dl>
+        <div><dt>Qayerdan</dt><dd>Fargʻona <button aria-label="Tahrirlash"><svg class="i"><use href="#i-close"/></svg></button></dd></div>
+        <div><dt>Qayerga</dt><dd>Toshkent <button aria-label="Tahrirlash"><svg class="i"><use href="#i-close"/></svg></button></dd></div>
+        <div><dt>Ogʻirlik</dt><dd>10 t dan <button aria-label="Tahrirlash"><svg class="i"><use href="#i-close"/></svg></button></dd></div>
+        <div><dt>Yuklash</dt><dd>ertaga, 25-dek <button aria-label="Tahrirlash"><svg class="i"><use href="#i-close"/></svg></button></dd></div>
+      </dl>
+      <div class="count"><b id="found"></b> ta yuk topildi</div>
+    </div>
+    <div class="panel legend">
+      <div class="label">Chiziq qalinligi — yoʻnalishdagi yuklar</div>
+      <div class="rows" id="legend"></div>
+    </div>
+    <div class="panel zoom"><button aria-label="Kattalashtirish"><svg class="i"><use href="#i-plus"/></svg></button><button aria-label="Kichraytirish"><svg class="i"><use href="#i-minus"/></svg></button></div>
+    <div class="credit">Chegaralar: Natural Earth</div>
+  </section>
+
+  <aside class="stack" aria-label="Yuklar roʻyxati">
+    <div class="stack-head">
+      <h2>Yuklar <span id="count"></span></h2>
+      <div class="tools"><button class="tool"><svg class="i"><use href="#i-sliders"/></svg>Filtrlar</button><button class="tool">Eng yangi<svg class="i"><use href="#i-chevron"/></svg></button></div>
+    </div>
+    <div class="list" id="list" role="listbox" aria-label="Yuklar"></div>
+  </aside>
+</main>
+<svg id="tether-layer" aria-hidden="true"></svg>
+
+<script src="shared/content.js"></script>
+<script src="shared/geo.js"></script>
+<script src="shared/format.js"></script>
+<script src="shared/icons.js"></script>
+<script src="shared/map.js"></script>
+<script>
+(function () {
+  const D = window.FREIGHT, F = window.F, M = window.FMap
+  const BOX = { west: 55.6, east: 75.2, south: 36.9, north: 45.9 }
+  const state = { searching: false, selected: 1 }
+  const list = () => (state.searching ? D.search.loads : D.loads)
+  const q = document.getElementById('q')
+  const idleText = F.letters("ertaga Farg'onadan Toshkentga 10 tonna")
+  q.textContent = idleText
+
+  // The route line of a waybill is a flexible-width SVG; renderLines() draws its ticks and end dots.
+  const routeLine = () => '<span class="line"><svg aria-hidden="true"></svg></span>'
+
+  function billHtml(l, i) {
+    const w = F.weight(l.weight), price = F.price(l.price, l.currency), truck = F.truck(l.truck), pick = F.pickup(l.pickup)
+    const priceText = price ? price.replace(/\u00a0soʻm$/, '') + (l.currency === 'UZS' ? `<small>soʻm</small>` : '') : null
+    const fresh = i === 0 && !state.searching
+    const none = '<dd class="none">—</dd>'
+    const f = (label, v) => `<div class="field"><dt class="label">${label}</dt>${v ? `<dd>${v}</dd>` : none}</div>`
+    return `<article class="bill" role="option" data-i="${i}" aria-selected="${i === state.selected}">
+      <div class="bar"><span class="serial">№ ${F.serial(l.id)}</span><span>${fresh ? '<span class="fresh-tag">YANGI</span> · ' : ''}${F.clock(l.posted)} · ${F.ago(l.posted)}</span></div>
+      <div class="strip"><span class="place-name">${F.place(l.origin)}</span>${routeLine()}<span class="place-name to">${F.place(l.destination)}</span></div>
+      <div class="facts brief"><span>${F.cargo(l.cargo)}</span><span class="sep">/</span><span>${w || '<span class="none">—</span>'}</span><span class="sep">/</span><span>${truck || '<span class="none">—</span>'}</span><span class="price">${price || (l.negotiable ? '<span class="none">kelishiladi</span>' : '<span class="none">—</span>')}</span></div>
+      <div class="full">
+        <dl class="fields" style="margin-bottom:0">
+          ${f('Yuk', F.cargo(l.cargo))}${f('Ogʻirlik', w)}${f('Mashina', truck)}
+          ${f('Yuklash', pick)}${f('Hajm', l.volume ? String(Math.round(Number(l.volume) * 10) / 10).replace('.', ',') + ' m³' : null)}<div class="field"><dt class="label">Holati</dt><dd><span class="stamp">FAOL</span></dd></div>
+        </dl>
+        <div class="perf"></div>
+        <div class="stub"><span class="price${priceText ? '' : ' none'}">${priceText || (l.negotiable ? 'kelishiladi' : 'narx koʻrsatilmagan')}</span><button class="take">Yuk egasi bilan bogʻlanish<svg class="i"><use href="#i-arrow"/></svg></button></div>
+      </div>
+    </article>`
+  }
+
+  function renderList() {
+    document.getElementById('list').innerHTML = list().map(billHtml).join('')
+    document.getElementById('count').textContent = state.searching ? D.search.loads.length : F.number(D.overview.activeLoads)
+    document.getElementById('found').textContent = D.search.loads.length
+    renderLines()
+  }
+
+  // ── map ──
+  const host = document.getElementById('map'), svg = document.getElementById('svg'), layer = document.getElementById('tether-layer')
+  const HUBS = new Set(['tashkent', 'samarkand', 'bukhara', 'fergana', 'andijan', 'namangan', 'nukus', 'urgench', 'termez', 'qarshi', 'navoi', 'jizzakh', 'gulistan'])
+  const SIDES = { tashkent: 'ne', samarkand: 'se', bukhara: 'sw', navoi: 'w', qarshi: 'se', termez: 'e', fergana: 's', andijan: 'ne', namangan: 'ne', gulistan: 'sw', jizzakh: 'sw', urgench: 's', nukus: 'n', almaty: 'e', bishkek: 'ne', dushanbe: 's', shymkent: 'ne', ashgabat: 'e', osh: 'se', khujand: 'se' }
+  function groupRoutes(loads) { const m = new Map(); for (const l of loads) { const k = l.origin + '>' + l.destination; m.set(k, (m.get(k) || 0) + 1) } return [...m].map(([k, n]) => [...k.split('>'), n]) }
+  const OPT = { mode: 'taper', bend: 0.16, minW: 1.1, maxW: 11, max: 250, minOpacity: 0.4, maxOpacity: 0.92 }
+  let lastGeometry = null
+
+  const redraw = M.mount(host, svg, (root, w, h) => {
+    const view = M.makeView({ width: w, height: h, box: BOX, free: { top: 24, bottom: 56, left: 16, right: 16 } })
+    M.el('rect', { width: w, height: h, class: 'sea' }, root)
+    M.drawLand(root, view)
+    const sel = list()[state.selected]
+    const routes = state.searching ? groupRoutes(D.search.loads) : D.routes
+    const g = M.drawRoutes(root, view, routes, state.searching ? { mode: 'taper', minW: 5, maxW: 5, minOpacity: 0.9, maxOpacity: 0.9, max: 1 } : OPT)
+    if (sel) g.classList.add('dim')
+    const items = Object.keys(SIDES).map((slug) => ({ slug, side: SIDES[slug], r: HUBS.has(slug) ? 3.6 : 2.6, className: (HUBS.has(slug) ? 'hub ' : '') + (D.places[slug].kind === 'foreign' ? 'foreign' : '') }))
+    const small = w < 600, keep = new Set(['tashkent', 'samarkand', 'bukhara', 'fergana', 'nukus', 'termez'])
+    M.drawPlaces(root, view, items.filter((i) => !sel || (i.slug !== sel.origin && i.slug !== sel.destination)).map((i) => (small && !keep.has(i.slug) ? Object.assign(i, { label: false }) : i)))
+    // scale bar: pixels per km on the parallel of the middle of the map
+    const kmPerPx = (6371 * Math.cos((41.3 * Math.PI) / 180)) / view.k, len200 = 200 / kmPerPx
+    const sc = M.el('g', { class: 'scale', transform: `translate(${w - 16 - len200 - 48},${h - 70})` }, root)
+    M.el('line', { x1: 0, x2: len200, y1: 0, y2: 0 }, sc); M.el('line', { x1: 0, x2: 0, y1: -4, y2: 4 }, sc); M.el('line', { x1: len200, x2: len200, y1: -4, y2: 4 }, sc)
+    const st = M.el('text', { x: len200 / 2, y: -8, 'text-anchor': 'middle' }, sc); st.textContent = '200 km'
+    lastGeometry = null
+    if (!sel) return
+    const a = view.project(D.places[sel.origin].lon, D.places[sel.origin].lat), b = view.project(D.places[sel.destination].lon, D.places[sel.destination].lat)
+    M.el('path', { d: M.ribbonPath(a, b, 0.16, 2, 9), class: 'route-sel' }, root)
+    const left = a[0] <= b[0]
+    M.drawPlaces(root, view, [{ slug: sel.origin, side: left ? 'nw' : 'ne', r: 5.5, className: 'sel from' }, { slug: sel.destination, side: left ? 'ne' : 'nw', r: 5.5, className: 'sel' }])
+    const c = M.control(a, b, 0.16)
+    lastGeometry = { mid: M.bezier(a, c, b, 0.5), rect: host.getBoundingClientRect() }
+    drawTether()
+  })
+
+  // the selected waybill's route line leaves the card and lands on the middle of its arc
+  function drawTether() {
+    layer.replaceChildren()
+    const card = document.querySelector('.bill[aria-selected="true"] .strip .line')
+    if (!card || !lastGeometry || window.innerWidth <= 860) return
+    const r = card.getBoundingClientRect(), box = document.querySelector('.bill[aria-selected="true"]').getBoundingClientRect(), list = document.getElementById('list').getBoundingClientRect()
+    if (r.top < list.top || r.bottom > list.bottom) return
+    const x0 = box.left, y0 = r.top + r.height - 11
+    const mx = lastGeometry.rect.left + lastGeometry.mid[0], my = lastGeometry.rect.top + lastGeometry.mid[1]
+    const dx = x0 - mx, dy = y0 - my, sgn = dy >= 0 ? 1 : -1
+    M.el('path', { d: `M${x0},${y0}C${x0 - dx * 0.55},${y0} ${mx},${my + sgn * Math.abs(dy) * 0.55} ${mx},${my}`, class: 'tether' }, layer)
+    M.el('circle', { cx: mx, cy: my, r: 4, class: 'tether-dot' }, layer)
+    M.el('circle', { cx: x0, cy: y0, r: 3, class: 'tether-dot' }, layer)
+  }
+  document.getElementById('list').addEventListener('scroll', drawTether)
+  window.addEventListener('resize', () => requestAnimationFrame(drawTether))
+
+  // ── legend ──
+  document.getElementById('legend').innerHTML = [[1, '1 yuk'], [25, '25 yuk'], [250, '250 yuk']].map(([n, t]) => {
+    const wd = 1.1 + (11 - 1.1) * Math.sqrt(n / 250)
+    return `<div><svg viewBox="0 0 54 12"><path d="${M.ribbonPath([2, 6], [52, 6], 0, Math.max(0.5, wd * 0.25), wd)}"/></svg><span>${t}</span></div>`
+  }).join('')
+
+  // ── wiring ──
+  function select(i) { state.selected = i; for (const r of document.querySelectorAll('.bill')) r.setAttribute('aria-selected', String(+r.dataset.i === i)); requestAnimationFrame(() => { renderLines(); redraw() }) }
+  function renderLines() { for (const svg of document.querySelectorAll('.line svg')) { const w = svg.getBoundingClientRect().width || 0; svg.innerHTML = `<line x1="6" x2="${w - 6}" y1="6" y2="6" class="track"/>${Array.from({ length: Math.max(0, Math.floor((w - 12) / 14) - 1) }, (_, k) => `<line x1="${6 + (k + 1) * 14}" x2="${6 + (k + 1) * 14}" y1="2" y2="10" class="ticks"/>`).join('')}<circle class="o" cx="6" cy="6" r="4.5"/><circle class="d" cx="${w - 6}" cy="6" r="5"/>` } }
+  document.getElementById('list').addEventListener('click', (e) => { const r = e.target.closest('.bill'); if (r) select(+r.dataset.i) })
+  function setSearching(on) { state.searching = on; state.selected = on ? 0 : 1; document.body.classList.toggle('searching', on); q.textContent = on ? F.letters(D.search.query) : idleText; renderList(); requestAnimationFrame(() => { renderLines(); redraw() }) }
+  document.getElementById('search').addEventListener('click', () => setSearching(!state.searching))
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSearching(false); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setSearching(true) } })
+
+  document.getElementById('f-active').textContent = F.number(D.overview.activeLoads)
+  document.getElementById('f-routes').textContent = F.number(D.overview.activeRoutes)
+  document.getElementById('f-24h').textContent = F.number(D.overview.postedLast24h)
+  document.getElementById('dateline').textContent = `24-dekabr, 2026 · ${F.clock(D.generatedAt)} Toshkent vaqti · demo maʼlumotlar`
+  renderList(); requestAnimationFrame(() => { renderLines(); redraw() })
+  document.fonts.ready.then(() => { renderLines(); redraw() })
+  if (location.hash === '#search') setSearching(true)
+})()
+</script>
+</body>
+</html>

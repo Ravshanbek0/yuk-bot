@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Freight Map: three design directions</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --ink: #16181a; --ink-2: #4a5056; --ink-3: #6a7178; --line: #d9dcdf; --bg: #f4f5f6; --card: #fff; --mark: #0a6b4b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/26px 'Onest', system-ui, sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px; }
+  h1 { margin: 0 0 12px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 6px; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; }
+  .lede { max-width: 760px; color: var(--ink-2); font-size: 18px; line-height: 28px; margin-bottom: 40px; }
+  .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 4px; display: flex; flex-direction: column; }
+  .shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #ddd; }
+  .shot iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .body { padding: 20px 20px 22px; }
+  .tag { display: inline-block; margin-bottom: 8px; padding: 0 8px; font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-2); }
+  .tag.pick { background: var(--mark); border-color: var(--mark); color: #fff; }
+  .links { display: flex; gap: 16px; margin-top: 14px; font-weight: 600; font-size: 15px; }
+  a { color: var(--mark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  dl { display: grid; grid-template-columns: 112px 1fr; gap: 6px 16px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--ink-2); }
+  dt { color: var(--ink-3); } dd { margin: 0; }
+  .why { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .why section { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+  th, td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-3); font-weight: 500; }
+  code { font: 500 13px ui-monospace, Consolas, monospace; background: #eceef0; padding: 1px 5px; border-radius: 3px; }
+  @media (max-width: 1000px) { .set, .why { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Three design directions for the home screen</h1>
+  <p class="lede">All three show the same real content: a snapshot of the live demo dataset read from the local API (<code>shared/content.js</code>), the same fourteen recent loads, the same selected load (Pop to Buxoro), and the same example search, <code>ertaga Farg'onadan Toshkentga 10 tonna</code>. They differ in layout, type and mood. Click the search bar on any page to see the interpreted-query state; press Escape to go back.</p>
+
+  <div class="set">
+    <article class="card">
+      <a class="shot" href="a-dispatch.html"><iframe src="a-dispatch.html" title="Direction A" loading="lazy" tabindex="-1"></iframe></a>
+      <div class="body">
+        <span class="tag">A · Dispatch board</span>
+        <h2>The screen kept open all day</h2>
+        <p>A table comes first, and every row carries a miniature of its own route that points the way the real arc does, in one amber signal on graphite. It is the densest of the three, twelve loads on a 1440 x 900 screen, and the most conventional: the map is a companion, not the hero.</p>
+        <dl><dt>Mood</dt><dd>control room, dark graphite, amber</dd><dt>Type</dt><dd>Fira Sans Condensed, IBM Plex Mono</dd><dt>Layout</dt><dd>board left (608 px), map right</dd><dt>Signature</dt><dd>route glyph on every row, tied to the map arc by hover and a drawing-style leader</dd></dl>
+        <div class="links"><a href="a-dispatch.html">Open</a><a href="a-dispatch.html#search">Open with search</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="b-waybill.html"><iframe src="b-waybill.html" title="Direction B" loading="lazy" tabindex="-1"></iframe></a>
+      <div class="body">
+        <span class="tag pick">B · Waybill · recommended</span>
+        <h2>Freight paperwork, made live</h2>
+        <p>The language comes from the waybill itself: serif type, typewriter numerals, a perforated stub and one vermilion stamp, and the selected waybill's route line leaves the card and lands on its arc on the map, so list and map are visibly the same object. It is the least dense, five or six loads on the same screen, and the most distinctive.</p>
+        <dl><dt>Mood</dt><dd>warm paper, ink, vermilion</dd><dt>Type</dt><dd>Source Serif 4, Source Code Pro</dd><dt>Layout</dt><dd>map left, stack of waybills right (480 px)</dd><dt>Signature</dt><dd>the waybill card and its tether to the map; the interpreted search is a form filled in</dd></dl>
+        <div class="links"><a href="b-waybill.html">Open</a><a href="b-waybill.html#search">Open with search</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="c-route-sign.html"><iframe src="c-route-sign.html" title="Direction C" loading="lazy" tabindex="-1"></iframe></a>
+      <div class="body">
+        <span class="tag">C · Route sign</span>
+        <h2>The map is the whole screen</h2>
+        <p>Highway-sign green plates and a docked sheet lie over a full-bleed map, and the sheet behaves the same on a phone as on a desktop, which makes it the easiest to grasp in ten seconds. The corridor plates look like a navigation product, though, and the sheet shows only nine loads at a time (three rows by three).</p>
+        <dl><dt>Mood</dt><dd>signage, white and green</dd><dt>Type</dt><dd>Onest only, 400 to 800</dd><dt>Layout</dt><dd>full-bleed map, floating search, bottom sheet</dd><dt>Signature</dt><dd>corridor plates, and destination signs laid on the selected route</dd></dl>
+        <div class="links"><a href="c-route-sign.html">Open</a><a href="c-route-sign.html#search">Open with search</a><a href="c-route-sign.html#corridor">Open with a plate hovered</a></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="why">
+    <section>
+      <h2>Why B</h2>
+      <p>The brief asks for one memorable element built exceptionally well. B is the only direction where that element is structural, not decoration: the waybill is the unit of data, and its route line is physically connected to the map.</p>
+      <p>Two costs to accept. It shows fewer loads per screen than A, so the system step adds a compact card for fast scanning. And its dark theme has to be designed as its own thing (dimmed paper and warm ink, not an inversion).</p>
+      <p>If the owner's priority is the dispatcher who sits in front of it for eight hours, A is the right choice. If it is the recruiter on a phone, C. The three are not mixed here on purpose; borrowing parts (A's density into B, C's sheet into B's phone layout) is possible after the choice.</p>
+    </section>
+    <section>
+      <h2>What was checked, and what was not</h2>
+      <table>
+        <tr><th>Checked</th><td>Every font renders Uzbek Latin (including oʻ and gʻ with U+02BB), Uzbek Cyrillic (ў қ ғ ҳ) and Russian: <code>tools/check_fonts.py</code> reads the font files, not a screenshot. Fonts are self-hosted (<code>fonts/</code>, OFL licences in <code>fonts/licenses</code>).</td></tr>
+        <tr><th>Found</th><td>Several popular families lack ʻ (Roboto Condensed, Sofia Sans, Geologica, JetBrains Mono, PT Mono, Manrope) or Uzbek Cyrillic letters (JetBrains Mono, Manrope); IBM Plex Sans Condensed has no basic Cyrillic in its web build. They were dropped.</td></tr>
+        <tr><th>Real data</th><td>Loads, routes, counts and the search result come from the API (<code>tools/export_content.py</code>). The map outline is Natural Earth, a stand-in for the MapLibre styles built in the system step.</td></tr>
+        <tr><th>Not yet</th><td>The second colour theme of each direction, the four widths (360, 768, 1280, 1920), contrast measurements, keyboard paths and motion. A phone layout exists for each page as a sketch only.</td></tr>
+      </table>
+    </section>
+  </div>
+</main>
+<script>
+  // scale each 1440 x 900 page down to its card
+  const fit = () => document.querySelectorAll('.shot').forEach((box) => { box.querySelector('iframe').style.transform = `scale(${box.clientWidth / 1440})` })
+  fit(); addEventListener('resize', fit)
+</script>
+</body>
+</html>
