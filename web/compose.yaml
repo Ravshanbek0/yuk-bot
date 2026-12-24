@@ -1,0 +1,114 @@
+# Development stack for the Live Freight Map.
+#
+# Every value has a default, so `make dev` works from a clean clone. To override
+# anything, copy .env.example to .env. Host ports avoid the ones the bot system
+# and other local tools use (3000, 5173, 5432, 8000).
+
+name: lfm
+
+x-backend-common: &backend-common
+  image: lfm-backend:dev
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.dev
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-dev-only}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+    DATABASE_URL: postgres://${POSTGRES_USER:-lfm}:${POSTGRES_PASSWORD:-change-me-dev-only}@db:5432/${POSTGRES_DB:-lfm}
+    REDIS_URL: redis://redis:6379/0
+    DATA_SOURCE: ${DATA_SOURCE:-demo}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    # Docker Desktop on Windows does not deliver file-change events to bind mounts.
+    WATCHFILES_FORCE_POLLING: "true"
+  volumes:
+    - ./backend:/app
+    - ./openapi:/openapi
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-lfm}
+      POSTGRES_USER: ${POSTGRES_USER:-lfm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-dev-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5440:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    <<: *backend-common
+    build:
+      context: ./backend
+      args:
+        INSTALL_DEV: "true"
+    command:
+      - sh
+      - -c
+      - python manage.py migrate --noinput && exec uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "127.0.0.1:8100:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # urlopen raises on the 503 the health endpoint returns when a dependency is down.
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  worker:
+    <<: *backend-common
+    command: ["celery", "-A", "config", "worker", "--loglevel=INFO"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  beat:
+    <<: *backend-common
+    command: ["celery", "-A", "config", "beat", "--loglevel=INFO", "--schedule", "/tmp/celerybeat-schedule"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  frontend:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["sh", "docker-dev.sh"]
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+      VITE_USE_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      - ./openapi:/openapi
+    ports:
+      - "127.0.0.1:5180:5180"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  pgdata:
+  frontend_node_modules:

@@ -1,0 +1,5 @@
+# The web project is developed on Windows and run in Linux containers and CI.
+# CRLF would break Makefiles and shell scripts, so everything under web/ is LF.
+/web/** text eol=lf
+/.github/** text eol=lf
+*.sh text eol=lf
