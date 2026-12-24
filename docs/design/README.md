@@ -1,5 +1,10 @@
 # Phase 4A: design directions
 
+> **Later change.** The owner chose B, Waybill, here, then rejected it while 4B was built: the map is for
+> a driver who has taken one load, not a dispatch board. The product uses a modern neutral look
+> instead (Onest, one teal accent, the list leads and the map helps). These three pages stay as the
+> record of what was offered. See "Phase 4B" in `docs/DECISIONS.md`.
+
 Three static home-screen pages, built from the same real demo content, so the owner can choose a
 direction before any product UI exists. Nothing here is product code: the pages are plain HTML, CSS
 and a little JavaScript, and the map is a static SVG stand-in for the MapLibre map of Phase 4B.

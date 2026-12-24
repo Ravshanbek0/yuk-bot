@@ -545,3 +545,187 @@ them in 4B), a 404 page, the real product layout at the four widths, Playwright 
 Name, so the glyph stacks keep the family name. If a stricter reading of the OFL is wanted, the
 three directories under `public/map/fonts/` and the `FONTS` constants in `style.ts` can be renamed.
 
+## Phase 4B: the map interface (2026-12-24)
+
+The home page: header, totals, list, filters, map, detail, command palette, three languages and
+four layouts. Code is in `web/frontend/src/features/{home,loads,map,palette}`.
+
+### The design changed after the first build (Waybill is superseded)
+
+4B was first built in the Waybill direction chosen in 4A (paper, serif, stamps, typewriter figures,
+a line tying the selected card to its arc). The owner rejected it: the map is for a driver who has
+taken one load and wants to see where it goes, not a dispatch board. So:
+
+- **The list leads, the map helps.** The product is a list of loads with filters. The map is calm:
+  a faint web of routes, regional centres only until zoomed in, and when a load is open, its one
+  route in the accent colour with the two ends named. The old Waybill code (`Tether`, `Masthead`
+  "ledger", `Stamp`) is gone.
+- **A modern, neutral look.** Cool grey canvas, white cards, slate ink, one teal accent
+  (`#0f766e` light, `#2dd4bf` dark), radii of 6, 10 and 14 px, one soft shadow for popovers,
+  hairlines elsewhere. Onest is the only webfont (one variable file per Latin, Latin Extended,
+  Cyrillic and Cyrillic Extended subset; the browser fetches the subsets a page uses, and the
+  Uzbek modifier letter ʻ is in the Latin Extended one); figures use `tabular-nums`. The map's
+  label glyphs are Onest too (Medium, SemiBold, Bold), rebuilt with `web/tools/glyphs`. Source Serif
+  4 and Source Code Pro were removed from the project.
+- **Still within the brief's list of things not to do:** no gradients, no glass, no glow, one icon set
+  at one stroke weight (1.75), badges use text and colour, never colour alone.
+- The `/design` page and `tokens.ts` were rewritten for this look; every `ui-*` class kept its name.
+  4A's static directions stay in `docs/design/` as the record of what was offered and chosen.
+
+### State and data
+
+- **The URL is the state.** Filters are query parameters named like the API's (`origin`,
+  `destination`, `truck_type`, `cargo_type`, `weight_min`, `weight_max`, `pickup_from`,
+  `pickup_to`, `currency`, `price_min`, `price_max`). The open load is `load=<uuid>`, a focused
+  route is `route=<origin>~<destination>`. Nothing is copied into component state, so Back, a
+  reload and a shared link show the same view. Typing in a field replaces the history entry;
+  opening a load or a route pushes one. Every parameter is validated on the way in and dropped if
+  it is wrong or contradicts another (a price needs a currency, a minimum cannot exceed its
+  maximum), so a hand-edited link never reaches the API as a 400. `~` is written as it is, not as
+  `%7E`: the form encoder would escape it and the link would be harder to read.
+- **List and map share one set.** Both take the same filters, so the list and the map can never
+  describe different loads. A focused route narrows only the list (`toApiQuery` lets the route
+  override origin and destination); the map keeps showing all routes with that one highlighted.
+- **The live stream, and what it may not do.** A new load is folded into the map's route counts
+  and the header counters at once, and the new route is drawn once. It joins the top of the list
+  only when that cannot move what the reader is looking at: the list is scrolled to its top and the
+  pointer is not over it and focus is not inside it. Otherwise it waits behind a "N new" button,
+  which floats over the list's lower edge, outside the scrolling box, so it never covers a card.
+  The cards below an insertion slide down with a FLIP animation (`transform` only, 220 ms); the new
+  card fades in 120 ms later so the two movements do not overlap. A load that expires leaves the
+  list at once; the map is refetched 3 s later (one expiry says nothing about the others on its
+  route). The stream hook (`stream.ts`) backs off on errors, treats a drop shorter than 2.5 s as
+  nothing (the server ends connections on purpose), has a 45 s watchdog, follows `online`/`offline`,
+  and after a gap longer than 10 s asks the page to refetch the map, the list and the counters
+  instead of trusting the server's replay buffer.
+- **Untrusted stream data.** `load.created` carries a whole load; `parseStreamLoad` checks the
+  fields the page relies on and ignores the event if one is wrong. A stream event never changes
+  anything it does not match: `matchesFilters` mirrors the server's filter rules, with the same
+  edge cases (a null value never matches a filter on it; an inactive load never matches).
+
+### The map
+
+- **A route drawing itself.** MapLibre GL 6.23 has no `line-trim-offset`, so the one-time draw of a
+  new route runs in `requestAnimationFrame`: a LineString that grows along the arc in a separate
+  `fresh` source, 600 ms ease-out, then it fades through an opacity transition. With
+  `prefers-reduced-motion` it appears at once and fades.
+- **Calm by default.** The route web is drawn at 5 % opacity plus 20 % of the route's weight, so
+  the busiest corridors read and the rest is texture. Regional centres are always labelled; district
+  towns and places abroad appear from zoom 6. The open load's route is drawn in the accent colour
+  with a hollow origin and a solid destination, and both ends carry a bold label from their own
+  layer (`route-end-labels`). The ordinary dot and label of those two places step aside through a
+  `setFilter` (`placeFilters` in `style.ts`), otherwise the name is drawn twice.
+- **The camera has one owner at a time.** With no load open it fits the shown routes when the
+  filters change (600 ms, 0 with reduced motion, never closer than zoom 7). Opening a load frames
+  its route once per selection (500 ms, padding 72 px, 104 px on the right on a narrow map so an end
+  never hides under the zoom buttons) and re-frames only when the phone sheet changes height and the
+  visitor has not moved the map. Closing it returns to the whole shown set. The first version had
+  both effects running at once and the whole-set fit won, so the opened route sat in a map zoomed out
+  to the country; the screenshot of the 768 px route state showed it.
+- **Limits are wide on purpose.** `maxBounds` is 40–92 °E, 14–58 °N. The first version (a tight box
+  around Central Asia) also capped how far out a tall phone canvas could zoom, so the country did
+  not fit and, with the sheet over the lower half, the camera could not be centred above it. The
+  bundled outline covers the whole world, so nothing outside the box is bare.
+- **`isStyleLoaded()` is the wrong gate.** It is false whenever any tile is loading, so a data
+  update that arrived during a pan was dropped. The map now only checks that its own sources exist.
+
+### Layouts
+
+- **Four, not one that stretches** (`data-layout` on the page): phone below 760 px; tablet 760–1099
+  px (list column 350 px, filters in a disclosure); laptop (list column 460 px, filters in a
+  disclosure, two columns inside it); wide, 1700 px and up (a 300 px rail with the filters always
+  open and a 500 px list). Touch sizes (44 px) come from `(pointer: coarse)`, not from the width.
+- **Phone sheet.** A full-screen map with a draggable sheet with three snap points: a 96 px strip,
+  half the screen, full (8 px of map stays visible, as a hint that it can be pulled down). Only
+  `transform` changes while dragging, a tap steps up, the handle button takes the arrow keys (its
+  focus ring is drawn on the grab bar, not around the whole row), the body is `inert` at the
+  lowest point. Filters open as a full-screen dialog with an "N loads" button to apply.
+- **Where the Demo badge goes.** Beside the title on wider screens; on a phone it moves onto the map
+  so the header keeps room for search, language and theme. A line under the header says the data is
+  synthetic.
+
+### Components
+
+- **Combobox** (ARIA 1.2: focus stays in the input, `aria-activedescendant`, arrows, Enter, Escape),
+  **Dialog** (the native `<dialog>`: the browser traps focus, makes the page inert, closes on
+  Escape and returns focus), **command palette** (Ctrl/Cmd+K; places, the eight busiest routes,
+  actions: clear filters, theme, languages; local filtering ignores case and the Uzbek apostrophes).
+- **The list is a complete alternative to the map**: a listbox with a roving tabindex, arrows,
+  Home/End and Escape, every card named as one sentence ("Toshkent dan Samarqand ga, Sement, 19,4 t,
+  Fura, 2 150 000 soʻm").
+- **A missing value is a dash, never a zero** (weight, truck, price on a card). A card with no price
+  says "narx ko'rsatilmagan" or "kelishiladi" as the data says.
+
+### Two critique rounds (brief 6.7)
+
+Screenshots: `docs/screenshots/4b/round-1` and `round-2`, produced by `npm run shots -- <dir>` in
+`web/frontend` (Playwright driving the installed Edge; no browser is downloaded). 360, 768, 1280 and
+1920 px, light and dark, in these states: home, a load open, filters, command palette, route focus,
+empty result, 404, phone sheet at two snap points (360 only), and Russian for home, open load and
+filters. That is 72 images (at 1920 px the filters are a rail that is always open, so that image
+equals the home one). `report.json` next to the images has, for each, horizontal overflow, text cut
+off by a box that hides its overflow, console errors and touch targets under 44 px. Only round 2
+(the final state) is committed; round 1 is 17 MB and stays on the owner's disk. Round 1's report
+has three failed entries (the script looked for a filters button that does not exist at 1920 px);
+the script was fixed in round 2.
+
+Round 1, the five weakest things and what was done:
+
+1. A selected route was framed and then refitted to the whole country by a second effect, so the
+   map showed a speck on a country-sized map. One owner of the camera at a time (see The map).
+2. The "N new" button was a zero-height sticky element over the first card. It now floats over the
+   list's lower edge.
+3. The open route's ends were named twice (ordinary label plus end label). The ordinary ones are
+   filtered out while a route is open.
+4. The filter form was one tall column under the list heading on a laptop. It is two columns there.
+5. Touch targets under 44 px: language buttons at 768, the text fields, the palette input, the map's
+   attribution. All raised; the attribution button keeps its 24 px box and gets a 44 px hit area from
+   an invisible pseudo-element, which the script cannot see (it still lists that one button).
+   Also fixed in this round: the empty-state buttons were centred under left-aligned text, the
+   route banner truncated the route on a phone (it wraps to two lines now), the phone language
+   control was heavier than the buttons around it.
+
+Found by looking at round 2, not by the script: on a 360 px phone in Russian the totals row ("1 361
+активный груз · 658 маршрута") was cut off at the right edge, because the row's box hides its
+overflow and the page-level overflow check cannot see that. The row now wraps, and the script has a
+"clipped text" check for exactly this case (it skips deliberate ellipses and screen-reader-only text).
+
+Round 2, the five weakest things that are still there:
+
+1. Browsers draw `<input type="date">` in their own locale (`mm/dd/yyyy` in an English browser); the
+   page cannot change that without a custom date picker, which is more code than it is worth now.
+2. The attribution line (required by OpenFreeMap, OpenMapTiles, OpenStreetMap and Natural Earth)
+   takes two lines on a 380 px map.
+3. A new card slides in at the top of the list while the cards below move for 220 ms. It was
+   checked in screenshots of single moments, not as a recording, and not on a phone.
+4. With ~650 routes in view the web is texture, not information; the palette's "busiest routes"
+   carries the ranking.
+5. Not checked: a screen reader, Safari, Firefox, a real phone. Only Edge (Chromium) was driven.
+
+### Measured (rerun: `npm test`, `npm run build` in `web/frontend`, or `make test-frontend`)
+
+- 229 frontend tests in 18 files pass natively; `lint`, `typecheck` and `format:check` are clean.
+- Production build, gzip in brackets: main chunk 440 kB (140), `/design` page 69 kB (18), map chunk
+  990 kB (263) loaded only when a map is on screen, CSS 60 kB (12) + map CSS 71 kB (10), Onest
+  subsets 11–34 kB each (the browser fetches only the ones a page needs). The map chunk is MapLibre
+  itself; Vite warns about it being over 500 kB and the warning stays.
+- Round 2 report: 0 px horizontal overflow, 0 clipped boxes and 0 console errors in all 72 images.
+  Touch targets under 44 px at 360 and 768 px: only the map's attribution toggle (24 px box, 44 px
+  hit area; see above). The 1280 and 1920 px runs also list mouse-only controls and the attribution
+  links, which are not touch layouts.
+
+### Traps worth remembering
+
+- A CSS file added with a new `@import` is not picked up by the running Vite and Tailwind v4
+  setup, neither by reload nor by HMR: the page renders unstyled. `docker compose -p lfm restart
+  frontend` (from `web/`) fixes it. Restart it after a lockfile change too.
+- jsdom has no `showModal()`, `scrollIntoView`, `matchMedia` or layout. `src/test/setup.ts` adds
+  stand-ins for the first two; `useMediaQuery` has a fallback for the third. The real `<dialog>`
+  behaviour is checked in a browser, not in the unit tests.
+- The built-in browser pane has a device pixel ratio of 1.25, so a screenshot of an emulated
+  1280×800 viewport shows only its top-left 1024×640 CSS pixels. That looks like a cropped layout
+  and is not one; use the Playwright script for full views.
+- A grid item's default minimum width is its content: a date input inflated its column past the
+  300 px rail. `.ui-field` and `.ui-search` use `minmax(0, 1fr)`.
+- MapLibre's attribution button is a background image that repeats if its box is made larger than
+  the image: enlarge the hit area with a pseudo-element, not the box.

@@ -78,3 +78,5 @@ Thumbs.db
 /web/**/.coverage
 /web/**/htmlcov/
 /web/backend/staticfiles/
+# Critique round 1 images (17 MB); round 2 is the committed record.
+/docs/screenshots/4b/round-1/*.png
