@@ -59,6 +59,10 @@ USE_TZ = True
 REDIS_URL = env("REDIS_URL")
 
 CELERY_BROKER_URL = REDIS_URL
+# Results are kept for five minutes only. Real tasks are fire-and-forget; this lets
+# `make smoke` read the answer of core.ping and so prove the worker ran the task.
+CELERY_RESULT_BACKEND = REDIS_URL
+CELERY_RESULT_EXPIRES = 300
 CELERY_TIMEZONE = "UTC"
 CELERY_TASK_TIME_LIMIT = 60
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True

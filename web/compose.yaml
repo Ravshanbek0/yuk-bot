@@ -108,6 +108,14 @@ services:
     depends_on:
       backend:
         condition: service_started
+    healthcheck:
+      # Without this, `make up --wait` calls the container ready while `npm install`
+      # is still running on the first start, and the page is not served yet.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5180/"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 30s
 
 volumes:
   pgdata:

@@ -52,7 +52,7 @@ ps:
 smoke:
 	curl --fail --silent --show-error http://localhost:8100/api/v1/health
 	curl --fail --silent --show-error http://localhost:5180/api/v1/health
-	$(COMPOSE) exec -T backend python -c "from apps.core.tasks import ping; print('celery:', ping.delay().get(timeout=15))"
+	$(COMPOSE) exec -T backend python manage.py shell -c "from apps.core.tasks import ping; print('celery:', ping.delay().get(timeout=15))"
 
 test: test-backend test-frontend
 
