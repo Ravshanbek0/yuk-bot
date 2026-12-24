@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "apps.geo",
     "apps.loads",
     "apps.ingest",
+    "apps.stats",
 ]
 
 # No sessions, no auth, no admin: the public site has no accounts, so none of that
@@ -70,6 +71,58 @@ CELERY_TIMEZONE = "UTC"
 CELERY_TASK_TIME_LIMIT = 60
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 
+# Shared cache: rate-limit counters and cached statistics. Short timeouts, so a Redis
+# that stops answering slows the API a little instead of hanging it.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "lfm",
+        "OPTIONS": {"socket_connect_timeout": 1, "socket_timeout": 1},
+    }
+}
+
+# Live stream. A Redis Stream is both the pub/sub channel and the replay log, which is
+# what makes `Last-Event-ID` resume possible. About 2000 events cover several hours.
+EVENT_STREAM_KEY = "lfm:events"
+EVENT_STREAM_MAXLEN = 2000
+STREAM_HEARTBEAT_SECONDS = 15
+# Connections are recycled so a stuck one cannot live forever; clients resume seamlessly.
+STREAM_MAX_SECONDS = 900
+STREAM_RETRY_MS = 3000
+# Each open stream is one task and one Redis connection. Past this the server answers 503
+# (with Retry-After) instead of running out of connections for everyone.
+STREAM_MAX_CONNECTIONS = env.int("STREAM_MAX_CONNECTIONS", default=500)
+
+# Demo liveness (brief 5.5): a new load every DEMO_DRIP_MIN..MAX seconds. Released loads
+# live a few hours, so the number of active loads settles instead of growing; the limit is
+# a backstop that stops the release if anything ever pushes the total past it.
+DEMO_ACTIVE_LIMIT = env.int("DEMO_ACTIVE_LIMIT", default=2000)
+DEMO_DRIP_MIN_SECONDS = env.int("DEMO_DRIP_MIN_SECONDS", default=10)
+DEMO_DRIP_MAX_SECONDS = env.int("DEMO_DRIP_MAX_SECONDS", default=25)
+DEMO_DRIP_LIFETIME_HOURS = (1, 6)
+DEMO_HISTORY_DAYS = 90
+
+# `expires` drops a tick that nobody picked up in time. Without it, a worker that is down for
+# an hour would come back to thousands of stale one-second ticks.
+CELERY_BEAT_SCHEDULE: dict[str, dict[str, object]] = {
+    "expire-due-loads": {
+        "task": "ingest.expire_due",
+        "schedule": 10.0,
+        "options": {"expires": 30},
+    },
+}
+if DATA_SOURCE == "demo":
+    CELERY_BEAT_SCHEDULE |= {
+        # Ticks every second; the task itself decides when the next load is due.
+        "demo-drip": {"task": "ingest.demo_drip", "schedule": 1.0, "options": {"expires": 5}},
+        "demo-prune": {
+            "task": "ingest.demo_prune",
+            "schedule": 3600.0,
+            "options": {"expires": 600},
+        },
+    }
+
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
@@ -77,6 +130,17 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "UNAUTHENTICATED_USER": None,
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "EXCEPTION_HANDLER": "apps.core.errors.exception_handler",
+    "DEFAULT_THROTTLE_CLASSES": ["apps.core.throttling.PublicThrottle"],
+    "DEFAULT_THROTTLE_RATES": {
+        "public": env("THROTTLE_PUBLIC", default="240/min"),
+        "stream": env("THROTTLE_STREAM", default="20/min"),
+        "health": env("THROTTLE_HEALTH", default="300/min"),
+    },
+    # How many reverse proxies stand in front of the app. 0 means the X-Forwarded-For
+    # header is ignored, so a client cannot dodge its limit by forging it. The production
+    # Compose file sets 1 when the proxy is added (Phase 7).
+    "NUM_PROXIES": env.int("NUM_PROXIES", default=0),
 }
 
 SPECTACULAR_SETTINGS = {
@@ -88,6 +152,11 @@ SPECTACULAR_SETTINGS = {
     "ENUM_NAME_OVERRIDES": {
         "ComponentStateEnum": "apps.core.serializers.COMPONENT_STATES",
         "HealthStatusEnum": "apps.core.serializers.HEALTH_STATUSES",
+        "CargoTypeEnum": "apps.loads.vocab.CargoType",
+        "TruckTypeEnum": "apps.loads.vocab.TruckType",
+        "CurrencyEnum": "apps.loads.models.Currency",
+        "LoadStatusEnum": "apps.loads.models.LoadStatus",
+        "LocationKindEnum": "apps.geo.models.LocationKind",
     },
 }
 
@@ -99,8 +168,18 @@ LOGGING = {
     "formatters": {
         "plain": {"format": "%(asctime)s %(levelname)s %(name)s: %(message)s"},
     },
+    "filters": {"no_query_string": {"()": "apps.core.log_filters.NoQueryString"}},
     "handlers": {
         "console": {"class": "logging.StreamHandler", "formatter": "plain"},
+    },
+    "loggers": {
+        # What a visitor types must not end up in the logs (it can be anything, a phone
+        # number included). Two places would write it. Django logs the path of every 4xx
+        # request: a 400 or 404 is the visitor's mistake, not a fault of ours, so only
+        # server errors are logged. And uvicorn's access line ends with the query string,
+        # which is where a search box text lands: the filter cuts it off.
+        "django.request": {"level": "ERROR"},
+        "uvicorn.access": {"filters": ["no_query_string"]},
     },
     "root": {"handlers": ["console"], "level": LOG_LEVEL},
 }

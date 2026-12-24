@@ -21,16 +21,187 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/loads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Loads, newest first, with filters and cursor pagination. */
+        get: operations["loads_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loads/{public_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description One load by its public id. Expired loads stay readable, so shared links keep working. */
+        get: operations["loads_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loads/map": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Active loads folded into one entry per route: what the map draws. */
+        get: operations["loads_map"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/loads/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description A long-lived response of `text/event-stream`. Events:
+         *
+         *     * `load.created`: data is a load, the same object `GET /loads` returns.
+         *     * `load.expired`: data is `{"public_ids": [...]}`.
+         *     * `heartbeat`: data is `{"time": ...}`, sent when nothing else happens, no id.
+         *     * `stream.resync`: events may have been missed; reload `GET /loads/map`.
+         *
+         *     Events carry ids. Applying one twice is harmless (a created load replaces the one with the same `public_id`; an expired id that is not shown is ignored), so after a resync a client can simply reload and carry on. The server ends each connection after a while; reconnecting with `Last-Event-ID` loses nothing.
+         */
+        get: operations["loads_stream"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/locations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Autocomplete: places whose name or any alias starts a word with the query. */
+        get: operations["locations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stats/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Counts of what is on offer now. */
+        get: operations["stats_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stats/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The busiest routes of a period, with median prices per currency. */
+        get: operations["stats_routes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        CargoCount: {
+            cargo_type: components["schemas"]["CargoTypeEnum"];
+            count: number;
+        };
+        /**
+         * @description * `cement` - Cement
+         *     * `building_materials` - Building Materials
+         *     * `grain_flour` - Grain Flour
+         *     * `fruit_vegetables` - Fruit Vegetables
+         *     * `food` - Food
+         *     * `textiles` - Textiles
+         *     * `cotton` - Cotton
+         *     * `furniture` - Furniture
+         *     * `appliances` - Appliances
+         *     * `household` - Household
+         *     * `metal` - Metal
+         *     * `chemicals` - Chemicals
+         *     * `fertilizer` - Fertilizer
+         *     * `fuel` - Fuel
+         *     * `vehicles_parts` - Vehicles Parts
+         *     * `machinery` - Machinery
+         *     * `packaging` - Packaging
+         *     * `other` - Other
+         * @enum {string}
+         */
+        CargoTypeEnum: "cement" | "building_materials" | "grain_flour" | "fruit_vegetables" | "food" | "textiles" | "cotton" | "furniture" | "appliances" | "household" | "metal" | "chemicals" | "fertilizer" | "fuel" | "vehicles_parts" | "machinery" | "packaging" | "other";
         /**
          * @description * `ok` - ok
          *     * `down` - down
          * @enum {string}
          */
         ComponentStateEnum: "ok" | "down";
+        /**
+         * @description * `UZS` - Uzs
+         *     * `USD` - Usd
+         * @enum {string}
+         */
+        CurrencyEnum: "UZS" | "USD";
+        Error: {
+            error: components["schemas"]["ErrorBody"];
+        };
+        ErrorBody: {
+            /** @description Stable machine-readable code, e.g. validation_error. */
+            code: string;
+            /** @description Human-readable summary. May change. */
+            message: string;
+            /** @description Per-field messages for validation errors, retry_after_seconds for throttling. */
+            details: unknown;
+        };
         Health: {
             status: components["schemas"]["HealthStatusEnum"];
             database: components["schemas"]["ComponentStateEnum"];
@@ -44,6 +215,228 @@ export interface components {
          * @enum {string}
          */
         HealthStatusEnum: "ok" | "degraded";
+        /** @description A load as listed and as streamed. Nothing here identifies a person: see Load. */
+        Load: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly origin: components["schemas"]["LocationRef"];
+            readonly destination: components["schemas"]["LocationRef"];
+            readonly cargo_type: components["schemas"]["CargoTypeEnum"];
+            /** Format: decimal */
+            readonly weight_tons: string | null;
+            /** Format: decimal */
+            readonly volume_m3: string | null;
+            readonly truck_type: (components["schemas"]["TruckTypeEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** Format: decimal */
+            readonly price_amount: string | null;
+            readonly price_currency: (components["schemas"]["CurrencyEnum"] | components["schemas"]["NullEnum"]) | null;
+            readonly price_negotiable: boolean;
+            /** Format: date */
+            readonly pickup_date: string | null;
+            /** Format: date-time */
+            readonly posted_at: string;
+            /** Format: date-time */
+            readonly expires_at: string;
+            readonly status: components["schemas"]["LoadStatusEnum"];
+        };
+        /** @description A load as listed and as streamed. Nothing here identifies a person: see Load. */
+        LoadDetail: {
+            /** Format: uuid */
+            readonly public_id: string;
+            readonly origin: components["schemas"]["Location"];
+            readonly destination: components["schemas"]["Location"];
+            readonly cargo_type: components["schemas"]["CargoTypeEnum"];
+            /** Format: decimal */
+            readonly weight_tons: string | null;
+            /** Format: decimal */
+            readonly volume_m3: string | null;
+            readonly truck_type: (components["schemas"]["TruckTypeEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** Format: decimal */
+            readonly price_amount: string | null;
+            readonly price_currency: (components["schemas"]["CurrencyEnum"] | components["schemas"]["NullEnum"]) | null;
+            readonly price_negotiable: boolean;
+            /** Format: date */
+            readonly pickup_date: string | null;
+            /** Format: date-time */
+            readonly posted_at: string;
+            /** Format: date-time */
+            readonly expires_at: string;
+            readonly status: components["schemas"]["LoadStatusEnum"];
+            readonly source: components["schemas"]["SourceEnum"];
+            readonly repost_count: number;
+            /** Format: double */
+            readonly parse_confidence: number | null;
+        };
+        /** @description Active loads folded into one entry per route, for drawing the map in one request. */
+        LoadMap: {
+            /**
+             * Format: date-time
+             * @description When this was computed; it is cached for seconds.
+             */
+            generated_at: string;
+            total_loads: number;
+            places: components["schemas"]["MapPlace"][];
+            routes: components["schemas"]["MapRoute"][];
+        };
+        LoadPage: {
+            results: components["schemas"]["Load"][];
+            /** @description Pass as `cursor` to get the next page; null on the last page. */
+            next_cursor: string | null;
+        };
+        /**
+         * @description * `active` - Active
+         *     * `expired` - Expired
+         *     * `closed` - Closed
+         * @enum {string}
+         */
+        LoadStatusEnum: "active" | "expired" | "closed";
+        /** @description A place on its own (autocomplete, load detail): the reference plus its region. */
+        Location: {
+            readonly slug: string;
+            readonly kind: components["schemas"]["LocationKindEnum"];
+            readonly country_code: string;
+            readonly name_uz: string;
+            readonly name_ru: string;
+            readonly name_en: string;
+            /** Format: double */
+            readonly latitude: number;
+            /** Format: double */
+            readonly longitude: number;
+            readonly region: components["schemas"]["Region"] | null;
+        };
+        /**
+         * @description * `region_centre` - Region Centre
+         *     * `district_town` - District Town
+         *     * `foreign` - Foreign
+         * @enum {string}
+         */
+        LocationKindEnum: "region_centre" | "district_town" | "foreign";
+        /** @description A place inside another object (a load, a route): names and coordinates, no region. */
+        LocationRef: {
+            readonly slug: string;
+            readonly kind: components["schemas"]["LocationKindEnum"];
+            readonly country_code: string;
+            readonly name_uz: string;
+            readonly name_ru: string;
+            readonly name_en: string;
+            /** Format: double */
+            readonly latitude: number;
+            /** Format: double */
+            readonly longitude: number;
+        };
+        /** @description A place on its own (autocomplete, load detail): the reference plus its region. */
+        LocationSuggestion: {
+            readonly slug: string;
+            readonly kind: components["schemas"]["LocationKindEnum"];
+            readonly country_code: string;
+            readonly name_uz: string;
+            readonly name_ru: string;
+            readonly name_en: string;
+            /** Format: double */
+            readonly latitude: number;
+            /** Format: double */
+            readonly longitude: number;
+            readonly region: components["schemas"]["Region"] | null;
+            /** @description The written form that matched the query; null when no query was given. */
+            readonly matched_alias: string | null;
+        };
+        /** @description A place inside another object (a load, a route): names and coordinates, no region. */
+        MapPlace: {
+            readonly slug: string;
+            readonly kind: components["schemas"]["LocationKindEnum"];
+            readonly country_code: string;
+            readonly name_uz: string;
+            readonly name_ru: string;
+            readonly name_en: string;
+            /** Format: double */
+            readonly latitude: number;
+            /** Format: double */
+            readonly longitude: number;
+        };
+        MapRoute: {
+            /** @description Slug of a place listed in `places`. */
+            origin: string;
+            /** @description Slug of a place listed in `places`. */
+            destination: string;
+            /** @description Loads on this route that match the filters. */
+            count: number;
+            /** Format: date-time */
+            latest_posted_at: string;
+        };
+        /** @enum {unknown} */
+        NullEnum: null;
+        Overview: {
+            /** @description Where the loads come from, e.g. `demo`. */
+            data_source: string;
+            /** @description True while the data is synthetic. Show it wherever these figures are shown. */
+            is_demo: boolean;
+            /**
+             * Format: date-time
+             * @description When this was computed; it is cached for a while.
+             */
+            generated_at: string;
+            active_loads: number;
+            /** @description Distinct origin and destination pairs. */
+            active_routes: number;
+            /** @description Loads posted in the last 24 hours. */
+            posted_last_24h: number;
+            active_by_cargo_type: components["schemas"]["CargoCount"][];
+        };
+        PriceFigure: {
+            currency: components["schemas"]["CurrencyEnum"];
+            /** @description Loads with a stated price in this currency. */
+            sample_size: number;
+            /**
+             * Format: decimal
+             * @description Null when sample_size is below 5: too few to be a figure.
+             */
+            median_price: string | null;
+        };
+        Region: {
+            slug: string;
+            name_uz: string;
+            name_ru: string;
+            name_en: string;
+        };
+        RouteFigure: {
+            origin: components["schemas"]["LocationRef"];
+            destination: components["schemas"]["LocationRef"];
+            /** @description Loads posted on this route in the window. */
+            loads: number;
+            /** @description One entry per currency that appears; currencies are never mixed. */
+            prices: components["schemas"]["PriceFigure"][];
+        };
+        RouteStats: {
+            /** @description Where the loads come from, e.g. `demo`. */
+            data_source: string;
+            /** @description True while the data is synthetic. Show it wherever these figures are shown. */
+            is_demo: boolean;
+            /**
+             * Format: date-time
+             * @description When this was computed; it is cached for a while.
+             */
+            generated_at: string;
+            window_days: number;
+            routes: components["schemas"]["RouteFigure"][];
+        };
+        /**
+         * @description * `demo` - Demo
+         * @enum {string}
+         */
+        SourceEnum: "demo";
+        /**
+         * @description * `fura` - Fura
+         *     * `refrigerator` - Refrigerator
+         *     * `isuzu` - Isuzu
+         *     * `gazel` - Gazel
+         *     * `flatbed` - Flatbed
+         *     * `tanker` - Tanker
+         *     * `container` - Container
+         *     * `dump` - Dump
+         *     * `van` - Van
+         * @enum {string}
+         */
+        TruckTypeEnum: "fura" | "refrigerator" | "isuzu" | "gazel" | "flatbed" | "tanker" | "container" | "dump" | "van";
     };
     responses: never;
     parameters: never;
@@ -76,6 +469,407 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    loads_list: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `cement` - Cement
+                 *     * `building_materials` - Building Materials
+                 *     * `grain_flour` - Grain Flour
+                 *     * `fruit_vegetables` - Fruit Vegetables
+                 *     * `food` - Food
+                 *     * `textiles` - Textiles
+                 *     * `cotton` - Cotton
+                 *     * `furniture` - Furniture
+                 *     * `appliances` - Appliances
+                 *     * `household` - Household
+                 *     * `metal` - Metal
+                 *     * `chemicals` - Chemicals
+                 *     * `fertilizer` - Fertilizer
+                 *     * `fuel` - Fuel
+                 *     * `vehicles_parts` - Vehicles Parts
+                 *     * `machinery` - Machinery
+                 *     * `packaging` - Packaging
+                 *     * `other` - Other
+                 */
+                cargo_type?: "cement" | "building_materials" | "grain_flour" | "fruit_vegetables" | "food" | "textiles" | "cotton" | "furniture" | "appliances" | "household" | "metal" | "chemicals" | "fertilizer" | "fuel" | "vehicles_parts" | "machinery" | "packaging" | "other";
+                /**
+                 * @description Only loads priced in this currency. Required with price_min or price_max.
+                 *
+                 *     * `UZS` - Uzs
+                 *     * `USD` - Usd
+                 */
+                currency?: "UZS" | "USD";
+                /** @description The `next_cursor` of the previous page. Keep the filters the same. */
+                cursor?: string;
+                /** @description Slug of the place it goes to. */
+                destination?: string;
+                /** @description Slug of a region: loads that end anywhere in it. */
+                destination_region?: string;
+                limit?: number;
+                /** @description Slug of the place the load starts in. */
+                origin?: string;
+                /** @description Slug of a region: loads that start anywhere in it. */
+                origin_region?: string;
+                /** @description First pickup day, inclusive. */
+                pickup_from?: string;
+                /** @description Last pickup day, inclusive. */
+                pickup_to?: string;
+                /** @description First day the load was posted, in Asia/Tashkent, inclusive. */
+                posted_from?: string;
+                /** @description Last day the load was posted, in Asia/Tashkent, inclusive. */
+                posted_to?: string;
+                price_max?: string;
+                price_min?: string;
+                /**
+                 * @description `active` loads can still be taken; `expired` ones are kept for history.
+                 *
+                 *     * `active` - active
+                 *     * `expired` - expired
+                 *     * `all` - all
+                 */
+                status?: "active" | "expired" | "all";
+                /**
+                 * @description * `fura` - Fura
+                 *     * `refrigerator` - Refrigerator
+                 *     * `isuzu` - Isuzu
+                 *     * `gazel` - Gazel
+                 *     * `flatbed` - Flatbed
+                 *     * `tanker` - Tanker
+                 *     * `container` - Container
+                 *     * `dump` - Dump
+                 *     * `van` - Van
+                 */
+                truck_type?: "fura" | "refrigerator" | "isuzu" | "gazel" | "flatbed" | "tanker" | "container" | "dump" | "van";
+                /** @description Tons, inclusive. */
+                weight_max?: string;
+                /** @description Tons, inclusive. */
+                weight_min?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoadPage"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    loads_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoadDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    loads_map: {
+        parameters: {
+            query?: {
+                /**
+                 * @description * `cement` - Cement
+                 *     * `building_materials` - Building Materials
+                 *     * `grain_flour` - Grain Flour
+                 *     * `fruit_vegetables` - Fruit Vegetables
+                 *     * `food` - Food
+                 *     * `textiles` - Textiles
+                 *     * `cotton` - Cotton
+                 *     * `furniture` - Furniture
+                 *     * `appliances` - Appliances
+                 *     * `household` - Household
+                 *     * `metal` - Metal
+                 *     * `chemicals` - Chemicals
+                 *     * `fertilizer` - Fertilizer
+                 *     * `fuel` - Fuel
+                 *     * `vehicles_parts` - Vehicles Parts
+                 *     * `machinery` - Machinery
+                 *     * `packaging` - Packaging
+                 *     * `other` - Other
+                 */
+                cargo_type?: "cement" | "building_materials" | "grain_flour" | "fruit_vegetables" | "food" | "textiles" | "cotton" | "furniture" | "appliances" | "household" | "metal" | "chemicals" | "fertilizer" | "fuel" | "vehicles_parts" | "machinery" | "packaging" | "other";
+                /**
+                 * @description Only loads priced in this currency. Required with price_min or price_max.
+                 *
+                 *     * `UZS` - Uzs
+                 *     * `USD` - Usd
+                 */
+                currency?: "UZS" | "USD";
+                /** @description Slug of the place it goes to. */
+                destination?: string;
+                /** @description Slug of a region: loads that end anywhere in it. */
+                destination_region?: string;
+                /** @description Slug of the place the load starts in. */
+                origin?: string;
+                /** @description Slug of a region: loads that start anywhere in it. */
+                origin_region?: string;
+                /** @description First pickup day, inclusive. */
+                pickup_from?: string;
+                /** @description Last pickup day, inclusive. */
+                pickup_to?: string;
+                /** @description First day the load was posted, in Asia/Tashkent, inclusive. */
+                posted_from?: string;
+                /** @description Last day the load was posted, in Asia/Tashkent, inclusive. */
+                posted_to?: string;
+                price_max?: string;
+                price_min?: string;
+                /**
+                 * @description * `fura` - Fura
+                 *     * `refrigerator` - Refrigerator
+                 *     * `isuzu` - Isuzu
+                 *     * `gazel` - Gazel
+                 *     * `flatbed` - Flatbed
+                 *     * `tanker` - Tanker
+                 *     * `container` - Container
+                 *     * `dump` - Dump
+                 *     * `van` - Van
+                 */
+                truck_type?: "fura" | "refrigerator" | "isuzu" | "gazel" | "flatbed" | "tanker" | "container" | "dump" | "van";
+                /** @description Tons, inclusive. */
+                weight_max?: string;
+                /** @description Tons, inclusive. */
+                weight_min?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoadMap"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    loads_stream: {
+        parameters: {
+            query?: {
+                format?: "json" | "sse";
+                /** @description Resume after this event id. Browsers send the `Last-Event-ID` header on their own when a stream drops; use this when you create a new connection yourself. The header wins if both are given. */
+                last_event_id?: string;
+            };
+            header?: {
+                /** @description Event id of the last event received. */
+                "Last-Event-ID"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                    "text/event-stream": components["schemas"]["Error"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                    "text/event-stream": components["schemas"]["Error"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                    "text/event-stream": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    locations_list: {
+        parameters: {
+            query?: {
+                limit?: number;
+                /** @description Part of a place name in Uzbek Latin, Uzbek Cyrillic, Russian or English; common misspellings match too. Without it, the regional centres are returned. */
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LocationSuggestion"][];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    stats_overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Overview"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    stats_routes: {
+        parameters: {
+            query?: {
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RouteStats"];
+                };
+            };
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
                 };
             };
         };

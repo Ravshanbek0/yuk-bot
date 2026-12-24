@@ -11,7 +11,7 @@ later, as dispatchers do, so that de-duplication has real work to do.
 import hashlib
 import math
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from itertools import accumulate
@@ -100,6 +100,20 @@ class DemoGenerator:
                         records.append(self._render(truth, index, variant, later))
         records.sort(key=lambda record: (record.posted_at, record.source_ref))
         return records
+
+    def live_load(self, posted_at: datetime, lifetime: timedelta) -> SourceLoad:
+        """One new post made at `posted_at` for the live demo, open for `lifetime`.
+
+        The route and facts are drawn the same way as for the history (same hubs, same
+        prices), but the random sequence depends on the moment, so every call gives a
+        different load and the same moment always gives the same one. The reference is
+        derived from the moment too, so releasing it twice is harmless (ingestion is
+        idempotent) and it can never equal a history reference.
+        """
+        stamp = posted_at.astimezone(UTC)
+        self.rng = random.Random(f"{self.config.seed}|live|{stamp.isoformat()}")  # noqa: S311
+        truth = replace(self._make_truth(stamp), expires_at=stamp + lifetime)
+        return self._render(truth, int(stamp.timestamp() * 1_000_000), 0, stamp)
 
     # -- when posts arrive ------------------------------------------------------------
 

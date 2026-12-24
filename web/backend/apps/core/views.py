@@ -5,6 +5,8 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.throttling import HealthThrottle
+
 from .serializers import HealthSerializer
 from .services.health import build_report
 
@@ -14,6 +16,7 @@ class HealthView(APIView):
 
     authentication_classes: list[type] = []
     permission_classes = [AllowAny]
+    throttle_classes = [HealthThrottle]
 
     @extend_schema(
         operation_id="health",

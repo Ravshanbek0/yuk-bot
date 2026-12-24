@@ -2,20 +2,25 @@
 
 Two layers are tested. The detector (`apps/ingest/privacy.py`) is tested on many layouts.
 The structure is tested end to end: records that carry phone numbers, handles and names
-in every field that could hold them are ingested, then every table and every log line is
-searched for those exact values. Phase 3 adds API responses to the same search.
+in every field that could hold them are ingested, then every table, every log line, every
+API response and every event on the live stream is searched for those exact values.
 """
 
 import logging
 from decimal import Decimal
 from typing import Any
+from urllib.parse import quote
 
 import pytest
+import redis
+from django.conf import settings
+from django.test import Client
 
 from apps.ingest.privacy import contains_personal_data, find_personal_data, redact
 from apps.ingest.services import ingest
 from apps.ingest.tests.factories import NOW, database_text, make_record
 from apps.ingest.types import SourceLoad
+from apps.loads.events import announce_created
 from apps.loads.models import Load
 
 PHONES = [
@@ -206,3 +211,86 @@ def test_a_stored_load_has_only_codes_numbers_dates_and_places() -> None:
     }
     assert load.cargo_type == "cement"
     assert load.truck_type == "fura"
+
+
+# --- Phase 3: the API and the live stream --------------------------------------------------
+
+_ENDPOINTS = [
+    "/api/v1/loads?status=all&limit=100",
+    "/api/v1/loads?status=all&origin=tashkent&destination=samarkand",
+    "/api/v1/loads/map",
+    "/api/v1/stats/overview",
+    "/api/v1/stats/routes?days=90&limit=50",
+    "/api/v1/locations",
+    "/api/v1/locations?q=tosh",
+    "/api/v1/locations?q=samar",
+    "/api/v1/health",
+]
+
+
+@pytest.mark.usefixtures("locations")
+def test_personal_data_reaches_no_api_response_no_stream_event_and_no_log(
+    caplog: pytest.LogCaptureFixture,
+    event_log: redis.Redis,
+    django_capture_on_commit_callbacks: Any,
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    records = [
+        _hostile_record("a"),
+        _hostile_record(
+            "b",
+            origin="Toshkent +998 90 123 45 67 @secret_dispatcher",
+            destination="Samarqand (Aziz Karimov) t.me/secret_dispatcher",
+            cargo_type="Sement 90 123 45 67 Aziz",
+            truck_type="fura @secret_dispatcher",
+            weight_tons=Decimal("18"),
+        ),
+    ]
+    with django_capture_on_commit_callbacks(execute=True):
+        report = ingest(records, source="demo", now=NOW, on_created=announce_created)
+    assert report.created == 2
+    client = Client()
+    public_ids = list(Load.objects.values_list("public_id", flat=True))
+
+    responses = {url: client.get(url) for url in _ENDPOINTS}
+    responses |= {f"/api/v1/loads/{pid}": client.get(f"/api/v1/loads/{pid}") for pid in public_ids}
+
+    # the endpoints returned data, so the search below is not over empty answers
+    assert responses["/api/v1/loads?status=all&limit=100"].json()["results"]
+    assert all(r.status_code == 200 for r in responses.values())
+    for url, response in responses.items():
+        body = response.content.decode()
+        for needle in NEEDLES:
+            assert needle not in body, f"{needle!r} found in the response of {url}"
+
+    # every event published for those loads
+    published = str(event_log.xrange(settings.EVENT_STREAM_KEY))
+    assert "load.created" in published
+    for needle in NEEDLES:
+        assert needle not in published, f"{needle!r} found on the event stream"
+
+    for needle in NEEDLES:
+        assert needle not in caplog.text, f"{needle!r} found in the logs"
+
+
+@pytest.mark.usefixtures("locations")
+def test_what_a_visitor_types_is_never_logged_even_when_it_is_refused(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    client = Client()
+    typed = "+998 90 123 45 67 @secret_dispatcher Aziz Karimov"
+
+    # a search box and filter boxes are the one place a visitor can type a phone number
+    for url in (
+        f"/api/v1/locations?q={quote(typed)}",
+        f"/api/v1/loads?origin={quote(typed)}",
+        f"/api/v1/loads?cargo_type={quote(typed)}",
+        f"/api/v1/loads?cursor={quote(typed)}",
+        f"/api/v1/loads/stream?last_event_id={quote(typed)}",
+        f"/api/v1/loads/{quote(typed)}",
+    ):
+        assert client.get(url).status_code in {200, 400, 404}
+
+    for needle in NEEDLES:
+        assert needle not in caplog.text, f"{needle!r} was written to the logs"

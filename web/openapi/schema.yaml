@@ -27,8 +27,676 @@ paths:
               schema:
                 $ref: '#/components/schemas/Health'
           description: ''
+  /api/v1/loads:
+    get:
+      operationId: loads_list
+      description: Loads, newest first, with filters and cursor pagination.
+      parameters:
+      - in: query
+        name: cargo_type
+        schema:
+          enum:
+          - cement
+          - building_materials
+          - grain_flour
+          - fruit_vegetables
+          - food
+          - textiles
+          - cotton
+          - furniture
+          - appliances
+          - household
+          - metal
+          - chemicals
+          - fertilizer
+          - fuel
+          - vehicles_parts
+          - machinery
+          - packaging
+          - other
+          type: string
+          minLength: 1
+        description: |-
+          * `cement` - Cement
+          * `building_materials` - Building Materials
+          * `grain_flour` - Grain Flour
+          * `fruit_vegetables` - Fruit Vegetables
+          * `food` - Food
+          * `textiles` - Textiles
+          * `cotton` - Cotton
+          * `furniture` - Furniture
+          * `appliances` - Appliances
+          * `household` - Household
+          * `metal` - Metal
+          * `chemicals` - Chemicals
+          * `fertilizer` - Fertilizer
+          * `fuel` - Fuel
+          * `vehicles_parts` - Vehicles Parts
+          * `machinery` - Machinery
+          * `packaging` - Packaging
+          * `other` - Other
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - UZS
+          - USD
+          type: string
+          minLength: 1
+        description: |-
+          Only loads priced in this currency. Required with price_min or price_max.
+
+          * `UZS` - Uzs
+          * `USD` - Usd
+      - in: query
+        name: cursor
+        schema:
+          type: string
+          maxLength: 200
+          minLength: 1
+        description: The `next_cursor` of the previous page. Keep the filters the
+          same.
+      - in: query
+        name: destination
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: Slug of the place it goes to.
+      - in: query
+        name: destination_region
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: 'Slug of a region: loads that end anywhere in it.'
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 50
+      - in: query
+        name: origin
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: Slug of the place the load starts in.
+      - in: query
+        name: origin_region
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: 'Slug of a region: loads that start anywhere in it.'
+      - in: query
+        name: pickup_from
+        schema:
+          type: string
+          format: date
+        description: First pickup day, inclusive.
+      - in: query
+        name: pickup_to
+        schema:
+          type: string
+          format: date
+        description: Last pickup day, inclusive.
+      - in: query
+        name: posted_from
+        schema:
+          type: string
+          format: date
+        description: First day the load was posted, in Asia/Tashkent, inclusive.
+      - in: query
+        name: posted_to
+        schema:
+          type: string
+          format: date
+        description: Last day the load was posted, in Asia/Tashkent, inclusive.
+      - in: query
+        name: price_max
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      - in: query
+        name: price_min
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      - in: query
+        name: status
+        schema:
+          enum:
+          - active
+          - expired
+          - all
+          type: string
+          default: active
+          minLength: 1
+        description: |-
+          `active` loads can still be taken; `expired` ones are kept for history.
+
+          * `active` - active
+          * `expired` - expired
+          * `all` - all
+      - in: query
+        name: truck_type
+        schema:
+          enum:
+          - fura
+          - refrigerator
+          - isuzu
+          - gazel
+          - flatbed
+          - tanker
+          - container
+          - dump
+          - van
+          type: string
+          minLength: 1
+        description: |-
+          * `fura` - Fura
+          * `refrigerator` - Refrigerator
+          * `isuzu` - Isuzu
+          * `gazel` - Gazel
+          * `flatbed` - Flatbed
+          * `tanker` - Tanker
+          * `container` - Container
+          * `dump` - Dump
+          * `van` - Van
+      - in: query
+        name: weight_max
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        description: Tons, inclusive.
+      - in: query
+        name: weight_min
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        description: Tons, inclusive.
+      tags:
+      - loads
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoadPage'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/loads/{public_id}:
+    get:
+      operationId: loads_retrieve
+      description: One load by its public id. Expired loads stay readable, so shared
+        links keep working.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - loads
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoadDetail'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/loads/map:
+    get:
+      operationId: loads_map
+      description: 'Active loads folded into one entry per route: what the map draws.'
+      parameters:
+      - in: query
+        name: cargo_type
+        schema:
+          enum:
+          - cement
+          - building_materials
+          - grain_flour
+          - fruit_vegetables
+          - food
+          - textiles
+          - cotton
+          - furniture
+          - appliances
+          - household
+          - metal
+          - chemicals
+          - fertilizer
+          - fuel
+          - vehicles_parts
+          - machinery
+          - packaging
+          - other
+          type: string
+          minLength: 1
+        description: |-
+          * `cement` - Cement
+          * `building_materials` - Building Materials
+          * `grain_flour` - Grain Flour
+          * `fruit_vegetables` - Fruit Vegetables
+          * `food` - Food
+          * `textiles` - Textiles
+          * `cotton` - Cotton
+          * `furniture` - Furniture
+          * `appliances` - Appliances
+          * `household` - Household
+          * `metal` - Metal
+          * `chemicals` - Chemicals
+          * `fertilizer` - Fertilizer
+          * `fuel` - Fuel
+          * `vehicles_parts` - Vehicles Parts
+          * `machinery` - Machinery
+          * `packaging` - Packaging
+          * `other` - Other
+      - in: query
+        name: currency
+        schema:
+          enum:
+          - UZS
+          - USD
+          type: string
+          minLength: 1
+        description: |-
+          Only loads priced in this currency. Required with price_min or price_max.
+
+          * `UZS` - Uzs
+          * `USD` - Usd
+      - in: query
+        name: destination
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: Slug of the place it goes to.
+      - in: query
+        name: destination_region
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: 'Slug of a region: loads that end anywhere in it.'
+      - in: query
+        name: origin
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: Slug of the place the load starts in.
+      - in: query
+        name: origin_region
+        schema:
+          type: string
+          pattern: ^[-a-zA-Z0-9_]+$
+          minLength: 1
+        description: 'Slug of a region: loads that start anywhere in it.'
+      - in: query
+        name: pickup_from
+        schema:
+          type: string
+          format: date
+        description: First pickup day, inclusive.
+      - in: query
+        name: pickup_to
+        schema:
+          type: string
+          format: date
+        description: Last pickup day, inclusive.
+      - in: query
+        name: posted_from
+        schema:
+          type: string
+          format: date
+        description: First day the load was posted, in Asia/Tashkent, inclusive.
+      - in: query
+        name: posted_to
+        schema:
+          type: string
+          format: date
+        description: Last day the load was posted, in Asia/Tashkent, inclusive.
+      - in: query
+        name: price_max
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      - in: query
+        name: price_min
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+      - in: query
+        name: truck_type
+        schema:
+          enum:
+          - fura
+          - refrigerator
+          - isuzu
+          - gazel
+          - flatbed
+          - tanker
+          - container
+          - dump
+          - van
+          type: string
+          minLength: 1
+        description: |-
+          * `fura` - Fura
+          * `refrigerator` - Refrigerator
+          * `isuzu` - Isuzu
+          * `gazel` - Gazel
+          * `flatbed` - Flatbed
+          * `tanker` - Tanker
+          * `container` - Container
+          * `dump` - Dump
+          * `van` - Van
+      - in: query
+        name: weight_max
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        description: Tons, inclusive.
+      - in: query
+        name: weight_min
+        schema:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        description: Tons, inclusive.
+      tags:
+      - loads
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoadMap'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/loads/stream:
+    get:
+      operationId: loads_stream
+      description: |-
+        A long-lived response of `text/event-stream`. Events:
+
+        * `load.created`: data is a load, the same object `GET /loads` returns.
+        * `load.expired`: data is `{"public_ids": [...]}`.
+        * `heartbeat`: data is `{"time": ...}`, sent when nothing else happens, no id.
+        * `stream.resync`: events may have been missed; reload `GET /loads/map`.
+
+        Events carry ids. Applying one twice is harmless (a created load replaces the one with the same `public_id`; an expired id that is not shown is ignored), so after a resync a client can simply reload and carry on. The server ends each connection after a while; reconnecting with `Last-Event-ID` loses nothing.
+      parameters:
+      - in: header
+        name: Last-Event-ID
+        schema:
+          type: string
+        description: Event id of the last event received.
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - sse
+      - in: query
+        name: last_event_id
+        schema:
+          type: string
+        description: Resume after this event id. Browsers send the `Last-Event-ID`
+          header on their own when a stream drops; use this when you create a new
+          connection yourself. The header wins if both are given.
+      tags:
+      - loads
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            text/event-stream:
+              schema:
+                type: string
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            text/event-stream:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/locations:
+    get:
+      operationId: locations_list
+      description: 'Autocomplete: places whose name or any alias starts a word with
+        the query.'
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          maximum: 25
+          minimum: 1
+          default: 10
+      - in: query
+        name: q
+        schema:
+          type: string
+          maxLength: 100
+        description: Part of a place name in Uzbek Latin, Uzbek Cyrillic, Russian
+          or English; common misspellings match too. Without it, the regional centres
+          are returned.
+      tags:
+      - locations
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LocationSuggestion'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/stats/overview:
+    get:
+      operationId: stats_overview
+      description: Counts of what is on offer now.
+      tags:
+      - stats
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+  /api/v1/stats/routes:
+    get:
+      operationId: stats_routes
+      description: The busiest routes of a period, with median prices per currency.
+      parameters:
+      - in: query
+        name: days
+        schema:
+          type: integer
+          maximum: 90
+          minimum: 1
+          default: 30
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 1
+          default: 10
+      tags:
+      - stats
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteStats'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: ''
 components:
   schemas:
+    CargoCount:
+      type: object
+      properties:
+        cargo_type:
+          $ref: '#/components/schemas/CargoTypeEnum'
+        count:
+          type: integer
+      required:
+      - cargo_type
+      - count
+    CargoTypeEnum:
+      enum:
+      - cement
+      - building_materials
+      - grain_flour
+      - fruit_vegetables
+      - food
+      - textiles
+      - cotton
+      - furniture
+      - appliances
+      - household
+      - metal
+      - chemicals
+      - fertilizer
+      - fuel
+      - vehicles_parts
+      - machinery
+      - packaging
+      - other
+      type: string
+      description: |-
+        * `cement` - Cement
+        * `building_materials` - Building Materials
+        * `grain_flour` - Grain Flour
+        * `fruit_vegetables` - Fruit Vegetables
+        * `food` - Food
+        * `textiles` - Textiles
+        * `cotton` - Cotton
+        * `furniture` - Furniture
+        * `appliances` - Appliances
+        * `household` - Household
+        * `metal` - Metal
+        * `chemicals` - Chemicals
+        * `fertilizer` - Fertilizer
+        * `fuel` - Fuel
+        * `vehicles_parts` - Vehicles Parts
+        * `machinery` - Machinery
+        * `packaging` - Packaging
+        * `other` - Other
     ComponentStateEnum:
       enum:
       - ok
@@ -37,6 +705,38 @@ components:
       description: |-
         * `ok` - ok
         * `down` - down
+    CurrencyEnum:
+      enum:
+      - UZS
+      - USD
+      type: string
+      description: |-
+        * `UZS` - Uzs
+        * `USD` - Usd
+    Error:
+      type: object
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorBody'
+      required:
+      - error
+    ErrorBody:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Stable machine-readable code, e.g. validation_error.
+        message:
+          type: string
+          description: Human-readable summary. May change.
+        details:
+          nullable: true
+          description: Per-field messages for validation errors, retry_after_seconds
+            for throttling.
+      required:
+      - code
+      - details
+      - message
     Health:
       type: object
       properties:
@@ -62,3 +762,604 @@ components:
       description: |-
         * `ok` - ok
         * `degraded` - degraded
+    Load:
+      type: object
+      description: 'A load as listed and as streamed. Nothing here identifies a person:
+        see Load.'
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        origin:
+          allOf:
+          - $ref: '#/components/schemas/LocationRef'
+          readOnly: true
+        destination:
+          allOf:
+          - $ref: '#/components/schemas/LocationRef'
+          readOnly: true
+        cargo_type:
+          allOf:
+          - $ref: '#/components/schemas/CargoTypeEnum'
+          readOnly: true
+        weight_tons:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        volume_m3:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        truck_type:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/TruckTypeEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        price_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        price_currency:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/CurrencyEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        price_negotiable:
+          type: boolean
+          readOnly: true
+        pickup_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        posted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/LoadStatusEnum'
+          readOnly: true
+      required:
+      - cargo_type
+      - destination
+      - expires_at
+      - origin
+      - pickup_date
+      - posted_at
+      - price_amount
+      - price_currency
+      - price_negotiable
+      - public_id
+      - status
+      - truck_type
+      - volume_m3
+      - weight_tons
+    LoadDetail:
+      type: object
+      description: 'A load as listed and as streamed. Nothing here identifies a person:
+        see Load.'
+      properties:
+        public_id:
+          type: string
+          format: uuid
+          readOnly: true
+        origin:
+          allOf:
+          - $ref: '#/components/schemas/Location'
+          readOnly: true
+        destination:
+          allOf:
+          - $ref: '#/components/schemas/Location'
+          readOnly: true
+        cargo_type:
+          allOf:
+          - $ref: '#/components/schemas/CargoTypeEnum'
+          readOnly: true
+        weight_tons:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        volume_m3:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        truck_type:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/TruckTypeEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        price_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        price_currency:
+          readOnly: true
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/CurrencyEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        price_negotiable:
+          type: boolean
+          readOnly: true
+        pickup_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        posted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/LoadStatusEnum'
+          readOnly: true
+        source:
+          allOf:
+          - $ref: '#/components/schemas/SourceEnum'
+          readOnly: true
+        repost_count:
+          type: integer
+          readOnly: true
+        parse_confidence:
+          type: number
+          format: double
+          readOnly: true
+          nullable: true
+      required:
+      - cargo_type
+      - destination
+      - expires_at
+      - origin
+      - parse_confidence
+      - pickup_date
+      - posted_at
+      - price_amount
+      - price_currency
+      - price_negotiable
+      - public_id
+      - repost_count
+      - source
+      - status
+      - truck_type
+      - volume_m3
+      - weight_tons
+    LoadMap:
+      type: object
+      description: Active loads folded into one entry per route, for drawing the map
+        in one request.
+      properties:
+        generated_at:
+          type: string
+          format: date-time
+          description: When this was computed; it is cached for seconds.
+        total_loads:
+          type: integer
+        places:
+          type: array
+          items:
+            $ref: '#/components/schemas/MapPlace'
+        routes:
+          type: array
+          items:
+            $ref: '#/components/schemas/MapRoute'
+      required:
+      - generated_at
+      - places
+      - routes
+      - total_loads
+    LoadPage:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Load'
+        next_cursor:
+          type: string
+          nullable: true
+          description: Pass as `cursor` to get the next page; null on the last page.
+      required:
+      - next_cursor
+      - results
+    LoadStatusEnum:
+      enum:
+      - active
+      - expired
+      - closed
+      type: string
+      description: |-
+        * `active` - Active
+        * `expired` - Expired
+        * `closed` - Closed
+    Location:
+      type: object
+      description: 'A place on its own (autocomplete, load detail): the reference
+        plus its region.'
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/LocationKindEnum'
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        name_uz:
+          type: string
+          readOnly: true
+        name_ru:
+          type: string
+          readOnly: true
+        name_en:
+          type: string
+          readOnly: true
+        latitude:
+          type: number
+          format: double
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          readOnly: true
+        region:
+          allOf:
+          - $ref: '#/components/schemas/Region'
+          readOnly: true
+          nullable: true
+      required:
+      - country_code
+      - kind
+      - latitude
+      - longitude
+      - name_en
+      - name_ru
+      - name_uz
+      - region
+      - slug
+    LocationKindEnum:
+      enum:
+      - region_centre
+      - district_town
+      - foreign
+      type: string
+      description: |-
+        * `region_centre` - Region Centre
+        * `district_town` - District Town
+        * `foreign` - Foreign
+    LocationRef:
+      type: object
+      description: 'A place inside another object (a load, a route): names and coordinates,
+        no region.'
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/LocationKindEnum'
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        name_uz:
+          type: string
+          readOnly: true
+        name_ru:
+          type: string
+          readOnly: true
+        name_en:
+          type: string
+          readOnly: true
+        latitude:
+          type: number
+          format: double
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          readOnly: true
+      required:
+      - country_code
+      - kind
+      - latitude
+      - longitude
+      - name_en
+      - name_ru
+      - name_uz
+      - slug
+    LocationSuggestion:
+      type: object
+      description: 'A place on its own (autocomplete, load detail): the reference
+        plus its region.'
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/LocationKindEnum'
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        name_uz:
+          type: string
+          readOnly: true
+        name_ru:
+          type: string
+          readOnly: true
+        name_en:
+          type: string
+          readOnly: true
+        latitude:
+          type: number
+          format: double
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          readOnly: true
+        region:
+          allOf:
+          - $ref: '#/components/schemas/Region'
+          readOnly: true
+          nullable: true
+        matched_alias:
+          type: string
+          readOnly: true
+          nullable: true
+          description: The written form that matched the query; null when no query
+            was given.
+      required:
+      - country_code
+      - kind
+      - latitude
+      - longitude
+      - matched_alias
+      - name_en
+      - name_ru
+      - name_uz
+      - region
+      - slug
+    MapPlace:
+      type: object
+      description: 'A place inside another object (a load, a route): names and coordinates,
+        no region.'
+      properties:
+        slug:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/LocationKindEnum'
+          readOnly: true
+        country_code:
+          type: string
+          readOnly: true
+        name_uz:
+          type: string
+          readOnly: true
+        name_ru:
+          type: string
+          readOnly: true
+        name_en:
+          type: string
+          readOnly: true
+        latitude:
+          type: number
+          format: double
+          readOnly: true
+        longitude:
+          type: number
+          format: double
+          readOnly: true
+      required:
+      - country_code
+      - kind
+      - latitude
+      - longitude
+      - name_en
+      - name_ru
+      - name_uz
+      - slug
+    MapRoute:
+      type: object
+      properties:
+        origin:
+          type: string
+          description: Slug of a place listed in `places`.
+        destination:
+          type: string
+          description: Slug of a place listed in `places`.
+        count:
+          type: integer
+          description: Loads on this route that match the filters.
+        latest_posted_at:
+          type: string
+          format: date-time
+      required:
+      - count
+      - destination
+      - latest_posted_at
+      - origin
+    NullEnum:
+      enum:
+      - null
+    Overview:
+      type: object
+      properties:
+        data_source:
+          type: string
+          description: Where the loads come from, e.g. `demo`.
+        is_demo:
+          type: boolean
+          description: True while the data is synthetic. Show it wherever these figures
+            are shown.
+        generated_at:
+          type: string
+          format: date-time
+          description: When this was computed; it is cached for a while.
+        active_loads:
+          type: integer
+        active_routes:
+          type: integer
+          description: Distinct origin and destination pairs.
+        posted_last_24h:
+          type: integer
+          description: Loads posted in the last 24 hours.
+        active_by_cargo_type:
+          type: array
+          items:
+            $ref: '#/components/schemas/CargoCount'
+      required:
+      - active_by_cargo_type
+      - active_loads
+      - active_routes
+      - data_source
+      - generated_at
+      - is_demo
+      - posted_last_24h
+    PriceFigure:
+      type: object
+      properties:
+        currency:
+          $ref: '#/components/schemas/CurrencyEnum'
+        sample_size:
+          type: integer
+          description: Loads with a stated price in this currency.
+        median_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,12}(?:\.\d{0,2})?$
+          nullable: true
+          description: 'Null when sample_size is below 5: too few to be a figure.'
+      required:
+      - currency
+      - median_price
+      - sample_size
+    Region:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 40
+          pattern: ^[-a-zA-Z0-9_]+$
+        name_uz:
+          type: string
+          maxLength: 100
+        name_ru:
+          type: string
+          maxLength: 100
+        name_en:
+          type: string
+          maxLength: 100
+      required:
+      - name_en
+      - name_ru
+      - name_uz
+      - slug
+    RouteFigure:
+      type: object
+      properties:
+        origin:
+          $ref: '#/components/schemas/LocationRef'
+        destination:
+          $ref: '#/components/schemas/LocationRef'
+        loads:
+          type: integer
+          description: Loads posted on this route in the window.
+        prices:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceFigure'
+          description: One entry per currency that appears; currencies are never mixed.
+      required:
+      - destination
+      - loads
+      - origin
+      - prices
+    RouteStats:
+      type: object
+      properties:
+        data_source:
+          type: string
+          description: Where the loads come from, e.g. `demo`.
+        is_demo:
+          type: boolean
+          description: True while the data is synthetic. Show it wherever these figures
+            are shown.
+        generated_at:
+          type: string
+          format: date-time
+          description: When this was computed; it is cached for a while.
+        window_days:
+          type: integer
+        routes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RouteFigure'
+      required:
+      - data_source
+      - generated_at
+      - is_demo
+      - routes
+      - window_days
+    SourceEnum:
+      enum:
+      - demo
+      type: string
+      description: '* `demo` - Demo'
+    TruckTypeEnum:
+      enum:
+      - fura
+      - refrigerator
+      - isuzu
+      - gazel
+      - flatbed
+      - tanker
+      - container
+      - dump
+      - van
+      type: string
+      description: |-
+        * `fura` - Fura
+        * `refrigerator` - Refrigerator
+        * `isuzu` - Isuzu
+        * `gazel` - Gazel
+        * `flatbed` - Flatbed
+        * `tanker` - Tanker
+        * `container` - Container
+        * `dump` - Dump
+        * `van` - Van

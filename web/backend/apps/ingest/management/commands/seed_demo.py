@@ -8,6 +8,7 @@ from django.utils import timezone
 from apps.geo.services.seed import seed_locations
 from apps.ingest.services import expire_loads, ingest_from
 from apps.ingest.sources.demo import DemoConfig, DemoSource
+from apps.loads.events import announce_resync
 from apps.loads.models import DataSource, Load, LoadStatus
 
 
@@ -53,6 +54,9 @@ class Command(BaseCommand):
 
         report = ingest_from(DemoSource(config, now), now=now)
         expire_loads(now)
+        if options["reset"]:
+            # Pages that are open hold loads that no longer exist: tell them to reload.
+            announce_resync("demo data rebuilt")
 
         active = Load.objects.filter(status=LoadStatus.ACTIVE).count()
         self.stdout.write(
