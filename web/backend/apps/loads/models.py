@@ -110,6 +110,11 @@ class Load(models.Model):
                 condition=Q(status="active"),
                 name="loads_active_expires_idx",
             ),
+            # Newest-first listing and keyset paging over history (status=all or expired):
+            # without it Postgres scans and sorts the whole table. EXPLAIN on 104k rows:
+            # 130 ms -> 0.7 ms (first page), 125 ms -> 4.4 ms (page deep in history).
+            # The active-only list is served by the partial index above.
+            models.Index(fields=["-posted_at", "-id"], name="loads_posted_idx"),
         ]
 
     def __str__(self) -> str:
