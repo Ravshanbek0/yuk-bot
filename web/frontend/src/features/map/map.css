@@ -1,0 +1,130 @@
+/* The map surface and its furniture. The map's own look (land, borders, routes) lives in
+ * style.ts, because MapLibre cannot read CSS variables; the DOM parts here use the same tokens.
+ */
+
+@layer components {
+  .map {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 240px;
+    background: var(--map-sea);
+    border: var(--border-hair) solid var(--ink);
+    border-radius: var(--radius-sm);
+  }
+  .map__canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .map__canvas canvas {
+    outline: none;
+  }
+  .map__canvas canvas:focus-visible {
+    outline: 2px solid var(--stamp);
+    outline-offset: -2px;
+  }
+
+  /* furniture sits above the canvas, in corners, never over the middle */
+  .map__zoom {
+    position: absolute;
+    z-index: var(--z-raised);
+    top: var(--spacing-3);
+    right: var(--spacing-3);
+    display: grid;
+    background: var(--sheet);
+    border: var(--border-hair) solid var(--ink);
+    border-radius: var(--radius-sm);
+  }
+  .map__zoom > button + button {
+    border-top: var(--border-hair) solid var(--rule-2);
+  }
+  .map__zoom .ui-iconbtn {
+    border-radius: 0;
+    color: var(--ink);
+  }
+
+  .map__legend {
+    position: absolute;
+    z-index: var(--z-raised);
+    left: var(--spacing-3);
+    bottom: var(--spacing-8);
+    display: grid;
+    gap: var(--spacing-2);
+    max-width: min(280px, calc(100% - 24px));
+    padding: var(--spacing-2) var(--spacing-3);
+    background: var(--sheet);
+    border: var(--border-hair) solid var(--ink);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    color: var(--ink-2);
+  }
+  .map__legend-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+  .map__legend-sample {
+    flex: none;
+    width: 44px;
+    height: 12px;
+    color: var(--ink);
+  }
+  .map__legend-sample line {
+    stroke: currentColor;
+    stroke-linecap: round;
+  }
+
+  .map__notice {
+    position: absolute;
+    z-index: var(--z-raised);
+    top: var(--spacing-10);
+    left: var(--spacing-3);
+    max-width: calc(100% - 80px);
+  }
+
+  .map__demo {
+    position: absolute;
+    z-index: var(--z-raised);
+    top: var(--spacing-3);
+    left: var(--spacing-3);
+  }
+
+  .map__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--map-sea);
+  }
+}
+
+/* MapLibre's stylesheet is not in a layer, so anything that overrides it must not be either:
+ * an unlayered rule beats a layered one whatever its specificity. */
+.map .maplibregl-ctrl-attrib.maplibregl-compact,
+.map .maplibregl-ctrl-attrib {
+  background: var(--sheet);
+  color: var(--ink-3);
+  font: var(--font-weight-regular) 11px / 16px var(--font-serif);
+  border-radius: var(--radius-sm) 0 0 0;
+}
+.map .maplibregl-ctrl-attrib a {
+  color: var(--ink-2);
+  text-decoration: underline;
+}
+.map .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+}
+.map[data-theme="dark"] .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+.map .maplibregl-ctrl-bottom-right {
+  bottom: 0;
+  right: 0;
+}
+.map .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: grab;
+}
+.map[data-hover="true"] .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: pointer;
+}

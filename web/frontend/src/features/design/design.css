@@ -1,0 +1,440 @@
+/* Layout of the /design page itself. It is a printed specimen sheet: ruled sections, captions in
+ * small caps, nothing decorative. The components on it use their own styles, never these.
+ */
+
+@layer components {
+  .ds {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-4) var(--spacing-16);
+  }
+
+  .ds-top {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2) var(--spacing-5);
+    margin: 0 calc(var(--spacing-4) * -1);
+    padding: var(--spacing-2) var(--spacing-4);
+    background: var(--paper);
+    border-bottom: var(--border-hair) solid var(--ink);
+  }
+  .ds-top nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--spacing-4);
+    margin-right: auto;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .ds-top nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: var(--spacing-1) 0;
+    border-bottom: var(--border-heavy) solid transparent;
+  }
+  .ds-top nav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--stamp);
+  }
+  @media (pointer: coarse) {
+    .ds-top nav a,
+    .ds-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--target-touch);
+      min-width: var(--target-touch);
+    }
+  }
+  /* On a phone or a narrow window the section links make one scrolling row under the tools, and
+     the bar scrolls away with the page: wrapped over three rows it would take a fifth of the screen. */
+  @media (max-width: 900px) {
+    .ds-top {
+      position: static;
+    }
+    .ds-top__tools {
+      margin-left: auto;
+    }
+    .ds-top nav {
+      order: 3;
+      flex: 1 0 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-right: 0;
+    }
+    .ds-top nav a {
+      flex: none;
+    }
+  }
+  .ds-top__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+  .ds-brand {
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.005em;
+  }
+
+  /* the page's own layers (tooltips, map furniture) stay below the sticky bar */
+  .ds main {
+    isolation: isolate;
+  }
+
+  .ds-hero {
+    padding: var(--spacing-12) 0 var(--spacing-8);
+    max-width: 62ch;
+  }
+  .ds-hero h1 {
+    margin: var(--spacing-2) 0 var(--spacing-4);
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ds-hero p {
+    margin: 0 0 var(--spacing-3);
+    color: var(--ink-2);
+  }
+
+  .ds-section {
+    padding-top: var(--spacing-12);
+    scroll-margin-top: 56px;
+  }
+  .ds-section > header {
+    display: grid;
+    gap: var(--spacing-2);
+    padding-bottom: var(--spacing-4);
+    border-top: var(--border-heavy) solid var(--ink);
+    padding-top: var(--spacing-3);
+  }
+  .ds-section h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-tight);
+  }
+  .ds-section > header p {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--ink-2);
+  }
+
+  .ds-spec {
+    display: grid;
+    gap: var(--spacing-3);
+    padding: var(--spacing-5) 0;
+    border-top: var(--border-hair) solid var(--rule-2);
+  }
+  .ds-spec > header h3 {
+    margin: 0;
+    font-size: var(--text-md);
+    line-height: var(--text-md--line-height);
+    font-weight: var(--font-weight-strong);
+  }
+  .ds-spec > header p {
+    margin: 2px 0 0;
+    max-width: 68ch;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    color: var(--ink-3);
+  }
+
+  /* a row of one component in each of its states, every one captioned */
+  .ds-states {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--spacing-5) var(--spacing-6);
+  }
+  .ds-state {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+  .ds-state[data-wide="true"] {
+    flex: 1 1 320px;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+  .ds-state[data-full="true"] {
+    flex: 1 1 100%;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+  }
+  .ds-caption {
+    margin: 0;
+    font: var(--font-weight-medium) var(--text-2xs) / var(--text-2xs--line-height) var(--font-mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
+  }
+
+  /* the same thing on both themes, side by side */
+  .ds-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--spacing-4);
+  }
+  .ds-theme {
+    display: grid;
+    gap: var(--spacing-3);
+    min-width: 0;
+    padding: var(--spacing-4);
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--border-hair) solid var(--rule-2);
+    border-radius: var(--radius-sm);
+  }
+
+  /* tables: a ledger, not a grid of cards */
+  .ds-table-wrap {
+    overflow-x: auto;
+  }
+  .ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+  }
+  .ds-table th {
+    padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) 0;
+    border-bottom: var(--border-strong) solid var(--ink);
+    text-align: left;
+    font-size: var(--text-2xs);
+    line-height: var(--text-2xs--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .ds-table tbody th {
+    padding: 6px var(--spacing-3) 6px 0;
+    border-bottom: var(--border-hair) solid var(--rule);
+    font: var(--font-weight-regular) var(--text-xs) / var(--text-sm--line-height) var(--font-mono);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-2);
+  }
+  .ds-table td {
+    padding: 6px var(--spacing-3) 6px 0;
+    border-bottom: var(--border-hair) solid var(--rule);
+    vertical-align: middle;
+  }
+  .ds-table td.num,
+  .ds-table th.num {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-2);
+  }
+  .ds-swatch {
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+    vertical-align: middle;
+    border: var(--border-hair) solid var(--ink);
+    border-radius: var(--radius-sm);
+  }
+  .ds-swatch + .ds-mono {
+    margin-left: var(--spacing-2);
+  }
+  .ds-pass {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    color: var(--ok);
+    font-weight: var(--font-weight-semibold);
+  }
+  .ds-fail {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    color: var(--danger);
+    font-weight: var(--font-weight-semibold);
+  }
+  .ds-sample {
+    display: inline-block;
+    padding: 1px var(--spacing-2);
+    border: var(--border-hair) solid var(--rule-2);
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* type specimens */
+  .ds-type {
+    display: grid;
+    gap: var(--spacing-1);
+  }
+  .ds-type-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--spacing-4);
+    padding: var(--spacing-2) 0;
+    border-bottom: var(--border-hair) solid var(--rule);
+  }
+  .ds-type-row > span:last-child {
+    overflow-wrap: anywhere;
+  }
+  .ds-figures {
+    display: inline-grid;
+    justify-items: end;
+    font: var(--font-weight-medium) var(--text-md) / var(--text-md--line-height) var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* scales */
+  .ds-bars {
+    display: grid;
+    gap: var(--spacing-1);
+  }
+  .ds-bar {
+    display: grid;
+    grid-template-columns: 56px 56px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-3);
+    font: var(--font-weight-regular) var(--text-xs) / var(--text-xs--line-height) var(--font-mono);
+    color: var(--ink-2);
+  }
+  .ds-bar i {
+    display: block;
+    height: 12px;
+    background: var(--ink);
+  }
+  .ds-box {
+    width: 64px;
+    height: 48px;
+    background: var(--sheet);
+    border: var(--border-strong) solid var(--ink);
+  }
+  .ds-line {
+    width: 120px;
+    background: var(--ink);
+  }
+  .ds-float {
+    width: 140px;
+    height: 64px;
+    padding: var(--spacing-2);
+    background: var(--sheet);
+    border: var(--border-strong) solid var(--ink);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    font: var(--font-weight-regular) var(--text-xs) / var(--text-xs--line-height) var(--font-mono);
+    color: var(--ink-2);
+  }
+  .ds-float[data-raised="true"] {
+    border-width: var(--border-hair);
+    box-shadow: var(--popover-shadow);
+  }
+  .ds-motion {
+    position: relative;
+    width: min(100%, 360px);
+    height: 28px;
+    border-bottom: var(--border-hair) solid var(--rule-2);
+  }
+  .ds-motion i {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    background: var(--stamp);
+    border-radius: var(--radius-sm);
+    transition-property: transform;
+    transition-timing-function: var(--ease-standard);
+  }
+  .ds-motion[data-run="true"] i {
+    transform: translateX(min(340px, 90vw));
+  }
+  .ds-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 0;
+    border-top: var(--border-hair) solid var(--rule-2);
+    border-left: var(--border-hair) solid var(--rule-2);
+  }
+  .ds-icons > div {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-2);
+    border-right: var(--border-hair) solid var(--rule-2);
+    border-bottom: var(--border-hair) solid var(--rule-2);
+  }
+  .ds-icon-sizes {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  /* a column as narrow as a phone, to show a layout holds at 360 px */
+  .ds-phone {
+    width: 328px;
+    max-width: 100%;
+    padding: var(--spacing-3);
+    background: var(--paper);
+    border: var(--border-strong) dashed var(--rule-2);
+  }
+
+  .ds-list {
+    display: grid;
+    gap: var(--spacing-3);
+    max-width: 560px;
+  }
+
+  .ds-maps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: var(--spacing-4);
+  }
+  .ds-maps .map {
+    height: 440px;
+  }
+
+  .ds-principles {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-hair) solid var(--rule-2);
+  }
+  .ds-principles li {
+    display: grid;
+    grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+    gap: var(--spacing-4);
+    padding: var(--spacing-3) 0;
+    border-bottom: var(--border-hair) solid var(--rule-2);
+  }
+  .ds-principles b {
+    font-weight: var(--font-weight-strong);
+  }
+  .ds-principles span {
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 640px) {
+    .ds-principles li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--spacing-1);
+    }
+    .ds-type-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .ds-maps .map {
+      height: 360px;
+    }
+  }
+}

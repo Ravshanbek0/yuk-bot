@@ -1,6 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider } from "react-router";
 
+import { ThemeProvider } from "../design/ThemeProvider";
+import { I18nProvider } from "../i18n/I18nProvider";
+import { ToastProvider } from "../ui/ToastProvider";
 import { HomePage } from "./HomePage";
 
 const queryClient = new QueryClient({
@@ -9,13 +12,24 @@ const queryClient = new QueryClient({
 
 const router = createBrowserRouter([
   { path: "/", element: <HomePage /> },
+  {
+    // The design system page and its fixtures are fetched only when someone opens it.
+    path: "/design",
+    lazy: async () => ({ Component: (await import("../features/design/DesignPage")).DesignPage }),
+  },
   { path: "*", element: <p>Page not found.</p> },
 ]);
 
 export function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
+    <ThemeProvider>
+      <I18nProvider>
+        <ToastProvider>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </ToastProvider>
+      </I18nProvider>
+    </ThemeProvider>
   );
 }

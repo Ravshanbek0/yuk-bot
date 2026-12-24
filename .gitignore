@@ -68,6 +68,7 @@ Thumbs.db
 /web/**/node_modules/
 /web/**/.venv/
 /web/frontend/dist/
+/web/frontend/*.tsbuildinfo
 /web/frontend/coverage/
 /web/frontend/playwright-report/
 /web/frontend/test-results/
