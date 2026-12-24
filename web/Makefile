@@ -17,6 +17,8 @@ Live Freight Map. Usage: make <target>
   logs           Follow the logs
   ps             Show service state
   smoke          Prove browser proxy, API, database, Redis and Celery are wired together
+  seed           Fill the database with the demo dataset (does nothing if already filled)
+  reset-demo     Delete the demo loads and rebuild them relative to now
 
   test           Backend and frontend tests
   lint           Ruff, mypy, ESLint, Prettier, tsc
@@ -25,7 +27,7 @@ Live Freight Map. Usage: make <target>
   types          Regenerate the TypeScript API types from the schema
 endef
 
-.PHONY: help dev up down clean logs ps smoke test test-backend test-frontend \
+.PHONY: help dev up down clean logs ps smoke seed reset-demo test test-backend test-frontend \
         lint lint-backend lint-frontend format schema types
 
 help:
@@ -53,6 +55,12 @@ smoke:
 	curl --fail --silent --show-error http://localhost:8100/api/v1/health
 	curl --fail --silent --show-error http://localhost:5180/api/v1/health
 	$(COMPOSE) exec -T backend python manage.py shell -c "from apps.core.tasks import ping; print('celery:', ping.delay().get(timeout=15))"
+
+seed: up
+	$(COMPOSE) exec -T backend python manage.py seed_demo
+
+reset-demo: up
+	$(COMPOSE) exec -T backend python manage.py seed_demo --reset
 
 test: test-backend test-frontend
 
