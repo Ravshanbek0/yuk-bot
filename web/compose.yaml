@@ -25,6 +25,10 @@ x-backend-common: &backend-common
 services:
   db:
     image: postgres:17-alpine
+    # Docker gives a container 64 MB of /dev/shm by default. PostgreSQL's parallel workers
+    # share memory there; a large sort over ~100k loads overflowed it and the server died
+    # with "Bus error" (signal 7), twice, including during crash recovery. 256 MB is ample.
+    shm_size: 256mb
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-lfm}
       POSTGRES_USER: ${POSTGRES_USER:-lfm}
