@@ -1,0 +1,20 @@
+[
+  {"model": "cargo.region", "pk": 1, "fields": {"name": "Toshkent", "aliases": ["Toshkent shahri", "Toshkent sh", "Tashkent"]}},
+  {"model": "cargo.region", "pk": 2, "fields": {"name": "Samarqand", "aliases": ["Самарқанд", "Samarkand"]}},
+  {"model": "cargo.region", "pk": 3, "fields": {"name": "Buxoro", "aliases": ["Бухоро", "Bukhara"]}},
+  {"model": "cargo.region", "pk": 4, "fields": {"name": "Andijon", "aliases": ["Андижон", "Andijan"]}},
+  {"model": "cargo.region", "pk": 5, "fields": {"name": "Farg'ona", "aliases": ["Фарғона", "Fergana", "Farghona"]}},
+  {"model": "cargo.region", "pk": 6, "fields": {"name": "Namangan", "aliases": ["Наманган"]}},
+  {"model": "cargo.region", "pk": 7, "fields": {"name": "Qashqadaryo", "aliases": ["Қашқадарё", "Kashkadarya", "Karshi"]}},
+  {"model": "cargo.region", "pk": 8, "fields": {"name": "Surxondaryo", "aliases": ["Сурхондарё", "Surkhandarya", "Termiz"]}},
+  {"model": "cargo.region", "pk": 9, "fields": {"name": "Xorazm", "aliases": ["Хоразм", "Khorezm", "Urganch"]}},
+  {"model": "cargo.region", "pk": 10, "fields": {"name": "Navoiy", "aliases": ["Навоий"]}},
+  {"model": "cargo.region", "pk": 11, "fields": {"name": "Jizzax", "aliases": ["Жиззах"]}},
+  {"model": "cargo.region", "pk": 12, "fields": {"name": "Sirdaryo", "aliases": ["Сирдарё"]}},
+  {"model": "cargo.region", "pk": 13, "fields": {"name": "Qoraqalpog'iston", "aliases": ["Қорақалпоғистон", "Karakalpakstan", "Nukus"]}},
+  {"model": "cargo.region", "pk": 14, "fields": {"name": "Rossiya", "aliases": ["Россия", "Russia", "RF", "RU"]}},
+  {"model": "cargo.region", "pk": 15, "fields": {"name": "Qozog'iston", "aliases": ["Қозоғистон", "Kazakhstan", "Almaty", "Astana"]}},
+  {"model": "cargo.region", "pk": 16, "fields": {"name": "Turkiya", "aliases": ["Türkiye", "Turkey", "Istanbul"]}},
+  {"model": "cargo.region", "pk": 17, "fields": {"name": "Xitoy", "aliases": ["China", "Китай", "CHN"]}},
+  {"model": "cargo.region", "pk": 18, "fields": {"name": "Afgʻoniston", "aliases": ["Afghanistan", "Афғонистон"]}}
+]
