@@ -57,7 +57,8 @@ added in the phase that first uses it, so nothing sits unused in the lock file.
   locked. Known limitation; a lock file (for example via `uv`) is an option later.
 - **Celery** is wired with one trivial task (`core.ping`) so the broker, worker and beat
   containers have something real to prove in `make smoke`. Beat has no schedule until the
-  demo drip arrives in Phase 2.
+  demo drip arrives in Phase 2. A Redis result backend with a five-minute expiry exists
+  only so the smoke check can read the task's answer; real tasks are fire-and-forget.
 
 ## API contract
 
@@ -87,3 +88,21 @@ added in the phase that first uses it, so nothing sits unused in the lock file.
   service containers), frontend (ESLint, tsc, Prettier, Vitest, build), API contract
   currency, and Compose validation plus a backend image build. It runs only when `web/**`
   changes.
+
+## Found by running the stack under Docker (2026-12-24)
+
+The first real run of `make up` exposed two problems that every native check had missed:
+
+- **The frontend container was reported ready before it served anything.** It had no
+  healthcheck, so `docker compose up --wait` returned while `npm install` was still
+  running on the first start, and the page answered with an empty reply. The frontend now
+  has a healthcheck that fetches the page.
+- **The smoke check for Celery was wrong, and it also needed a result backend.** A bare
+  `python -c` never loads Django, so Celery fell back to its default AMQP broker instead of
+  Redis. The recipe now goes through `manage.py shell -c`. The worker itself had been
+  correctly connected to Redis all along.
+
+Measured on the dev machine (Docker Desktop, base images already pulled): `make up` from a
+clean state (no containers, no volumes) took 35 s and ended with every service healthy; a
+second start after `make down` took 23 s and did not reinstall `node_modules`. The first
+run that pulled the images was not timed.

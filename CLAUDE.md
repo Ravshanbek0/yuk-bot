@@ -7,7 +7,7 @@ Two separate things share this folder. Do not mix them.
 
 **One git repository holds both** (owner's decision). Never commit `.env`, `*.session`, `db.sqlite3`, or the three bot files listed at the end of `.gitignore` (plaintext password, real group names). The repository must not be made public until those are cleaned.
 
-Status: Phase 0 done. Phase 1 (foundation) built; its `make dev` check under Docker is still to be run by the owner's Docker Desktop (see `docs/DECISIONS.md`).
+Status: Phase 0 done. Phase 1 (foundation) built and verified under Docker (`make up`, `make smoke`, `make test`, `make lint`, `make types` all pass; see `docs/DECISIONS.md`). Waiting for the owner's review before Phase 2.
 Source of truth for scope and phases: the owner's brief. Source of truth for how the bot works: `docs/DISCOVERY.md` and the code. Choices made along the way: `docs/DECISIONS.md`.
 
 ## Hard rules
