@@ -1,0 +1,4342 @@
+[
+  {
+    "name": "360-light-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 130,
+        "height": 42
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 224,
+        "height": 24
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-notfound",
+    "overflow": 0,
+    "small": [],
+    "errors": []
+  },
+  {
+    "name": "360-light-sheet-peek",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-sheet-full",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-ru-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-ru-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-light-ru-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 130,
+        "height": 42
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 130,
+        "height": 42
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 224,
+        "height": 24
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-notfound",
+    "overflow": 0,
+    "small": [],
+    "errors": []
+  },
+  {
+    "name": "360-dark-sheet-peek",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "360-dark-sheet-full",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 124,
+        "height": 42
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 528,
+        "height": 24
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-notfound",
+    "overflow": 0,
+    "small": [],
+    "errors": []
+  },
+  {
+    "name": "768-light-ru-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-ru-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-light-ru-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 124,
+        "height": 42
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 124,
+        "height": 42
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 528,
+        "height": 24
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 44,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768-dark-notfound",
+    "overflow": 0,
+    "small": [],
+    "errors": []
+  },
+  {
+    "name": "1280-light-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Yuk egasi bilan bogʻlanish",
+        "width": 217,
+        "height": 38
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 179,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 205,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 205,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 426,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 528,
+        "height": 24
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Samarqand266 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Samarqand → Toshkent249 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Andijon → Toshkent206 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Namangan190 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Fargʻona → Toshkent184 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Fargʻona179 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Andijon175 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Namangan → Toshkent151 yuk",
+        "width": 624,
+        "height": 40
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Barcha yoʻnalishlar",
+        "width": 144,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar · 1",
+        "width": 105,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Olib tashlash: Ogʻirlik: 60 t dan",
+        "width": 141,
+        "height": 32
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Ogʻirlik: 60 t dan",
+        "width": 153,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlarni tozalash",
+        "width": 132,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-notfound",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "label": "Xaritaga qaytish",
+        "width": 159,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-ru-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Поиск и команды",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Тёмная тема",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Фильтры",
+        "width": 107,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Приблизить",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Отдалить",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-ru-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Поиск и команды",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Тёмная тема",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Фильтры",
+        "width": 107,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Связаться с владельцем груза",
+        "width": 254,
+        "height": 38
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Приблизить",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Отдалить",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-light-ru-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Поиск и команды",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Тёмная тема",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Фильтры",
+        "width": 107,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 179,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Машина",
+        "width": 205,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Груз",
+        "width": 205,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Валюта",
+        "width": 426,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Приблизить",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Отдалить",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Yuk egasi bilan bogʻlanish",
+        "width": 217,
+        "height": 38
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-filters",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 179,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 205,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 205,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 426,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 528,
+        "height": 24
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Samarqand266 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Samarqand → Toshkent249 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Andijon → Toshkent206 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Namangan190 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Fargʻona → Toshkent184 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Fargʻona179 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Andijon175 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Namangan → Toshkent151 yuk",
+        "width": 624,
+        "height": 40
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar",
+        "width": 89,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Barcha yoʻnalishlar",
+        "width": 144,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlar · 1",
+        "width": 105,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Olib tashlash: Ogʻirlik: 60 t dan",
+        "width": 141,
+        "height": 32
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Ogʻirlik: 60 t dan",
+        "width": 153,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlarni tozalash",
+        "width": 132,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1280-dark-notfound",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "label": "Xaritaga qaytish",
+        "width": 159,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Yuk egasi bilan bogʻlanish",
+        "width": 217,
+        "height": 38
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-filters",
+    "failed": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Filtrlar|Фильтры/ }).first()\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "name": "1920-light-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 528,
+        "height": 24
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Samarqand266 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Samarqand → Toshkent249 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Andijon → Toshkent206 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Namangan190 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Fargʻona → Toshkent184 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Fargʻona179 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Andijon175 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Namangan → Toshkent151 yuk",
+        "width": 624,
+        "height": 40
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Barcha yoʻnalishlar",
+        "width": 144,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Tungi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlarni tozalash",
+        "width": 132,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Olib tashlash: Ogʻirlik: 60 t dan",
+        "width": 141,
+        "height": 32
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Ogʻirlik: 60 t dan",
+        "width": 153,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-notfound",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "label": "Xaritaga qaytish",
+        "width": 159,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-ru-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Поиск и команды",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Тёмная тема",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Машина",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Груз",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Валюта",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Приблизить",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Отдалить",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-ru-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Поиск и команды",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Тёмная тема",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Машина",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Груз",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Валюта",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Связаться с владельцем груза",
+        "width": 254,
+        "height": 38
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Приблизить",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Отдалить",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-light-ru-filters",
+    "failed": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Filtrlar|Фильтры/ }).first()\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "name": "1920-dark-home",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-dark-selected",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Yuk egasi bilan bogʻlanish",
+        "width": 217,
+        "height": 38
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-dark-filters",
+    "failed": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Filtrlar|Фильтры/ }).first()\u001b[22m\n",
+    "errors": []
+  },
+  {
+    "name": "1920-dark-palette",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "INPUT",
+        "label": "Buyruqlar paneli",
+        "width": 528,
+        "height": 24
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: ToshkentToshkent shahri",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerdan: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Qayerga: NurafshonToshkent vil",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Samarqand266 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Samarqand → Toshkent249 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Andijon → Toshkent206 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Namangan190 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Fargʻona → Toshkent184 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Fargʻona179 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Toshkent → Andijon176 yuk",
+        "width": 624,
+        "height": 40
+      },
+      {
+        "tag": "DIV",
+        "label": "Namangan → Toshkent151 yuk",
+        "width": 624,
+        "height": 40
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-dark-route",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Barcha yoʻnalishlar",
+        "width": 144,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-dark-empty",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "BUTTON",
+        "label": "Qidirish va buyruqlar",
+        "width": 560,
+        "height": 40
+      },
+      {
+        "tag": "BUTTON",
+        "label": "UZ",
+        "width": 40,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "RU",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "EN",
+        "width": 41,
+        "height": 28
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kunduzgi mavzu",
+        "width": 30,
+        "height": 30
+      },
+      {
+        "tag": "INPUT",
+        "label": "",
+        "width": 99,
+        "height": 24
+      },
+      {
+        "tag": "SELECT",
+        "label": "Mashina",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Yuk",
+        "width": 125,
+        "height": 36
+      },
+      {
+        "tag": "SELECT",
+        "label": "Valyuta",
+        "width": 266,
+        "height": 36
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Filtrlarni tozalash",
+        "width": 132,
+        "height": 30
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Olib tashlash: Ogʻirlik: 60 t dan",
+        "width": 141,
+        "height": 32
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Ogʻirlik: 60 t dan",
+        "width": 153,
+        "height": 30
+      },
+      {
+        "tag": "SUMMARY",
+        "label": "Toggle attribution",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "tag": "A",
+        "label": "OpenFreeMap",
+        "width": 73,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "© OpenMapTiles",
+        "width": 86,
+        "height": 14
+      },
+      {
+        "tag": "A",
+        "label": "OpenStreetMap",
+        "width": 82,
+        "height": 14
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kattalashtirish",
+        "width": 38,
+        "height": 38
+      },
+      {
+        "tag": "BUTTON",
+        "label": "Kichraytirish",
+        "width": 38,
+        "height": 38
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1920-dark-notfound",
+    "overflow": 0,
+    "small": [
+      {
+        "tag": "A",
+        "label": "Xaritaga qaytish",
+        "width": 159,
+        "height": 38
+      }
+    ],
+    "errors": []
+  }
+]
