@@ -1,0 +1,4114 @@
+{
+ "meta": {
+  "coordinates": "GeoNames, https://www.geonames.org (cities15000 extract)",
+  "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "read_with": "geonamescache 3.0.2",
+  "names": "Typed by hand in web/tools/build_locations.py"
+ },
+ "regions": [
+  {
+   "slug": "tashkent-city",
+   "name_uz": "Toshkent shahri",
+   "name_ru": "город Ташкент",
+   "name_en": "Tashkent City"
+  },
+  {
+   "slug": "tashkent-region",
+   "name_uz": "Toshkent viloyati",
+   "name_ru": "Ташкентская область",
+   "name_en": "Tashkent Region"
+  },
+  {
+   "slug": "andijan",
+   "name_uz": "Andijon viloyati",
+   "name_ru": "Андижанская область",
+   "name_en": "Andijan Region"
+  },
+  {
+   "slug": "bukhara",
+   "name_uz": "Buxoro viloyati",
+   "name_ru": "Бухарская область",
+   "name_en": "Bukhara Region"
+  },
+  {
+   "slug": "fergana",
+   "name_uz": "Farg'ona viloyati",
+   "name_ru": "Ферганская область",
+   "name_en": "Fergana Region"
+  },
+  {
+   "slug": "jizzakh",
+   "name_uz": "Jizzax viloyati",
+   "name_ru": "Джизакская область",
+   "name_en": "Jizzakh Region"
+  },
+  {
+   "slug": "karakalpakstan",
+   "name_uz": "Qoraqalpog'iston Respublikasi",
+   "name_ru": "Республика Каракалпакстан",
+   "name_en": "Republic of Karakalpakstan"
+  },
+  {
+   "slug": "kashkadarya",
+   "name_uz": "Qashqadaryo viloyati",
+   "name_ru": "Кашкадарьинская область",
+   "name_en": "Kashkadarya Region"
+  },
+  {
+   "slug": "khorezm",
+   "name_uz": "Xorazm viloyati",
+   "name_ru": "Хорезмская область",
+   "name_en": "Khorezm Region"
+  },
+  {
+   "slug": "namangan",
+   "name_uz": "Namangan viloyati",
+   "name_ru": "Наманганская область",
+   "name_en": "Namangan Region"
+  },
+  {
+   "slug": "navoi",
+   "name_uz": "Navoiy viloyati",
+   "name_ru": "Навоийская область",
+   "name_en": "Navoi Region"
+  },
+  {
+   "slug": "samarkand",
+   "name_uz": "Samarqand viloyati",
+   "name_ru": "Самаркандская область",
+   "name_en": "Samarkand Region"
+  },
+  {
+   "slug": "surkhandarya",
+   "name_uz": "Surxondaryo viloyati",
+   "name_ru": "Сурхандарьинская область",
+   "name_en": "Surkhandarya Region"
+  },
+  {
+   "slug": "syrdarya",
+   "name_uz": "Sirdaryo viloyati",
+   "name_ru": "Сырдарьинская область",
+   "name_en": "Syrdarya Region"
+  }
+ ],
+ "locations": [
+  {
+   "slug": "tashkent",
+   "geonames_id": 1512569,
+   "kind": "region_centre",
+   "region": "tashkent-city",
+   "country": "UZ",
+   "latitude": 41.2647,
+   "longitude": 69.2163,
+   "name_uz": "Toshkent",
+   "name_ru": "Ташкент",
+   "name_en": "Tashkent",
+   "aliases": [
+    {
+     "text": "Toshkent",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Тошкент",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ташкент",
+     "kind": "ru"
+    },
+    {
+     "text": "Tashkent",
+     "kind": "en"
+    },
+    {
+     "text": "Toshkent shahri",
+     "kind": "variant"
+    },
+    {
+     "text": "Тошкент шаҳри",
+     "kind": "variant"
+    },
+    {
+     "text": "Toshkint",
+     "kind": "typo"
+    },
+    {
+     "text": "Toshkant",
+     "kind": "typo"
+    },
+    {
+     "text": "Tashkend",
+     "kind": "typo"
+    },
+    {
+     "text": "Tashkant",
+     "kind": "typo"
+    },
+    {
+     "text": "Тошкинт",
+     "kind": "typo"
+    },
+    {
+     "text": "Toshkent sh",
+     "kind": "region"
+    },
+    {
+     "text": "г Ташкент",
+     "kind": "region"
+    },
+    {
+     "text": "Ташкент г",
+     "kind": "region"
+    },
+    {
+     "text": "Tashkent city",
+     "kind": "region"
+    },
+    {
+     "text": "Тошкент ш",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "nurafshon",
+   "geonames_id": 1512524,
+   "kind": "region_centre",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 41.0321,
+   "longitude": 69.3625,
+   "name_uz": "Nurafshon",
+   "name_ru": "Нурафшан",
+   "name_en": "Nurafshon",
+   "aliases": [
+    {
+     "text": "Nurafshon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Нурафшон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Нурафшан",
+     "kind": "ru"
+    },
+    {
+     "text": "Tuytepa",
+     "kind": "variant"
+    },
+    {
+     "text": "Тўйтепа",
+     "kind": "variant"
+    },
+    {
+     "text": "Nurafshan",
+     "kind": "typo"
+    },
+    {
+     "text": "Nurafshun",
+     "kind": "typo"
+    },
+    {
+     "text": "Toshkent viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Toshkent vil",
+     "kind": "region"
+    },
+    {
+     "text": "Toshkent viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Тошкент вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Тошкент вил",
+     "kind": "region"
+    },
+    {
+     "text": "Ташкентская область",
+     "kind": "region"
+    },
+    {
+     "text": "Ташкентская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Tashkent region",
+     "kind": "region"
+    },
+    {
+     "text": "Tashkent province",
+     "kind": "region"
+    },
+    {
+     "text": "Tashkent oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "andijan",
+   "geonames_id": 1514588,
+   "kind": "region_centre",
+   "region": "andijan",
+   "country": "UZ",
+   "latitude": 40.7834,
+   "longitude": 72.3507,
+   "name_uz": "Andijon",
+   "name_ru": "Андижан",
+   "name_en": "Andijan",
+   "aliases": [
+    {
+     "text": "Andijon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Андижон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Андижан",
+     "kind": "ru"
+    },
+    {
+     "text": "Andijan",
+     "kind": "en"
+    },
+    {
+     "text": "Andizhan",
+     "kind": "typo"
+    },
+    {
+     "text": "Andijn",
+     "kind": "typo"
+    },
+    {
+     "text": "Andijon viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Andijon vil",
+     "kind": "region"
+    },
+    {
+     "text": "Andijon viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Андижон вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Андижон вил",
+     "kind": "region"
+    },
+    {
+     "text": "Андижанская область",
+     "kind": "region"
+    },
+    {
+     "text": "Андижанская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Andijan region",
+     "kind": "region"
+    },
+    {
+     "text": "Andijan province",
+     "kind": "region"
+    },
+    {
+     "text": "Andijan oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "bukhara",
+   "geonames_id": 1217662,
+   "kind": "region_centre",
+   "region": "bukhara",
+   "country": "UZ",
+   "latitude": 39.7703,
+   "longitude": 64.4307,
+   "name_uz": "Buxoro",
+   "name_ru": "Бухара",
+   "name_en": "Bukhara",
+   "aliases": [
+    {
+     "text": "Buxoro",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Бухоро",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Бухара",
+     "kind": "ru"
+    },
+    {
+     "text": "Bukhara",
+     "kind": "en"
+    },
+    {
+     "text": "Bukhoro",
+     "kind": "variant"
+    },
+    {
+     "text": "Buxara",
+     "kind": "typo"
+    },
+    {
+     "text": "Buhoro",
+     "kind": "typo"
+    },
+    {
+     "text": "Buxaro",
+     "kind": "typo"
+    },
+    {
+     "text": "Buxoro viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Buxoro vil",
+     "kind": "region"
+    },
+    {
+     "text": "Buxoro viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Бухоро вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Бухоро вил",
+     "kind": "region"
+    },
+    {
+     "text": "Бухарская область",
+     "kind": "region"
+    },
+    {
+     "text": "Бухарская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Bukhara region",
+     "kind": "region"
+    },
+    {
+     "text": "Bukhara province",
+     "kind": "region"
+    },
+    {
+     "text": "Bukhara oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "fergana",
+   "geonames_id": 1514019,
+   "kind": "region_centre",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.3842,
+   "longitude": 71.7843,
+   "name_uz": "Farg'ona",
+   "name_ru": "Фергана",
+   "name_en": "Fergana",
+   "aliases": [
+    {
+     "text": "Farg'ona",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Фарғона",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Фергана",
+     "kind": "ru"
+    },
+    {
+     "text": "Fergana",
+     "kind": "en"
+    },
+    {
+     "text": "Ferghana",
+     "kind": "variant"
+    },
+    {
+     "text": "Farghona",
+     "kind": "variant"
+    },
+    {
+     "text": "Fargana",
+     "kind": "typo"
+    },
+    {
+     "text": "Farg'ona viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Farg'ona vil",
+     "kind": "region"
+    },
+    {
+     "text": "Farg'ona viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Фарғона вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Фарғона вил",
+     "kind": "region"
+    },
+    {
+     "text": "Ферганская область",
+     "kind": "region"
+    },
+    {
+     "text": "Ферганская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Fergana region",
+     "kind": "region"
+    },
+    {
+     "text": "Fergana province",
+     "kind": "region"
+    },
+    {
+     "text": "Fergana oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "jizzakh",
+   "geonames_id": 1513886,
+   "kind": "region_centre",
+   "region": "jizzakh",
+   "country": "UZ",
+   "latitude": 40.1335,
+   "longitude": 67.8296,
+   "name_uz": "Jizzax",
+   "name_ru": "Джизак",
+   "name_en": "Jizzakh",
+   "aliases": [
+    {
+     "text": "Jizzax",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Жиззах",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Джизак",
+     "kind": "ru"
+    },
+    {
+     "text": "Jizzakh",
+     "kind": "en"
+    },
+    {
+     "text": "Jizzak",
+     "kind": "variant"
+    },
+    {
+     "text": "Dzhizak",
+     "kind": "variant"
+    },
+    {
+     "text": "Джиззах",
+     "kind": "variant"
+    },
+    {
+     "text": "Jizax",
+     "kind": "typo"
+    },
+    {
+     "text": "Jizzaq",
+     "kind": "typo"
+    },
+    {
+     "text": "Jizzax viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Jizzax vil",
+     "kind": "region"
+    },
+    {
+     "text": "Jizzax viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Жиззах вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Жиззах вил",
+     "kind": "region"
+    },
+    {
+     "text": "Джизакская область",
+     "kind": "region"
+    },
+    {
+     "text": "Джизакская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Jizzakh region",
+     "kind": "region"
+    },
+    {
+     "text": "Jizzakh province",
+     "kind": "region"
+    },
+    {
+     "text": "Jizzakh oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "nukus",
+   "geonames_id": 601294,
+   "kind": "region_centre",
+   "region": "karakalpakstan",
+   "country": "UZ",
+   "latitude": 42.4586,
+   "longitude": 59.6058,
+   "name_uz": "Nukus",
+   "name_ru": "Нукус",
+   "name_en": "Nukus",
+   "aliases": [
+    {
+     "text": "Nukus",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Нукус",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Nokis",
+     "kind": "variant"
+    },
+    {
+     "text": "Нокис",
+     "kind": "variant"
+    },
+    {
+     "text": "Nokus",
+     "kind": "typo"
+    },
+    {
+     "text": "Nukis",
+     "kind": "typo"
+    },
+    {
+     "text": "QQR",
+     "kind": "region"
+    },
+    {
+     "text": "ҚҚР",
+     "kind": "region"
+    },
+    {
+     "text": "Qoraqalpogiston",
+     "kind": "region"
+    },
+    {
+     "text": "Каракалпакия",
+     "kind": "region"
+    },
+    {
+     "text": "Qoraqalpoq",
+     "kind": "region"
+    },
+    {
+     "text": "Qoraqalpog'iston viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Qoraqalpog'iston vil",
+     "kind": "region"
+    },
+    {
+     "text": "Qoraqalpog'iston viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Қорақалпоғистон вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Қорақалпоғистон вил",
+     "kind": "region"
+    },
+    {
+     "text": "Каракалпакстан область",
+     "kind": "region"
+    },
+    {
+     "text": "Каракалпакстан обл",
+     "kind": "region"
+    },
+    {
+     "text": "Karakalpakstan region",
+     "kind": "region"
+    },
+    {
+     "text": "Karakalpakstan province",
+     "kind": "region"
+    },
+    {
+     "text": "Karakalpakstan oblast",
+     "kind": "region"
+    },
+    {
+     "text": "Qoraqalpog'iston Respublikasi",
+     "kind": "region"
+    },
+    {
+     "text": "Республика Каракалпакстан",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "qarshi",
+   "geonames_id": 1216311,
+   "kind": "region_centre",
+   "region": "kashkadarya",
+   "country": "UZ",
+   "latitude": 38.8606,
+   "longitude": 65.7891,
+   "name_uz": "Qarshi",
+   "name_ru": "Карши",
+   "name_en": "Karshi",
+   "aliases": [
+    {
+     "text": "Qarshi",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қарши",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Карши",
+     "kind": "ru"
+    },
+    {
+     "text": "Karshi",
+     "kind": "en"
+    },
+    {
+     "text": "Qarshi shahri",
+     "kind": "variant"
+    },
+    {
+     "text": "Karshy",
+     "kind": "typo"
+    },
+    {
+     "text": "Qarshy",
+     "kind": "typo"
+    },
+    {
+     "text": "Qarsi",
+     "kind": "typo"
+    },
+    {
+     "text": "Qashqadaryo viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Qashqadaryo vil",
+     "kind": "region"
+    },
+    {
+     "text": "Qashqadaryo viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Қашқадарё вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Қашқадарё вил",
+     "kind": "region"
+    },
+    {
+     "text": "Кашкадарьинская область",
+     "kind": "region"
+    },
+    {
+     "text": "Кашкадарьинская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Kashkadarya region",
+     "kind": "region"
+    },
+    {
+     "text": "Kashkadarya province",
+     "kind": "region"
+    },
+    {
+     "text": "Kashkadarya oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "urgench",
+   "geonames_id": 1512473,
+   "kind": "region_centre",
+   "region": "khorezm",
+   "country": "UZ",
+   "latitude": 41.5518,
+   "longitude": 60.6314,
+   "name_uz": "Urganch",
+   "name_ru": "Ургенч",
+   "name_en": "Urgench",
+   "aliases": [
+    {
+     "text": "Urganch",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Урганч",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ургенч",
+     "kind": "ru"
+    },
+    {
+     "text": "Urgench",
+     "kind": "en"
+    },
+    {
+     "text": "Urgunch",
+     "kind": "typo"
+    },
+    {
+     "text": "Urganj",
+     "kind": "typo"
+    },
+    {
+     "text": "Urgenc",
+     "kind": "typo"
+    },
+    {
+     "text": "Xorazm viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Xorazm vil",
+     "kind": "region"
+    },
+    {
+     "text": "Xorazm viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Хоразм вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Хоразм вил",
+     "kind": "region"
+    },
+    {
+     "text": "Хорезмская область",
+     "kind": "region"
+    },
+    {
+     "text": "Хорезмская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Khorezm region",
+     "kind": "region"
+    },
+    {
+     "text": "Khorezm province",
+     "kind": "region"
+    },
+    {
+     "text": "Khorezm oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "namangan",
+   "geonames_id": 1513157,
+   "kind": "region_centre",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 40.9983,
+   "longitude": 71.6726,
+   "name_uz": "Namangan",
+   "name_ru": "Наманган",
+   "name_en": "Namangan",
+   "aliases": [
+    {
+     "text": "Namangan",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Наманган",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Namagan",
+     "kind": "typo"
+    },
+    {
+     "text": "Namangon",
+     "kind": "typo"
+    },
+    {
+     "text": "Namangan viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Namangan vil",
+     "kind": "region"
+    },
+    {
+     "text": "Namangan viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Наманган вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Наманган вил",
+     "kind": "region"
+    },
+    {
+     "text": "Наманганская область",
+     "kind": "region"
+    },
+    {
+     "text": "Наманганская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Namangan region",
+     "kind": "region"
+    },
+    {
+     "text": "Namangan province",
+     "kind": "region"
+    },
+    {
+     "text": "Namangan oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "navoi",
+   "geonames_id": 1513131,
+   "kind": "region_centre",
+   "region": "navoi",
+   "country": "UZ",
+   "latitude": 40.0844,
+   "longitude": 65.3792,
+   "name_uz": "Navoiy",
+   "name_ru": "Навои",
+   "name_en": "Navoi",
+   "aliases": [
+    {
+     "text": "Navoiy",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Навоий",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Навои",
+     "kind": "ru"
+    },
+    {
+     "text": "Navoi",
+     "kind": "en"
+    },
+    {
+     "text": "Navoy",
+     "kind": "typo"
+    },
+    {
+     "text": "Navoyi",
+     "kind": "typo"
+    },
+    {
+     "text": "Navaiy",
+     "kind": "typo"
+    },
+    {
+     "text": "Navoiy viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Navoiy vil",
+     "kind": "region"
+    },
+    {
+     "text": "Navoiy viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Навоий вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Навоий вил",
+     "kind": "region"
+    },
+    {
+     "text": "Навоийская область",
+     "kind": "region"
+    },
+    {
+     "text": "Навоийская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Navoi region",
+     "kind": "region"
+    },
+    {
+     "text": "Navoi province",
+     "kind": "region"
+    },
+    {
+     "text": "Navoi oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "samarkand",
+   "geonames_id": 1216265,
+   "kind": "region_centre",
+   "region": "samarkand",
+   "country": "UZ",
+   "latitude": 39.6546,
+   "longitude": 66.9644,
+   "name_uz": "Samarqand",
+   "name_ru": "Самарканд",
+   "name_en": "Samarkand",
+   "aliases": [
+    {
+     "text": "Samarqand",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Самарқанд",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Самарканд",
+     "kind": "ru"
+    },
+    {
+     "text": "Samarkand",
+     "kind": "en"
+    },
+    {
+     "text": "Samarkant",
+     "kind": "typo"
+    },
+    {
+     "text": "Samarqant",
+     "kind": "typo"
+    },
+    {
+     "text": "Samarkan",
+     "kind": "typo"
+    },
+    {
+     "text": "Самарқант",
+     "kind": "typo"
+    },
+    {
+     "text": "Samarqand viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Samarqand vil",
+     "kind": "region"
+    },
+    {
+     "text": "Samarqand viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Самарқанд вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Самарқанд вил",
+     "kind": "region"
+    },
+    {
+     "text": "Самаркандская область",
+     "kind": "region"
+    },
+    {
+     "text": "Самаркандская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Samarkand region",
+     "kind": "region"
+    },
+    {
+     "text": "Samarkand province",
+     "kind": "region"
+    },
+    {
+     "text": "Samarkand oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "termez",
+   "geonames_id": 1215957,
+   "kind": "region_centre",
+   "region": "surkhandarya",
+   "country": "UZ",
+   "latitude": 37.2242,
+   "longitude": 67.2783,
+   "name_uz": "Termiz",
+   "name_ru": "Термез",
+   "name_en": "Termez",
+   "aliases": [
+    {
+     "text": "Termiz",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Термиз",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Термез",
+     "kind": "ru"
+    },
+    {
+     "text": "Termez",
+     "kind": "en"
+    },
+    {
+     "text": "Termes",
+     "kind": "typo"
+    },
+    {
+     "text": "Termis",
+     "kind": "typo"
+    },
+    {
+     "text": "Surxondaryo viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Surxondaryo vil",
+     "kind": "region"
+    },
+    {
+     "text": "Surxondaryo viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Сурхондарё вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Сурхондарё вил",
+     "kind": "region"
+    },
+    {
+     "text": "Сурхандарьинская область",
+     "kind": "region"
+    },
+    {
+     "text": "Сурхандарьинская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Surkhandarya region",
+     "kind": "region"
+    },
+    {
+     "text": "Surkhandarya province",
+     "kind": "region"
+    },
+    {
+     "text": "Surkhandarya oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "gulistan",
+   "geonames_id": 1513966,
+   "kind": "region_centre",
+   "region": "syrdarya",
+   "country": "UZ",
+   "latitude": 40.4954,
+   "longitude": 68.7754,
+   "name_uz": "Guliston",
+   "name_ru": "Гулистан",
+   "name_en": "Gulistan",
+   "aliases": [
+    {
+     "text": "Guliston",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Гулистон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Гулистан",
+     "kind": "ru"
+    },
+    {
+     "text": "Gulistan",
+     "kind": "en"
+    },
+    {
+     "text": "Gulistn",
+     "kind": "typo"
+    },
+    {
+     "text": "Guliston shahri",
+     "kind": "typo"
+    },
+    {
+     "text": "Sirdaryo viloyati",
+     "kind": "region"
+    },
+    {
+     "text": "Sirdaryo vil",
+     "kind": "region"
+    },
+    {
+     "text": "Sirdaryo viloyat",
+     "kind": "region"
+    },
+    {
+     "text": "Сирдарё вилояти",
+     "kind": "region"
+    },
+    {
+     "text": "Сирдарё вил",
+     "kind": "region"
+    },
+    {
+     "text": "Сырдарьинская область",
+     "kind": "region"
+    },
+    {
+     "text": "Сырдарьинская обл",
+     "kind": "region"
+    },
+    {
+     "text": "Syrdarya region",
+     "kind": "region"
+    },
+    {
+     "text": "Syrdarya province",
+     "kind": "region"
+    },
+    {
+     "text": "Syrdarya oblast",
+     "kind": "region"
+    }
+   ]
+  },
+  {
+   "slug": "kokand",
+   "geonames_id": 1512979,
+   "kind": "district_town",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.5286,
+   "longitude": 70.9425,
+   "name_uz": "Qo'qon",
+   "name_ru": "Коканд",
+   "name_en": "Kokand",
+   "aliases": [
+    {
+     "text": "Qo'qon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қўқон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Коканд",
+     "kind": "ru"
+    },
+    {
+     "text": "Kokand",
+     "kind": "en"
+    },
+    {
+     "text": "Kokan",
+     "kind": "variant"
+    },
+    {
+     "text": "Qokon",
+     "kind": "typo"
+    },
+    {
+     "text": "Qukon",
+     "kind": "typo"
+    },
+    {
+     "text": "Kuqon",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "margilan",
+   "geonames_id": 1513243,
+   "kind": "district_town",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.4724,
+   "longitude": 71.7246,
+   "name_uz": "Marg'ilon",
+   "name_ru": "Маргилан",
+   "name_en": "Margilan",
+   "aliases": [
+    {
+     "text": "Marg'ilon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Марғилон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Маргилан",
+     "kind": "ru"
+    },
+    {
+     "text": "Margilan",
+     "kind": "en"
+    },
+    {
+     "text": "Margelan",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "quvasoy",
+   "geonames_id": 1513331,
+   "kind": "district_town",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.2972,
+   "longitude": 71.9803,
+   "name_uz": "Quvasoy",
+   "name_ru": "Кувасай",
+   "name_en": "Kuvasay",
+   "aliases": [
+    {
+     "text": "Quvasoy",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қувасой",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Кувасай",
+     "kind": "ru"
+    },
+    {
+     "text": "Kuvasay",
+     "kind": "en"
+    },
+    {
+     "text": "Kuvasoy",
+     "kind": "variant"
+    },
+    {
+     "text": "Quvasay",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "beshariq",
+   "geonames_id": 1514382,
+   "kind": "district_town",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.4358,
+   "longitude": 70.6103,
+   "name_uz": "Beshariq",
+   "name_ru": "Бешарык",
+   "name_en": "Besharyk",
+   "aliases": [
+    {
+     "text": "Beshariq",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Бешариқ",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Бешарык",
+     "kind": "ru"
+    },
+    {
+     "text": "Besharyk",
+     "kind": "en"
+    },
+    {
+     "text": "Besharik",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "rishton",
+   "geonames_id": 1512955,
+   "kind": "district_town",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.3567,
+   "longitude": 71.2847,
+   "name_uz": "Rishton",
+   "name_ru": "Риштан",
+   "name_en": "Rishtan",
+   "aliases": [
+    {
+     "text": "Rishton",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Риштон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Риштан",
+     "kind": "ru"
+    },
+    {
+     "text": "Rishtan",
+     "kind": "en"
+    },
+    {
+     "text": "Rishtn",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "quva",
+   "geonames_id": 1526979,
+   "kind": "district_town",
+   "region": "fergana",
+   "country": "UZ",
+   "latitude": 40.522,
+   "longitude": 72.0729,
+   "name_uz": "Quva",
+   "name_ru": "Кува",
+   "name_en": "Kuva",
+   "aliases": [
+    {
+     "text": "Quva",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қува",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Кува",
+     "kind": "ru"
+    },
+    {
+     "text": "Kuva",
+     "kind": "en"
+    },
+    {
+     "text": "Quwa",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "asaka",
+   "geonames_id": 1513271,
+   "kind": "district_town",
+   "region": "andijan",
+   "country": "UZ",
+   "latitude": 40.6415,
+   "longitude": 72.2387,
+   "name_uz": "Asaka",
+   "name_ru": "Асака",
+   "name_en": "Asaka",
+   "aliases": [
+    {
+     "text": "Asaka",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Асака",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Assaka",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "shahrixon",
+   "geonames_id": 1512832,
+   "kind": "district_town",
+   "region": "andijan",
+   "country": "UZ",
+   "latitude": 40.7133,
+   "longitude": 72.0571,
+   "name_uz": "Shahrixon",
+   "name_ru": "Шахрихан",
+   "name_en": "Shakhrikhan",
+   "aliases": [
+    {
+     "text": "Shahrixon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Шаҳрихон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Шахрихан",
+     "kind": "ru"
+    },
+    {
+     "text": "Shakhrikhan",
+     "kind": "en"
+    },
+    {
+     "text": "Shahrikhan",
+     "kind": "variant"
+    },
+    {
+     "text": "Shahrihon",
+     "kind": "variant"
+    },
+    {
+     "text": "Shaxrixon",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "xonobod",
+   "geonames_id": 1513578,
+   "kind": "district_town",
+   "region": "andijan",
+   "country": "UZ",
+   "latitude": 40.8026,
+   "longitude": 72.975,
+   "name_uz": "Xonobod",
+   "name_ru": "Ханабад",
+   "name_en": "Khanabad",
+   "aliases": [
+    {
+     "text": "Xonobod",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Хонобод",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ханабад",
+     "kind": "ru"
+    },
+    {
+     "text": "Khanabad",
+     "kind": "en"
+    },
+    {
+     "text": "Khonobod",
+     "kind": "variant"
+    },
+    {
+     "text": "Hanobod",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "chust",
+   "geonames_id": 1514192,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 41.0033,
+   "longitude": 71.2379,
+   "name_uz": "Chust",
+   "name_ru": "Чуст",
+   "name_en": "Chust",
+   "aliases": [
+    {
+     "text": "Chust",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Чуст",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Chus",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "pop",
+   "geonames_id": 1513023,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 40.8736,
+   "longitude": 71.1089,
+   "name_uz": "Pop",
+   "name_ru": "Пап",
+   "name_en": "Pap",
+   "aliases": [
+    {
+     "text": "Pop",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Поп",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Пап",
+     "kind": "ru"
+    },
+    {
+     "text": "Pap",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "kosonsoy",
+   "geonames_id": 1513714,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 41.2494,
+   "longitude": 71.5474,
+   "name_uz": "Kosonsoy",
+   "name_ru": "Касансай",
+   "name_en": "Kasansay",
+   "aliases": [
+    {
+     "text": "Kosonsoy",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Косонсой",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Касансай",
+     "kind": "ru"
+    },
+    {
+     "text": "Kasansay",
+     "kind": "en"
+    },
+    {
+     "text": "Kasansoy",
+     "kind": "variant"
+    },
+    {
+     "text": "Kosonsay",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "chortoq",
+   "geonames_id": 1514258,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 41.0692,
+   "longitude": 71.8237,
+   "name_uz": "Chortoq",
+   "name_ru": "Чартак",
+   "name_en": "Chartak",
+   "aliases": [
+    {
+     "text": "Chortoq",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Чортоқ",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Чартак",
+     "kind": "ru"
+    },
+    {
+     "text": "Chartak",
+     "kind": "en"
+    },
+    {
+     "text": "Chartoq",
+     "kind": "variant"
+    },
+    {
+     "text": "Chortok",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "uychi",
+   "geonames_id": 1512449,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 41.029,
+   "longitude": 71.85,
+   "name_uz": "Uychi",
+   "name_ru": "Уйчи",
+   "name_en": "Uychi",
+   "aliases": [
+    {
+     "text": "Uychi",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Уйчи",
+     "kind": "uz_cyrl"
+    }
+   ]
+  },
+  {
+   "slug": "uchqorgon",
+   "geonames_id": 1512501,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 41.1137,
+   "longitude": 72.0791,
+   "name_uz": "Uchqo'rg'on",
+   "name_ru": "Учкурган",
+   "name_en": "Uchkurgan",
+   "aliases": [
+    {
+     "text": "Uchqo'rg'on",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Учқўрғон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Учкурган",
+     "kind": "ru"
+    },
+    {
+     "text": "Uchkurgan",
+     "kind": "en"
+    },
+    {
+     "text": "Uchkorgon",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "toraqorgon",
+   "geonames_id": 1512549,
+   "kind": "district_town",
+   "region": "namangan",
+   "country": "UZ",
+   "latitude": 40.9998,
+   "longitude": 71.5116,
+   "name_uz": "To'raqo'rg'on",
+   "name_ru": "Туракурган",
+   "name_en": "Turakurgan",
+   "aliases": [
+    {
+     "text": "To'raqo'rg'on",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Тўрақўрғон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Туракурган",
+     "kind": "ru"
+    },
+    {
+     "text": "Turakurgan",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "chirchiq",
+   "geonames_id": 1514210,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 41.4689,
+   "longitude": 69.5822,
+   "name_uz": "Chirchiq",
+   "name_ru": "Чирчик",
+   "name_en": "Chirchik",
+   "aliases": [
+    {
+     "text": "Chirchiq",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Чирчиқ",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Чирчик",
+     "kind": "ru"
+    },
+    {
+     "text": "Chirchik",
+     "kind": "en"
+    },
+    {
+     "text": "Chirchk",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "angren",
+   "geonames_id": 1514581,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 41.0167,
+   "longitude": 70.1436,
+   "name_uz": "Angren",
+   "name_ru": "Ангрен",
+   "name_en": "Angren",
+   "aliases": [
+    {
+     "text": "Angren",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ангрен",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Angern",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "olmaliq",
+   "geonames_id": 1513064,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 40.8447,
+   "longitude": 69.5983,
+   "name_uz": "Olmaliq",
+   "name_ru": "Алмалык",
+   "name_en": "Almalyk",
+   "aliases": [
+    {
+     "text": "Olmaliq",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Олмалиқ",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Алмалык",
+     "kind": "ru"
+    },
+    {
+     "text": "Almalyk",
+     "kind": "en"
+    },
+    {
+     "text": "Almalik",
+     "kind": "variant"
+    },
+    {
+     "text": "Olmalik",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "bekobod",
+   "geonames_id": 1514402,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 40.2208,
+   "longitude": 69.2697,
+   "name_uz": "Bekobod",
+   "name_ru": "Бекабад",
+   "name_en": "Bekabad",
+   "aliases": [
+    {
+     "text": "Bekobod",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Бекобод",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Бекабад",
+     "kind": "ru"
+    },
+    {
+     "text": "Bekabad",
+     "kind": "en"
+    },
+    {
+     "text": "Bekobot",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "yangiyol",
+   "geonames_id": 1512339,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 41.112,
+   "longitude": 69.0471,
+   "name_uz": "Yangiyo'l",
+   "name_ru": "Янгиюль",
+   "name_en": "Yangiyul",
+   "aliases": [
+    {
+     "text": "Yangiyo'l",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Янгийўл",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Янгиюль",
+     "kind": "ru"
+    },
+    {
+     "text": "Yangiyul",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "ohangaron",
+   "geonames_id": 1513072,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 40.9064,
+   "longitude": 69.6383,
+   "name_uz": "Ohangaron",
+   "name_ru": "Ахангаран",
+   "name_en": "Akhangaran",
+   "aliases": [
+    {
+     "text": "Ohangaron",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Оҳангарон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ахангаран",
+     "kind": "ru"
+    },
+    {
+     "text": "Akhangaran",
+     "kind": "en"
+    },
+    {
+     "text": "Ahangaran",
+     "kind": "variant"
+    },
+    {
+     "text": "Ohangaran",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "piskent",
+   "geonames_id": 1512986,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 40.8972,
+   "longitude": 69.3506,
+   "name_uz": "Piskent",
+   "name_ru": "Пскент",
+   "name_en": "Pskent",
+   "aliases": [
+    {
+     "text": "Piskent",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Пискент",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Пскент",
+     "kind": "ru"
+    },
+    {
+     "text": "Pskent",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "parkent",
+   "geonames_id": 1513017,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 41.2944,
+   "longitude": 69.6764,
+   "name_uz": "Parkent",
+   "name_ru": "Паркент",
+   "name_en": "Parkent",
+   "aliases": [
+    {
+     "text": "Parkent",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Паркент",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Parkint",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "gazalkent",
+   "geonames_id": 1513996,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 41.5581,
+   "longitude": 69.7708,
+   "name_uz": "G'azalkent",
+   "name_ru": "Газалкент",
+   "name_en": "Gazalkent",
+   "aliases": [
+    {
+     "text": "G'azalkent",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ғазалкент",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Газалкент",
+     "kind": "ru"
+    },
+    {
+     "text": "Gazalkend",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "chinoz",
+   "geonames_id": 1514215,
+   "kind": "district_town",
+   "region": "tashkent-region",
+   "country": "UZ",
+   "latitude": 40.9363,
+   "longitude": 68.7613,
+   "name_uz": "Chinoz",
+   "name_ru": "Чиназ",
+   "name_en": "Chinaz",
+   "aliases": [
+    {
+     "text": "Chinoz",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Чиноз",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Чиназ",
+     "kind": "ru"
+    },
+    {
+     "text": "Chinaz",
+     "kind": "en"
+    },
+    {
+     "text": "Chinas",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "kattaqorgon",
+   "geonames_id": 1216982,
+   "kind": "district_town",
+   "region": "samarkand",
+   "country": "UZ",
+   "latitude": 39.9055,
+   "longitude": 66.2656,
+   "name_uz": "Kattaqo'rg'on",
+   "name_ru": "Каттакурган",
+   "name_en": "Kattakurgan",
+   "aliases": [
+    {
+     "text": "Kattaqo'rg'on",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Каттақўрғон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Каттакурган",
+     "kind": "ru"
+    },
+    {
+     "text": "Kattakurgan",
+     "kind": "en"
+    },
+    {
+     "text": "Kattakorgon",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "urgut",
+   "geonames_id": 1215839,
+   "kind": "district_town",
+   "region": "samarkand",
+   "country": "UZ",
+   "latitude": 39.419,
+   "longitude": 67.2612,
+   "name_uz": "Urgut",
+   "name_ru": "Ургут",
+   "name_en": "Urgut",
+   "aliases": [
+    {
+     "text": "Urgut",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ургут",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Urgyt",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "bulungur",
+   "geonames_id": 1217658,
+   "kind": "district_town",
+   "region": "samarkand",
+   "country": "UZ",
+   "latitude": 39.76,
+   "longitude": 67.2744,
+   "name_uz": "Bulung'ur",
+   "name_ru": "Булунгур",
+   "name_en": "Bulungur",
+   "aliases": [
+    {
+     "text": "Bulung'ur",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Булунғур",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Булунгур",
+     "kind": "ru"
+    },
+    {
+     "text": "Bulungir",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "kogon",
+   "geonames_id": 1217180,
+   "kind": "district_town",
+   "region": "bukhara",
+   "country": "UZ",
+   "latitude": 39.7275,
+   "longitude": 64.5547,
+   "name_uz": "Kogon",
+   "name_ru": "Каган",
+   "name_en": "Kagan",
+   "aliases": [
+    {
+     "text": "Kogon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Когон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Каган",
+     "kind": "ru"
+    },
+    {
+     "text": "Kagan",
+     "kind": "en"
+    },
+    {
+     "text": "Kogan",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "gijduvon",
+   "geonames_id": 1513983,
+   "kind": "district_town",
+   "region": "bukhara",
+   "country": "UZ",
+   "latitude": 40.1022,
+   "longitude": 64.6823,
+   "name_uz": "G'ijduvon",
+   "name_ru": "Гиждуван",
+   "name_en": "Gijduvan",
+   "aliases": [
+    {
+     "text": "G'ijduvon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ғиждувон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Гиждуван",
+     "kind": "ru"
+    },
+    {
+     "text": "Gijduvan",
+     "kind": "en"
+    },
+    {
+     "text": "Gijduwon",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "qorakol",
+   "geonames_id": 1217084,
+   "kind": "district_town",
+   "region": "bukhara",
+   "country": "UZ",
+   "latitude": 39.5333,
+   "longitude": 63.8333,
+   "name_uz": "Qorako'l",
+   "name_ru": "Каракуль",
+   "name_en": "Karakul",
+   "aliases": [
+    {
+     "text": "Qorako'l",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қоракўл",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Каракуль",
+     "kind": "ru"
+    },
+    {
+     "text": "Karakul",
+     "kind": "en"
+    },
+    {
+     "text": "Qorakul",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "vobkent",
+   "geonames_id": 1512423,
+   "kind": "district_town",
+   "region": "bukhara",
+   "country": "UZ",
+   "latitude": 40.0003,
+   "longitude": 64.5021,
+   "name_uz": "Vobkent",
+   "name_ru": "Вабкент",
+   "name_en": "Vabkent",
+   "aliases": [
+    {
+     "text": "Vobkent",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Вобкент",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Вабкент",
+     "kind": "ru"
+    },
+    {
+     "text": "Vabkent",
+     "kind": "en"
+    },
+    {
+     "text": "Vobkend",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "shahrisabz",
+   "geonames_id": 1216187,
+   "kind": "district_town",
+   "region": "kashkadarya",
+   "country": "UZ",
+   "latitude": 39.0578,
+   "longitude": 66.8342,
+   "name_uz": "Shahrisabz",
+   "name_ru": "Шахрисабз",
+   "name_en": "Shakhrisabz",
+   "aliases": [
+    {
+     "text": "Shahrisabz",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Шаҳрисабз",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Шахрисабз",
+     "kind": "ru"
+    },
+    {
+     "text": "Shakhrisabz",
+     "kind": "en"
+    },
+    {
+     "text": "Shaxrisabz",
+     "kind": "typo"
+    },
+    {
+     "text": "Shahrisabs",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "koson",
+   "geonames_id": 1217007,
+   "kind": "district_town",
+   "region": "kashkadarya",
+   "country": "UZ",
+   "latitude": 39.0375,
+   "longitude": 65.585,
+   "name_uz": "Koson",
+   "name_ru": "Касан",
+   "name_en": "Kasan",
+   "aliases": [
+    {
+     "text": "Koson",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Косон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Касан",
+     "kind": "ru"
+    },
+    {
+     "text": "Kasan",
+     "kind": "en"
+    },
+    {
+     "text": "Kason",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "kitob",
+   "geonames_id": 1216787,
+   "kind": "district_town",
+   "region": "kashkadarya",
+   "country": "UZ",
+   "latitude": 39.1216,
+   "longitude": 66.886,
+   "name_uz": "Kitob",
+   "name_ru": "Китаб",
+   "name_en": "Kitab",
+   "aliases": [
+    {
+     "text": "Kitob",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Китоб",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Китаб",
+     "kind": "ru"
+    },
+    {
+     "text": "Kitab",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "muborak",
+   "geonames_id": 1216475,
+   "kind": "district_town",
+   "region": "kashkadarya",
+   "country": "UZ",
+   "latitude": 39.2553,
+   "longitude": 65.1528,
+   "name_uz": "Muborak",
+   "name_ru": "Мубарек",
+   "name_en": "Mubarek",
+   "aliases": [
+    {
+     "text": "Muborak",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Муборак",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Мубарек",
+     "kind": "ru"
+    },
+    {
+     "text": "Mubarek",
+     "kind": "en"
+    },
+    {
+     "text": "Mubarak",
+     "kind": "variant"
+    },
+    {
+     "text": "Muborek",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "guzor",
+   "geonames_id": 1217262,
+   "kind": "district_town",
+   "region": "kashkadarya",
+   "country": "UZ",
+   "latitude": 38.6213,
+   "longitude": 66.2515,
+   "name_uz": "G'uzor",
+   "name_ru": "Гузар",
+   "name_en": "Guzar",
+   "aliases": [
+    {
+     "text": "G'uzor",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ғузор",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Гузар",
+     "kind": "ru"
+    },
+    {
+     "text": "Guzar",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "denov",
+   "geonames_id": 1217474,
+   "kind": "district_town",
+   "region": "surkhandarya",
+   "country": "UZ",
+   "latitude": 38.2675,
+   "longitude": 67.8989,
+   "name_uz": "Denov",
+   "name_ru": "Денау",
+   "name_en": "Denau",
+   "aliases": [
+    {
+     "text": "Denov",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Денов",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Денау",
+     "kind": "ru"
+    },
+    {
+     "text": "Denau",
+     "kind": "en"
+    },
+    {
+     "text": "Denou",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "boysun",
+   "geonames_id": 1217734,
+   "kind": "district_town",
+   "region": "surkhandarya",
+   "country": "UZ",
+   "latitude": 38.2084,
+   "longitude": 67.2066,
+   "name_uz": "Boysun",
+   "name_ru": "Байсун",
+   "name_en": "Baysun",
+   "aliases": [
+    {
+     "text": "Boysun",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Бойсун",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Байсун",
+     "kind": "ru"
+    },
+    {
+     "text": "Baysun",
+     "kind": "en"
+    },
+    {
+     "text": "Boysin",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "shorchi",
+   "geonames_id": 1216115,
+   "kind": "district_town",
+   "region": "surkhandarya",
+   "country": "UZ",
+   "latitude": 37.9994,
+   "longitude": 67.7875,
+   "name_uz": "Sho'rchi",
+   "name_ru": "Шурчи",
+   "name_en": "Shurchi",
+   "aliases": [
+    {
+     "text": "Sho'rchi",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Шўрчи",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Shurchi",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "zomin",
+   "geonames_id": 1215694,
+   "kind": "district_town",
+   "region": "jizzakh",
+   "country": "UZ",
+   "latitude": 39.9606,
+   "longitude": 68.3958,
+   "name_uz": "Zomin",
+   "name_ru": "Заамин",
+   "name_en": "Zaamin",
+   "aliases": [
+    {
+     "text": "Zomin",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Зомин",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Заамин",
+     "kind": "ru"
+    },
+    {
+     "text": "Zaamin",
+     "kind": "en"
+    },
+    {
+     "text": "Zamin",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "gallaorol",
+   "geonames_id": 1514008,
+   "kind": "district_town",
+   "region": "jizzakh",
+   "country": "UZ",
+   "latitude": 40.027,
+   "longitude": 67.5878,
+   "name_uz": "G'allaorol",
+   "name_ru": "Галляарал",
+   "name_en": "Gallyaaral",
+   "aliases": [
+    {
+     "text": "G'allaorol",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ғаллаорол",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Галляарал",
+     "kind": "ru"
+    },
+    {
+     "text": "Gallyaaral",
+     "kind": "en"
+    },
+    {
+     "text": "Galaorol",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "paxtakor",
+   "geonames_id": 1513038,
+   "kind": "district_town",
+   "region": "jizzakh",
+   "country": "UZ",
+   "latitude": 40.3118,
+   "longitude": 67.9567,
+   "name_uz": "Paxtakor",
+   "name_ru": "Пахтакор",
+   "name_en": "Pakhtakor",
+   "aliases": [
+    {
+     "text": "Paxtakor",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Пахтакор",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Pakhtakor",
+     "kind": "en"
+    },
+    {
+     "text": "Pahtakor",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "dostlik",
+   "geonames_id": 1514125,
+   "kind": "district_town",
+   "region": "jizzakh",
+   "country": "UZ",
+   "latitude": 40.5288,
+   "longitude": 68.0315,
+   "name_uz": "Do'stlik",
+   "name_ru": "Дустлик",
+   "name_en": "Dustlik",
+   "aliases": [
+    {
+     "text": "Do'stlik",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Дўстлик",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Dustlik",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "yangiyer",
+   "geonames_id": 1512342,
+   "kind": "district_town",
+   "region": "syrdarya",
+   "country": "UZ",
+   "latitude": 40.275,
+   "longitude": 68.8225,
+   "name_uz": "Yangiyer",
+   "name_ru": "Янгиер",
+   "name_en": "Yangiyer",
+   "aliases": [
+    {
+     "text": "Yangiyer",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Янгиер",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Yangier",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "sirdaryo",
+   "geonames_id": 1512770,
+   "kind": "district_town",
+   "region": "syrdarya",
+   "country": "UZ",
+   "latitude": 40.8436,
+   "longitude": 68.6617,
+   "name_uz": "Sirdaryo",
+   "name_ru": "Сырдарья",
+   "name_en": "Syrdarya",
+   "aliases": [
+    {
+     "text": "Sirdaryo",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Сирдарё",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Сырдарья",
+     "kind": "ru"
+    },
+    {
+     "text": "Syrdarya",
+     "kind": "en"
+    },
+    {
+     "text": "Sirdarya",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "nurota",
+   "geonames_id": 1513087,
+   "kind": "district_town",
+   "region": "navoi",
+   "country": "UZ",
+   "latitude": 40.5614,
+   "longitude": 65.6886,
+   "name_uz": "Nurota",
+   "name_ru": "Нурата",
+   "name_en": "Nurata",
+   "aliases": [
+    {
+     "text": "Nurota",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Нурота",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Нурата",
+     "kind": "ru"
+    },
+    {
+     "text": "Nurata",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "uchquduq",
+   "geonames_id": 1512506,
+   "kind": "district_town",
+   "region": "navoi",
+   "country": "UZ",
+   "latitude": 41.05,
+   "longitude": 62.7833,
+   "name_uz": "Uchquduq",
+   "name_ru": "Учкудук",
+   "name_en": "Uchkuduk",
+   "aliases": [
+    {
+     "text": "Uchquduq",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Учқудуқ",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Учкудук",
+     "kind": "ru"
+    },
+    {
+     "text": "Uchkuduk",
+     "kind": "en"
+    },
+    {
+     "text": "Uchqudiq",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "xiva",
+   "geonames_id": 1513604,
+   "kind": "district_town",
+   "region": "khorezm",
+   "country": "UZ",
+   "latitude": 41.3856,
+   "longitude": 60.3641,
+   "name_uz": "Xiva",
+   "name_ru": "Хива",
+   "name_en": "Khiva",
+   "aliases": [
+    {
+     "text": "Xiva",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Хива",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Khiva",
+     "kind": "en"
+    },
+    {
+     "text": "Hiva",
+     "kind": "variant"
+    },
+    {
+     "text": "Xiwa",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "shovot",
+   "geonames_id": 1512790,
+   "kind": "district_town",
+   "region": "khorezm",
+   "country": "UZ",
+   "latitude": 41.6582,
+   "longitude": 60.2945,
+   "name_uz": "Shovot",
+   "name_ru": "Шават",
+   "name_en": "Shavat",
+   "aliases": [
+    {
+     "text": "Shovot",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Шовот",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Шават",
+     "kind": "ru"
+    },
+    {
+     "text": "Shavat",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "gurlan",
+   "geonames_id": 1513962,
+   "kind": "district_town",
+   "region": "khorezm",
+   "country": "UZ",
+   "latitude": 41.8412,
+   "longitude": 60.3927,
+   "name_uz": "Gurlan",
+   "name_ru": "Гурлен",
+   "name_en": "Gurlen",
+   "aliases": [
+    {
+     "text": "Gurlan",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Гурлан",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Гурлен",
+     "kind": "ru"
+    },
+    {
+     "text": "Gurlen",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "hazorasp",
+   "geonames_id": 1513957,
+   "kind": "district_town",
+   "region": "khorezm",
+   "country": "UZ",
+   "latitude": 41.3194,
+   "longitude": 61.0742,
+   "name_uz": "Hazorasp",
+   "name_ru": "Хазарасп",
+   "name_en": "Khazarasp",
+   "aliases": [
+    {
+     "text": "Hazorasp",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ҳазорасп",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Хазарасп",
+     "kind": "ru"
+    },
+    {
+     "text": "Khazarasp",
+     "kind": "en"
+    },
+    {
+     "text": "Xazorasp",
+     "kind": "variant"
+    },
+    {
+     "text": "Hazarasp",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "xojayli",
+   "geonames_id": 601339,
+   "kind": "district_town",
+   "region": "karakalpakstan",
+   "country": "UZ",
+   "latitude": 42.4088,
+   "longitude": 59.4454,
+   "name_uz": "Xo'jayli",
+   "name_ru": "Ходжейли",
+   "name_en": "Khodzheyli",
+   "aliases": [
+    {
+     "text": "Xo'jayli",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Хўжайли",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ходжейли",
+     "kind": "ru"
+    },
+    {
+     "text": "Khodzheyli",
+     "kind": "en"
+    },
+    {
+     "text": "Khojeli",
+     "kind": "variant"
+    },
+    {
+     "text": "Hojayli",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "qongirot",
+   "geonames_id": 601323,
+   "kind": "district_town",
+   "region": "karakalpakstan",
+   "country": "UZ",
+   "latitude": 43.0433,
+   "longitude": 58.8394,
+   "name_uz": "Qo'ng'irot",
+   "name_ru": "Кунград",
+   "name_en": "Kungrad",
+   "aliases": [
+    {
+     "text": "Qo'ng'irot",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қўнғирот",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Кунград",
+     "kind": "ru"
+    },
+    {
+     "text": "Kungrad",
+     "kind": "en"
+    },
+    {
+     "text": "Kungirat",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "beruniy",
+   "geonames_id": 1514387,
+   "kind": "district_town",
+   "region": "karakalpakstan",
+   "country": "UZ",
+   "latitude": 41.6911,
+   "longitude": 60.7525,
+   "name_uz": "Beruniy",
+   "name_ru": "Беруни",
+   "name_en": "Beruniy",
+   "aliases": [
+    {
+     "text": "Beruniy",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Беруний",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Беруни",
+     "kind": "ru"
+    },
+    {
+     "text": "Biruni",
+     "kind": "variant"
+    },
+    {
+     "text": "Beruni",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "tortkol",
+   "geonames_id": 1513092,
+   "kind": "district_town",
+   "region": "karakalpakstan",
+   "country": "UZ",
+   "latitude": 41.55,
+   "longitude": 61.0167,
+   "name_uz": "To'rtko'l",
+   "name_ru": "Турткуль",
+   "name_en": "Turtkul",
+   "aliases": [
+    {
+     "text": "To'rtko'l",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Тўртқўл",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Турткуль",
+     "kind": "ru"
+    },
+    {
+     "text": "Turtkul",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "mangit",
+   "geonames_id": 1513245,
+   "kind": "district_town",
+   "region": "karakalpakstan",
+   "country": "UZ",
+   "latitude": 42.1156,
+   "longitude": 60.0597,
+   "name_uz": "Mang'it",
+   "name_ru": "Мангит",
+   "name_en": "Mangit",
+   "aliases": [
+    {
+     "text": "Mang'it",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Манғит",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Мангит",
+     "kind": "ru"
+    },
+    {
+     "text": "Mangyt",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "almaty",
+   "geonames_id": 1526384,
+   "kind": "foreign",
+   "region": null,
+   "country": "KZ",
+   "latitude": 43.2525,
+   "longitude": 76.9115,
+   "name_uz": "Almati",
+   "name_ru": "Алматы",
+   "name_en": "Almaty",
+   "aliases": [
+    {
+     "text": "Almati",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Алмати",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Алматы",
+     "kind": "ru"
+    },
+    {
+     "text": "Almaty",
+     "kind": "en"
+    },
+    {
+     "text": "Alma-Ata",
+     "kind": "variant"
+    },
+    {
+     "text": "Алма-Ата",
+     "kind": "variant"
+    },
+    {
+     "text": "Olmaota",
+     "kind": "variant"
+    },
+    {
+     "text": "Almata",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "shymkent",
+   "geonames_id": 1518980,
+   "kind": "foreign",
+   "region": null,
+   "country": "KZ",
+   "latitude": 42.3099,
+   "longitude": 69.6004,
+   "name_uz": "Chimkent",
+   "name_ru": "Шымкент",
+   "name_en": "Shymkent",
+   "aliases": [
+    {
+     "text": "Chimkent",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Чимкент",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Шымкент",
+     "kind": "ru"
+    },
+    {
+     "text": "Shymkent",
+     "kind": "en"
+    },
+    {
+     "text": "Shimkent",
+     "kind": "variant"
+    },
+    {
+     "text": "Шимкент",
+     "kind": "variant"
+    },
+    {
+     "text": "Chimkend",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "astana",
+   "geonames_id": 1526273,
+   "kind": "foreign",
+   "region": null,
+   "country": "KZ",
+   "latitude": 51.1801,
+   "longitude": 71.446,
+   "name_uz": "Ostona",
+   "name_ru": "Астана",
+   "name_en": "Astana",
+   "aliases": [
+    {
+     "text": "Ostona",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Остона",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Астана",
+     "kind": "ru"
+    },
+    {
+     "text": "Astana",
+     "kind": "en"
+    },
+    {
+     "text": "Nur-Sultan",
+     "kind": "variant"
+    },
+    {
+     "text": "Нур-Султан",
+     "kind": "variant"
+    },
+    {
+     "text": "Astna",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "aktau",
+   "geonames_id": 610612,
+   "kind": "foreign",
+   "region": null,
+   "country": "KZ",
+   "latitude": 43.6611,
+   "longitude": 51.1739,
+   "name_uz": "Oqtov",
+   "name_ru": "Актау",
+   "name_en": "Aktau",
+   "aliases": [
+    {
+     "text": "Oqtov",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Оқтов",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Актау",
+     "kind": "ru"
+    },
+    {
+     "text": "Aktau",
+     "kind": "en"
+    },
+    {
+     "text": "Aktay",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "taraz",
+   "geonames_id": 1516905,
+   "kind": "foreign",
+   "region": null,
+   "country": "KZ",
+   "latitude": 42.898,
+   "longitude": 71.3733,
+   "name_uz": "Taroz",
+   "name_ru": "Тараз",
+   "name_en": "Taraz",
+   "aliases": [
+    {
+     "text": "Taroz",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Тароз",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Тараз",
+     "kind": "ru"
+    },
+    {
+     "text": "Taraz",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "bishkek",
+   "geonames_id": 1528675,
+   "kind": "foreign",
+   "region": null,
+   "country": "KG",
+   "latitude": 42.87,
+   "longitude": 74.59,
+   "name_uz": "Bishkek",
+   "name_ru": "Бишкек",
+   "name_en": "Bishkek",
+   "aliases": [
+    {
+     "text": "Bishkek",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Бишкек",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Pishpek",
+     "kind": "variant"
+    },
+    {
+     "text": "Пишпек",
+     "kind": "variant"
+    },
+    {
+     "text": "Bishkec",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "osh",
+   "geonames_id": 1527534,
+   "kind": "foreign",
+   "region": null,
+   "country": "KG",
+   "latitude": 40.5283,
+   "longitude": 72.7985,
+   "name_uz": "O'sh",
+   "name_ru": "Ош",
+   "name_en": "Osh",
+   "aliases": [
+    {
+     "text": "O'sh",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ўш",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ош",
+     "kind": "ru"
+    }
+   ]
+  },
+  {
+   "slug": "dushanbe",
+   "geonames_id": 1221874,
+   "kind": "foreign",
+   "region": null,
+   "country": "TJ",
+   "latitude": 38.5358,
+   "longitude": 68.779,
+   "name_uz": "Dushanbe",
+   "name_ru": "Душанбе",
+   "name_en": "Dushanbe",
+   "aliases": [
+    {
+     "text": "Dushanbe",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Душанбе",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Dyushanbe",
+     "kind": "variant"
+    },
+    {
+     "text": "Dushambe",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "khujand",
+   "geonames_id": 1514879,
+   "kind": "foreign",
+   "region": null,
+   "country": "TJ",
+   "latitude": 40.2826,
+   "longitude": 69.6222,
+   "name_uz": "Xo'jand",
+   "name_ru": "Худжанд",
+   "name_en": "Khujand",
+   "aliases": [
+    {
+     "text": "Xo'jand",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Хўжанд",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Худжанд",
+     "kind": "ru"
+    },
+    {
+     "text": "Khujand",
+     "kind": "en"
+    },
+    {
+     "text": "Khodjent",
+     "kind": "variant"
+    },
+    {
+     "text": "Ходжент",
+     "kind": "variant"
+    },
+    {
+     "text": "Xujand",
+     "kind": "variant"
+    },
+    {
+     "text": "Hojand",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "ashgabat",
+   "geonames_id": 162183,
+   "kind": "foreign",
+   "region": null,
+   "country": "TM",
+   "latitude": 37.95,
+   "longitude": 58.3833,
+   "name_uz": "Ashxobod",
+   "name_ru": "Ашхабад",
+   "name_en": "Ashgabat",
+   "aliases": [
+    {
+     "text": "Ashxobod",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Ашхобод",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ашхабад",
+     "kind": "ru"
+    },
+    {
+     "text": "Ashgabat",
+     "kind": "en"
+    },
+    {
+     "text": "Ashkhabad",
+     "kind": "variant"
+    },
+    {
+     "text": "Ashgabad",
+     "kind": "variant"
+    },
+    {
+     "text": "Ashhabad",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "turkmenabat",
+   "geonames_id": 1219649,
+   "kind": "foreign",
+   "region": null,
+   "country": "TM",
+   "latitude": 39.0733,
+   "longitude": 63.5786,
+   "name_uz": "Turkmenobod",
+   "name_ru": "Туркменабат",
+   "name_en": "Turkmenabat",
+   "aliases": [
+    {
+     "text": "Turkmenobod",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Туркменобод",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Туркменабат",
+     "kind": "ru"
+    },
+    {
+     "text": "Turkmenabat",
+     "kind": "en"
+    },
+    {
+     "text": "Chardzhou",
+     "kind": "variant"
+    },
+    {
+     "text": "Чарджоу",
+     "kind": "variant"
+    },
+    {
+     "text": "Chorjo'y",
+     "kind": "variant"
+    },
+    {
+     "text": "Chardjou",
+     "kind": "variant"
+    },
+    {
+     "text": "Turkmenabad",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "dashoguz",
+   "geonames_id": 601734,
+   "kind": "foreign",
+   "region": null,
+   "country": "TM",
+   "latitude": 41.8362,
+   "longitude": 59.9666,
+   "name_uz": "Dashovuz",
+   "name_ru": "Дашогуз",
+   "name_en": "Dashoguz",
+   "aliases": [
+    {
+     "text": "Dashovuz",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Дашовуз",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Дашогуз",
+     "kind": "ru"
+    },
+    {
+     "text": "Dashoguz",
+     "kind": "en"
+    },
+    {
+     "text": "Tashauz",
+     "kind": "variant"
+    },
+    {
+     "text": "Ташауз",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "moscow",
+   "geonames_id": 524901,
+   "kind": "foreign",
+   "region": null,
+   "country": "RU",
+   "latitude": 55.752,
+   "longitude": 37.6178,
+   "name_uz": "Moskva",
+   "name_ru": "Москва",
+   "name_en": "Moscow",
+   "aliases": [
+    {
+     "text": "Moskva",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Москва",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Moscow",
+     "kind": "en"
+    },
+    {
+     "text": "Moskow",
+     "kind": "variant"
+    },
+    {
+     "text": "Maskva",
+     "kind": "typo"
+    },
+    {
+     "text": "Moskwa",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "saint-petersburg",
+   "geonames_id": 498817,
+   "kind": "foreign",
+   "region": null,
+   "country": "RU",
+   "latitude": 59.9386,
+   "longitude": 30.3141,
+   "name_uz": "Sankt-Peterburg",
+   "name_ru": "Санкт-Петербург",
+   "name_en": "Saint Petersburg",
+   "aliases": [
+    {
+     "text": "Sankt-Peterburg",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Санкт-Петербург",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Saint Petersburg",
+     "kind": "en"
+    },
+    {
+     "text": "Peterburg",
+     "kind": "variant"
+    },
+    {
+     "text": "Питер",
+     "kind": "variant"
+    },
+    {
+     "text": "СПб",
+     "kind": "variant"
+    },
+    {
+     "text": "SPb",
+     "kind": "variant"
+    },
+    {
+     "text": "Petersburg",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "novosibirsk",
+   "geonames_id": 1496747,
+   "kind": "foreign",
+   "region": null,
+   "country": "RU",
+   "latitude": 55.0226,
+   "longitude": 82.9317,
+   "name_uz": "Novosibirsk",
+   "name_ru": "Новосибирск",
+   "name_en": "Novosibirsk",
+   "aliases": [
+    {
+     "text": "Novosibirsk",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Новосибирск",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Novosibrsk",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "yekaterinburg",
+   "geonames_id": 1486209,
+   "kind": "foreign",
+   "region": null,
+   "country": "RU",
+   "latitude": 56.8573,
+   "longitude": 60.6153,
+   "name_uz": "Yekaterinburg",
+   "name_ru": "Екатеринбург",
+   "name_en": "Yekaterinburg",
+   "aliases": [
+    {
+     "text": "Yekaterinburg",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Екатеринбург",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Ekaterinburg",
+     "kind": "variant"
+    },
+    {
+     "text": "Ekaterinbug",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "kazan",
+   "geonames_id": 551487,
+   "kind": "foreign",
+   "region": null,
+   "country": "RU",
+   "latitude": 55.7887,
+   "longitude": 49.1221,
+   "name_uz": "Qozon",
+   "name_ru": "Казань",
+   "name_en": "Kazan",
+   "aliases": [
+    {
+     "text": "Qozon",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қозон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Казань",
+     "kind": "ru"
+    },
+    {
+     "text": "Kazan",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "krasnodar",
+   "geonames_id": 542420,
+   "kind": "foreign",
+   "region": null,
+   "country": "RU",
+   "latitude": 45.0453,
+   "longitude": 38.9818,
+   "name_uz": "Krasnodar",
+   "name_ru": "Краснодар",
+   "name_en": "Krasnodar",
+   "aliases": [
+    {
+     "text": "Krasnodar",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Краснодар",
+     "kind": "uz_cyrl"
+    }
+   ]
+  },
+  {
+   "slug": "mazar-i-sharif",
+   "geonames_id": 1133616,
+   "kind": "foreign",
+   "region": null,
+   "country": "AF",
+   "latitude": 36.709,
+   "longitude": 67.1109,
+   "name_uz": "Mozori Sharif",
+   "name_ru": "Мазари-Шариф",
+   "name_en": "Mazar-i-Sharif",
+   "aliases": [
+    {
+     "text": "Mozori Sharif",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Мозори Шариф",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Мазари-Шариф",
+     "kind": "ru"
+    },
+    {
+     "text": "Mazar-i-Sharif",
+     "kind": "en"
+    },
+    {
+     "text": "Mazar",
+     "kind": "variant"
+    },
+    {
+     "text": "Mazar-e-Sharif",
+     "kind": "variant"
+    },
+    {
+     "text": "Mazari Sharif",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "kabul",
+   "geonames_id": 1138958,
+   "kind": "foreign",
+   "region": null,
+   "country": "AF",
+   "latitude": 34.5281,
+   "longitude": 69.1723,
+   "name_uz": "Kobul",
+   "name_ru": "Кабул",
+   "name_en": "Kabul",
+   "aliases": [
+    {
+     "text": "Kobul",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Кобул",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Кабул",
+     "kind": "ru"
+    },
+    {
+     "text": "Kabul",
+     "kind": "en"
+    },
+    {
+     "text": "Kabol",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "tehran",
+   "geonames_id": 112931,
+   "kind": "foreign",
+   "region": null,
+   "country": "IR",
+   "latitude": 35.6944,
+   "longitude": 51.4215,
+   "name_uz": "Tehron",
+   "name_ru": "Тегеран",
+   "name_en": "Tehran",
+   "aliases": [
+    {
+     "text": "Tehron",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Теҳрон",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Тегеран",
+     "kind": "ru"
+    },
+    {
+     "text": "Tehran",
+     "kind": "en"
+    },
+    {
+     "text": "Teheran",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "mashhad",
+   "geonames_id": 124665,
+   "kind": "foreign",
+   "region": null,
+   "country": "IR",
+   "latitude": 36.2981,
+   "longitude": 59.6057,
+   "name_uz": "Mashhad",
+   "name_ru": "Мешхед",
+   "name_en": "Mashhad",
+   "aliases": [
+    {
+     "text": "Mashhad",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Машҳад",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Мешхед",
+     "kind": "ru"
+    },
+    {
+     "text": "Meshed",
+     "kind": "variant"
+    }
+   ]
+  },
+  {
+   "slug": "istanbul",
+   "geonames_id": 745044,
+   "kind": "foreign",
+   "region": null,
+   "country": "TR",
+   "latitude": 41.0138,
+   "longitude": 28.9497,
+   "name_uz": "Istanbul",
+   "name_ru": "Стамбул",
+   "name_en": "Istanbul",
+   "aliases": [
+    {
+     "text": "Istanbul",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Истанбул",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Стамбул",
+     "kind": "ru"
+    },
+    {
+     "text": "Stambul",
+     "kind": "variant"
+    },
+    {
+     "text": "Stanbul",
+     "kind": "variant"
+    },
+    {
+     "text": "Istambul",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "ankara",
+   "geonames_id": 323786,
+   "kind": "foreign",
+   "region": null,
+   "country": "TR",
+   "latitude": 39.9199,
+   "longitude": 32.8543,
+   "name_uz": "Anqara",
+   "name_ru": "Анкара",
+   "name_en": "Ankara",
+   "aliases": [
+    {
+     "text": "Anqara",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Анқара",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Анкара",
+     "kind": "ru"
+    },
+    {
+     "text": "Ankara",
+     "kind": "en"
+    }
+   ]
+  },
+  {
+   "slug": "urumqi",
+   "geonames_id": 1529102,
+   "kind": "foreign",
+   "region": null,
+   "country": "CN",
+   "latitude": 43.801,
+   "longitude": 87.6005,
+   "name_uz": "Urumchi",
+   "name_ru": "Урумчи",
+   "name_en": "Urumqi",
+   "aliases": [
+    {
+     "text": "Urumchi",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Урумчи",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Urumqi",
+     "kind": "en"
+    },
+    {
+     "text": "Urumki",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "kashgar",
+   "geonames_id": 1280849,
+   "kind": "foreign",
+   "region": null,
+   "country": "CN",
+   "latitude": 39.4672,
+   "longitude": 75.9868,
+   "name_uz": "Qashqar",
+   "name_ru": "Кашгар",
+   "name_en": "Kashgar",
+   "aliases": [
+    {
+     "text": "Qashqar",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Қашқар",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Кашгар",
+     "kind": "ru"
+    },
+    {
+     "text": "Kashgar",
+     "kind": "en"
+    },
+    {
+     "text": "Kashkar",
+     "kind": "typo"
+    }
+   ]
+  },
+  {
+   "slug": "baku",
+   "geonames_id": 587084,
+   "kind": "foreign",
+   "region": null,
+   "country": "AZ",
+   "latitude": 40.3777,
+   "longitude": 49.892,
+   "name_uz": "Boku",
+   "name_ru": "Баку",
+   "name_en": "Baku",
+   "aliases": [
+    {
+     "text": "Boku",
+     "kind": "uz_latn"
+    },
+    {
+     "text": "Боку",
+     "kind": "uz_cyrl"
+    },
+    {
+     "text": "Баку",
+     "kind": "ru"
+    },
+    {
+     "text": "Baku",
+     "kind": "en"
+    }
+   ]
+  }
+ ]
+}

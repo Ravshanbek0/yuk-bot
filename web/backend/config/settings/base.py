@@ -33,6 +33,9 @@ INSTALLED_APPS = [
     "rest_framework",
     "drf_spectacular",
     "apps.core",
+    "apps.geo",
+    "apps.loads",
+    "apps.ingest",
 ]
 
 # No sessions, no auth, no admin: the public site has no accounts, so none of that
