@@ -1,0 +1,12 @@
+-r requirements.txt
+
+# Tests
+pytest==9.2.0
+pytest-django==4.14.0
+
+# Lint, format, types
+ruff==0.17.8
+# django-stubs decides which mypy it works with; pinned to what it resolved to.
+mypy==2.4.1
+django-stubs[compatible-mypy]==6.1.3
+djangorestframework-stubs[compatible-mypy]==3.18.2

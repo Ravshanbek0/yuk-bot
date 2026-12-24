@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: Live Freight Map API
+  version: 1.0.0
+  description: Public, read-only API for freight loads across Uzbekistan. Demo data
+    only.
+paths:
+  /api/v1/health:
+    get:
+      operationId: health
+      description: Reports whether the database and Redis answer, and which data source
+        is active.
+      tags:
+      - system
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+components:
+  schemas:
+    ComponentStateEnum:
+      enum:
+      - ok
+      - down
+      type: string
+      description: |-
+        * `ok` - ok
+        * `down` - down
+    Health:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/HealthStatusEnum'
+        database:
+          $ref: '#/components/schemas/ComponentStateEnum'
+        redis:
+          $ref: '#/components/schemas/ComponentStateEnum'
+        data_source:
+          type: string
+          description: Active data source. Only 'demo' exists today.
+      required:
+      - data_source
+      - database
+      - redis
+      - status
+    HealthStatusEnum:
+      enum:
+      - ok
+      - degraded
+      type: string
+      description: |-
+        * `ok` - ok
+        * `degraded` - degraded
