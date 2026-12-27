@@ -8,6 +8,10 @@ start commands and settings that `docker-compose.yml` supplies today.
 This is **paid**. The bot, the scraper and the backend must run all day, and Render has no free
 always-on worker.
 
+A free demo bot exists too (a small webhook bot inside the website's API, demo data only, no
+scraper): see "The Telegram bot" in `docs/DEPLOY.md`. It is a different bot, with its own token;
+it does not run this system.
+
 | What | Plan (from Render's pricing page, December 2026) | Per month |
 | --- | --- | --- |
 | `yukbot-backend` (private service) | `0.5c-512mb` | $7 |

@@ -149,8 +149,70 @@ Sources: [Render: deploy for free](https://render.com/docs/free),
 - **Migrations fail with a timeout:** Neon was asleep; deploy again. `DATABASE_URL_UNPOOLED`
   must be the address *without* `-pooler`.
 
-## The Telegram bot
+## The Telegram bot (a small demo bot, free)
 
-Not part of this deployment, on purpose: it holds real data and is the bot system, which the web
-project must not touch. It has its own guide, its own database and its own (paid) services:
-`docs/DEPLOY_BOT.md`.
+The original bot system is not part of this deployment: it holds real data and runs all day,
+which no free host allows (`docs/DEPLOY_BOT.md` is the paid way). For the free setup the API has
+its own small bot, `web/backend/apps/tgbot/`, that works in a different way:
+
+- **Telegram calls the API.** The bot is a *webhook*: Telegram posts every message to
+  `/api/v1/telegram/webhook`. That request wakes a sleeping Render service, so nothing has to
+  run all day, and there is no worker, no scraper and no second database.
+- **The reply is the response.** The API answers Telegram's request with the message to send
+  (`{"method": "sendMessage", ...}`), so the server never holds the bot's token and never calls
+  Telegram itself.
+- **What it does:** `/start` greets in Uzbek, Russian or English (by the user's Telegram
+  language) and shows a button that opens the site as a Telegram Web App; `/loads` lists the
+  five newest demo loads, `/loads Toshkent - Samarqand` filters by route, `/loads Toshkent` by
+  origin. Every list says the data is a demo. Places are found with the same search the site's
+  boxes use, so Uzbek, Russian and English spellings all work.
+- **Privacy:** the chat id, the sender and the text of a message are used to build the reply and
+  then dropped: not stored, not logged (only the command name is: `command=loads`), and what the
+  user typed is never repeated back.
+
+### Set it up (about 10 minutes)
+
+1. **Make a new bot.** In Telegram, talk to @BotFather: `/newbot`. Keep the token it gives you
+   out of the repository and out of chat. **Do not reuse the token of the original bot**:
+   Telegram delivers a bot's messages either by webhook or by polling, never both, so
+   `setWebhook` on that token would silence the original bot (it polls) until the webhook is
+   deleted.
+2. **Make a secret** (any 16 to 256 letters, digits, `_` or `-`), for example:
+
+   ```powershell
+   python -c "import secrets; print(secrets.token_urlsafe(32))"
+   ```
+
+3. **In Render** (the API service → Environment) set `TELEGRAM_WEBHOOK_SECRET` to that secret
+   and `TELEGRAM_WEBAPP_URL` to the site's address (`https://<project>.vercel.app`). Render
+   redeploys. Leave both empty and the bot is off: the address answers 404.
+4. **Point Telegram at the API**, from your machine, in `web/` (the command needs no database;
+   the three dummy values only let Django start). Replace the three `PASTE_...` values:
+
+   ```powershell
+   docker build -t lfm-seed backend
+   docker run --rm -e DJANGO_SECRET_KEY=seed-only -e REDIS_URL=redis://localhost:6379/0 -e DATABASE_URL=postgres://x:x@localhost:5432/x -e TELEGRAM_BOT_TOKEN=PASTE_THE_BOT_TOKEN -e TELEGRAM_WEBHOOK_SECRET=PASTE_THE_SECRET -e TELEGRAM_WEBAPP_URL=PASTE_THE_SITE_ADDRESS lfm-seed python manage.py telegram_webhook set --api https://PASTE_THE_API_ADDRESS
+   ```
+
+   It registers the webhook (only `message` updates, with the secret) and makes the chat's menu
+   button open the site. The same command with `info` instead of `set ...` shows where Telegram
+   sends messages, how many are waiting and the last delivery error; `delete` removes the
+   webhook. The token is read from the environment only and is never printed.
+5. **Try it:** open the bot, send `/start`, then `/loads`.
+
+### What was and was not tested
+
+- **Tested** (`make test-backend`, and by hand against a local API with fake Telegram updates):
+  the secret check (wrong, missing and right), the reply format, all three languages, the route
+  filter, the demo notice, the privacy rules (nothing about the sender in any log), the settings
+  checks, and the command with Telegram's answers replaced. After a pause with the in-process
+  clock, `/loads` first moves the demo forward, as the site does: a local run after a 3 h 24 min
+  pause listed 5 loads posted "just now".
+- **Not tested, because it needs the real services:** Telegram itself (no bot was created or
+  contacted), Render waking up from a Telegram request, and the Web App button inside Telegram.
+- **Expect a slow first answer after a quiet spell.** The service sleeps after 15 minutes and
+  takes about a minute to wake. Telegram's published behaviour is to deliver again when its
+  request fails, but how long it waits and whether the user then sees one answer or two was
+  **not verified**. Open the site or message the bot once before showing it to someone.
+- A user can send any text; only `/start`, `/help` and `/loads` do anything. Groups, channels,
+  photos and edited messages are ignored.

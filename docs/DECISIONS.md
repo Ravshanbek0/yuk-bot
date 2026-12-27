@@ -858,3 +858,76 @@ opened.
   Telegram or OpenAI contacted), a Telegram login from a data-centre address, Neon with this code,
   memory use, OpenAI's cost. Prices come from Render's pricing page, not from an invoice.
 - Whether the server the bot runs on today exposes port 8000; no server was contacted.
+
+## A free demo Telegram bot inside the API (2026-12-27)
+
+After the paid bot deployment was prepared, the owner asked for the bot to run **free**, on Render and
+Neon, with **no scraper and demo data**. The unchanged bot cannot: it long-polls Telegram all day,
+and Render's free web services sleep after 15 minutes without inbound traffic, there is no free
+worker, and the 750 free hours a month are shared by all free web services of a workspace. Three
+options were laid out (a webhook bot in the API; the old bot with a pinger; a VPS); the owner chose
+the first. Code: `web/backend/apps/tgbot/`. The old bot folders were not touched.
+
+### What was chosen
+
+- **A webhook, not polling.** Telegram posts every message to `POST /api/v1/telegram/webhook`. An
+  inbound request is exactly what wakes a sleeping Render service, so nothing has to run all day.
+- **The reply is the HTTP response** (`{"method": "sendMessage", ...}`, which the Bot API accepts as
+  an answer to a webhook). The server therefore never holds the bot's token, makes no request to
+  Telegram, and has no HTTP client, queue or retry logic of its own. The token is only needed by
+  `manage.py telegram_webhook set|info|delete`, run on the owner's machine, read from the environment
+  and never printed. Cost: a reply cannot be delayed or sent in parts, which this bot never needs.
+- **Authenticated by Telegram's `secret_token`.** The request must carry
+  `X-Telegram-Bot-Api-Secret-Token` equal to `TELEGRAM_WEBHOOK_SECRET` (constant-time compare, 403 in
+  the usual error format). With no secret set the address answers 404, so a site without the bot
+  exposes nothing. The setting is validated at start-up (16 to 256 letters, digits, `_`, `-`: what
+  Telegram accepts); `TELEGRAM_WEBAPP_URL` must be https, since Telegram only opens https Web Apps.
+- **Small on purpose.** `/start` (greeting and a Web App button that opens the site), `/help`,
+  `/loads` (five newest active demo loads; `A - B` filters by route, `A` by origin, `- B` by
+  destination). Places go through the same alias search as the site's boxes, so the three spellings
+  work. Text that is not a command gets the command list. No AI search: that is Phase 5, and
+  needs OpenAI.
+- **Private chats and text only.** Groups, channels, photos and edited messages are acknowledged
+  with `{}` and ignored. `allowed_updates=["message"]` is set so Telegram does not send the rest.
+- **Privacy (rule 2).** Nothing about the sender is stored; the log line is `telegram command=loads`
+  (or `other`) and nothing else; what the user typed is never repeated in a reply (an unknown
+  place gets a fixed message). A test posts a phone number, a username and a chat id and checks the
+  captured logs and the database. Dynamic text is HTML-escaped (`& < >` only: `html.escape`'s
+  default turns the apostrophes of Marg'ilon and Farg'ona into `&#x27;`, which Telegram's HTML mode
+  may not read; found by running it, not by a test of the first draft).
+- **Demo notice on every reply that lists loads** (rule 3), in the user's language
+  (`language_code`: Uzbek by default, Russian, English; labels copied from the site's i18n files,
+  with a test that every cargo and truck code has all three).
+- **After a pause the demo is caught up first.** `/loads` calls the same check the site's data
+  requests use (`DEMO_CLOCK=inprocess`), otherwise the bot's first answer after a quiet spell would
+  be "no loads": they all expired. The throttle scope `telegram` is 600 a minute (Telegram sends
+  every user's messages from a few addresses). A DRF 403 now has the error code `forbidden`, as
+  Django's own 403 handler already had.
+- **A new bot token is required.** `setWebhook` and polling exclude each other for one token, so
+  using the old bot's token would silence the old bot. The guide says so in bold.
+
+### Checked
+
+- 657 backend tests pass (548 before; 109 new for this and its settings), `ruff` and `mypy` clean,
+  `make schema` leaves `openapi/schema.yaml` unchanged (the webhook is excluded from the public
+  contract; a test checks it).
+- By hand: a local API container with the secret set, fake updates posted with `curl`: 403 without
+  and with a wrong secret; `/start`, `/loads`, a route in English and Russian (JSON written as UTF-8
+  files; the first Cyrillic attempt through the Windows shell sent mangled bytes and got a 400,
+  which is the shell, not the server), an unknown place, a non-message update, broken JSON. After a
+  3 h 24 min pause with `DEMO_CLOCK=inprocess`, `/loads` logged "demo clock resumed ... 555 active
+  loads moved" and listed five loads posted "just now". The container's log held 0 occurrences of
+  the secret, the chat id, the username or the phone number. The command's refusal paths ran in the
+  image built by the guide's own `docker build` (no token, an http address, no secret, a bad
+  Web App address), with no request to Telegram.
+
+### Not checked
+
+- **Telegram itself.** No bot was created and no request was sent to api.telegram.org; the shape of
+  the reply (`method` in the response body, `web_app` buttons, `setChatMenuButton`, `secret_token`)
+  is from Telegram's Bot API documentation, not from a run.
+- **Render waking from a Telegram request.** How long Telegram waits, whether it re-delivers a
+  message whose request timed out, and whether the user then sees one answer or two. The guide
+  tells the owner to wake the service before showing the bot to anyone.
+- The Web App opening the site inside Telegram (the site was not built or tested for that frame:
+  no theme or safe-area handling).

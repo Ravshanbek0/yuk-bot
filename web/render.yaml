@@ -69,6 +69,15 @@ services:
       # for more than one. Until it is set, the browser refuses the API's answers.
       - key: CORS_ALLOWED_ORIGINS
         sync: false
+      # The demo Telegram bot (optional; docs/DEPLOY.md, "The Telegram bot"). Leave both empty
+      # and the bot is simply off. The secret is any 16-256 letters, digits, "_" or "-" that
+      # you make up; `telegram_webhook set` gives the same value to Telegram. The bot's own
+      # token is NOT set here: the server never calls Telegram, it answers Telegram's request.
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      # The website's address again: the button in the chat opens it as a Telegram Web App.
+      - key: TELEGRAM_WEBAPP_URL
+        sync: false
 
   - type: keyvalue
     name: lfm-redis

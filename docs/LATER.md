@@ -49,6 +49,11 @@ The free-tier deployment (Vercel + Render + Neon) is prepared: `docs/DEPLOY.md`.
 - **Re-read the free tiers' limits before launch**; they change (`docs/DEPLOY.md` lists where).
 - **If the demo ever needs to be always on and fast**: one small VPS running the existing
   `compose.yaml` needs no code change (Celery included).
+- **The free demo bot, once it runs on the real services** (`apps/tgbot`, `docs/DEPLOY.md`): measure
+  the first answer after a sleep, check that Telegram's re-delivery gives one reply and not two,
+  and open the site inside Telegram's Web App frame (theme colours, safe areas, back button).
+  Possible later: a `/search` command once Phase 5's search exists; a "waking up" reply is not
+  possible with the inline-reply design (the service must be awake to say anything).
 - **The Telegram bot in the cloud**: prepared in `web/deploy/bot/render.yaml` and
   `docs/DEPLOY_BOT.md`, not deployed. Open for the owner: a shared secret on the bot backend's
   `/api/internal/source-groups/` (it is `AllowAny`), moving the existing data, and a check of
