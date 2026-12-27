@@ -34,3 +34,20 @@ each says what would trigger doing it.
   written there.
 - **Free disk space on `C:` of the development machine** (99% full during Phase 3). Docker's data
   is on `D:`, but WSL and Windows need room on `C:` and ran into trouble once.
+
+## Hosting (Phase 7)
+
+The free-tier deployment (Vercel + Render + Neon) is prepared: `docs/DEPLOY.md`. What is left:
+
+- **A "waking up" state in the UI.** The first visit after Render's idle sleep waits about a minute;
+  today the page shows its ordinary connection state. A message that says the demo server is waking
+  up would explain it.
+- **Measure it on the real hosts**: the seed over the internet, the first request after a pause
+  (catch-up), `/loads` p95 against Neon. Phase 3's p95 was measured with the database on the same
+  machine; a new connection per request costs more over a network. Record the numbers, or leave
+  the figures out.
+- **Re-read the free tiers' limits before launch**; they change (`docs/DEPLOY.md` lists where).
+- **If the demo ever needs to be always on and fast**: one small VPS running the existing
+  `compose.yaml` needs no code change (Celery included).
+- **The Telegram bot in the cloud** is a separate decision (it touches the bot system): its own
+  database, a paid always-on worker, secrets only in the host's dashboard.

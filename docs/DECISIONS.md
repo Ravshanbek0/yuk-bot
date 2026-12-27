@@ -729,3 +729,85 @@ Round 2, the five weakest things that are still there:
   300 px rail. `.ui-field` and `.ui-search` use `minmax(0, 1fr)`.
 - MapLibre's attribution button is a background image that repeats if its box is made larger than
   the image: enlarge the hit area with a pseudo-element, not the box.
+
+## Hosting on free tiers: Render + Neon + Vercel (groundwork for Phase 7, 2026-12-27)
+
+The owner asked to deploy the demo as a portfolio piece, on free tiers, with Neon for the
+database. Runbook: `docs/DEPLOY.md`. Code and files: `web/render.yaml`, `web/frontend/vercel.json`,
+`apps/ingest/clock.py`, `apps/ingest/middleware.py`, `apps/core/cors.py`.
+
+### What was chosen, and what was rejected
+
+- **Website on Vercel, API on Render, direct calls between them (CORS).** Rejected: proxying `/api`
+  through Vercel rewrites. A proxied request has a time limit (an event stream is a long request),
+  and the API would see Vercel's address instead of the visitor's, which breaks throttling. So the
+  frontend reads `VITE_API_BASE_URL` (`src/lib/api/base.ts`; empty means same origin, as in
+  development) and the API answers only the origins in `CORS_ALLOWED_ORIGINS`.
+- **CORS is 74 lines of our own** (`apps/core/cors.py`), not a package: GET only, a list of exact
+  origins, never credentials, `Vary: Origin`, preflight answered with 204. With an empty list it
+  does nothing, so development is unchanged.
+- **Neon, two addresses.** The app uses the pooled one (`DATABASE_POOLED=true` turns off
+  server-side cursors and prepared statements, which a transaction-mode pooler cannot keep);
+  migrations and seeding use the direct one. `CONN_MAX_AGE=0` by default, so no connection is held
+  against a database that suspends. Render's free Postgres was rejected: it expires after 30 days.
+- **No Celery on Render.** There is no free worker, and Celery beat's schedule (a tick every second)
+  would also keep Neon's compute running day and night. Instead `DEMO_CLOCK=inprocess` runs the
+  same functions (`apps/ingest/live.py`) inside the web process **while at least one stream is
+  open**, and stops a minute after the last viewer. The default stays `celery`, so development,
+  tests and Compose are unchanged.
+- **Catch-up after a pause.** While the clock is stopped nothing expires, so after a day the site
+  would open with every load expired. When the newest demo load is older than
+  `DEMO_STALE_AFTER_SECONDS` (120), the active demo loads are moved forward by that gap
+  (`posted_at`, `expires_at`, `pickup_date` by whole days), under a PostgreSQL advisory lock with
+  the gap measured again inside it, and open pages get a `stream.resync`. Expired history is not
+  moved. It runs from a middleware on `/api/v1/loads…` and `/api/v1/stats…` (at most once in
+  5 s, never on `/health`) and when the clock starts. It only ever touches `source=demo` rows.
+- **The clock has its own thread** so it keeps one database connection while it runs and closes it
+  when it stops or after an error, instead of opening one a second.
+- **Streams are renewed every 10 minutes** (`STREAM_MAX_SECONDS=600`), inside Render's 15-minute
+  idle limit; `STREAM_MAX_CONNECTIONS=30` stays under the free Key Value's 50 connections.
+- **No health-check path and no uptime pinger** on Render: `/health` touches the database.
+
+### Measured (rerun: `make test-backend`, `npm test` in `web/frontend`, the commands in DEPLOY.md)
+
+- 548 backend tests and 234 frontend tests pass; `ruff`, `mypy`, `eslint`, `tsc` and `prettier` are
+  clean. The new tests cover the catch-up (moves only active demo loads, keeps
+  `expires_at > posted_at`, whole-day pickup dates, takes the lock before it updates, a second call
+  moves nothing), the middleware (rate limit, other paths ignored, a failure does not fail the
+  request, off unless `DEMO_CLOCK=inprocess`), the ticks (one thread, connection dropped on error and
+  at the end, restart after stop), CORS (listed, unlisted, preflight, async path), the settings
+  (hosted URL options, pooled flags, bad clock, stale limit) and the frontend's base address.
+- Run for real against the local database with `DEMO_CLOCK=inprocess` (a separate container, with no
+  Celery beat running): after 48 h without a clock, 550 loads were still "active" and 24 of them
+  alive; the first data request moved them and 550 were alive, the newest posted "now". With one
+  stream open, a load was created within the first seconds and two within 35 s, a heartbeat
+  came, and the database saw 0 connections before, 1 while the stream was open and 0 after the
+  clock stopped.
+- `migrate` plus `seed_demo` (the commands from DEPLOY.md, in the production image) on an empty
+  local database: 34 017 loads and 99 places in about 9 s; `loads_load` with its indexes is 24 MB and the
+  whole database 32 MB.
+
+### Not measured, not verified
+
+- Anything against the real Neon, Render or Vercel: no account was touched and no secret used. The
+  seed's time over the internet, Render's wake-up time, the first request after a pause (the catch-up
+  is one `UPDATE` of about 550–700 rows, but not timed over a network), and `/loads` p95 with a
+  database that is not on the same machine (Phase 3's p95 was measured locally).
+- Whether an open event stream counts as traffic for Render's idle timer (its docs name HTTP
+  requests and WebSocket messages only). The 10-minute renewal makes it not matter.
+- That `render.yaml` is accepted by Render: it parses as YAML, and its fields were checked against
+  Render's published reference, but it was not validated by Render.
+- Free-tier limits come from the hosts' published pages; they change. The "17 days" for Neon is
+  100 CU-hours divided by 0.25 CU × 24 h, arithmetic, and the idle site does not run that way.
+
+### Weak points
+
+- The first visit after idle waits about a minute for Render and the UI shows no "waking up" screen
+  (it shows its ordinary connection state). Listed in `docs/LATER.md`.
+- Time is faked on purpose: after a pause the loads look as if they were posted minutes ago. The UI
+  already says the data is a demo, and this device only applies to the demo source.
+- One trap found by running it: a stale limit shorter than the longest gap between two released
+  loads (25 s) made the clock treat its own pause as an idle site and move everything. Startup now
+  refuses a limit under twice `DEMO_DRIP_MAX_SECONDS`.
+- The Telegram bot is not part of this (it is the bot system, hard rule 1). It was asked about
+  separately; see DEPLOY.md, last section.

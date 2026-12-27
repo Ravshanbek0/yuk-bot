@@ -1,0 +1,78 @@
+# Render Blueprint for the API: a free web service and a free Key Value (Redis).
+# The database is Neon and the website is Vercel; both are set up by hand (docs/DEPLOY.md).
+#
+# Paths are relative to the repository root. If the repository holds only the contents of
+# web/, change `rootDir` to `backend` and put this file at the root.
+#
+# No secret is written here. Variables marked `sync: false` are asked for in the Render
+# dashboard when the Blueprint is created.
+
+services:
+  - type: web
+    name: lfm-api
+    runtime: docker
+    plan: free
+    region: frankfurt # next to Neon's eu-central-1
+    rootDir: web/backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    # No healthCheckPath on purpose. /api/v1/health queries the database and Redis, so Render
+    # calling it every few seconds would keep a database that is meant to sleep awake.
+    #
+    # Migrations go through Neon's direct (unpooled) address, the app itself through the
+    # pooled one. `migrate` is a no-op when nothing is new, so every deploy can run it.
+    dockerCommand: >-
+      /bin/sh -c 'DATABASE_URL="$DATABASE_URL_UNPOOLED"
+      python manage.py migrate --noinput &&
+      exec uvicorn config.asgi:application --host 0.0.0.0 --port 10000'
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATA_SOURCE
+        value: demo
+      - key: LOG_LEVEL
+        value: INFO
+
+      # Neon: the pooled address for the app, the direct one for migrations and seeding.
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: DATABASE_POOLED # the pooler does not support server-side cursors
+        value: "true"
+
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: lfm-redis
+          property: connectionString
+
+      # No worker on the free plan: the demo's clock runs inside this process, and only
+      # while someone is watching (apps/ingest/clock.py).
+      - key: DEMO_CLOCK
+        value: inprocess
+      # Free Key Value allows 50 connections; each open live stream holds one.
+      - key: STREAM_MAX_CONNECTIONS
+        value: "30"
+      # A stream is renewed every 10 minutes: a new request inside Render's 15-minute idle
+      # limit, so the service does not go to sleep under a visitor who is watching.
+      - key: STREAM_MAX_SECONDS
+        value: "600"
+      # One proxy (Render's) sits in front of the app: that is where the visitor's address
+      # is read from for throttling.
+      - key: NUM_PROXIES
+        value: "1"
+      # The website's address, e.g. https://lfm.vercel.app (no slash, no path). Comma-separated
+      # for more than one. Until it is set, the browser refuses the API's answers.
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+  - type: keyvalue
+    name: lfm-redis
+    plan: free
+    region: frankfurt # the same region as the web service, or the internal address does not work
+    maxmemoryPolicy: allkeys-lru # the live log and the cache may be evicted, never refused
+    ipAllowList: [] # internal connections only
