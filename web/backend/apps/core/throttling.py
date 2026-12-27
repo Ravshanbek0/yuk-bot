@@ -45,3 +45,9 @@ class HealthThrottle(ScopedThrottle):
     """Health probes run every few seconds; they get a scope that fits that."""
 
     scope = "health"
+
+
+class TelegramThrottle(ScopedThrottle):
+    """Telegram delivers every user's message from a few addresses, so the limit is high."""
+
+    scope = "telegram"

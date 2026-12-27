@@ -14,6 +14,7 @@ urlpatterns = [
     path("api/v1/", include("apps.loads.urls")),
     path("api/v1/", include("apps.geo.urls")),
     path("api/v1/", include("apps.stats.urls")),
+    path("api/v1/", include("apps.tgbot.urls")),
     re_path(r"^api/v1/(?P<rest>.*)$", unknown_endpoint),
 ]
 

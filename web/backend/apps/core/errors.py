@@ -20,6 +20,7 @@ from rest_framework.views import exception_handler as drf_exception_handler
 
 _CODES = {
     400: "bad_request",
+    403: "forbidden",
     404: "not_found",
     405: "method_not_allowed",
     406: "not_acceptable",

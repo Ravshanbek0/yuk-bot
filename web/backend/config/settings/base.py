@@ -1,6 +1,8 @@
 """Settings shared by every environment. What differs lives in dev, prod and test."""
 
+import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 import environ
 from django.core.exceptions import ImproperlyConfigured
@@ -26,6 +28,22 @@ def validate_data_source(value: str) -> str:
         raise ImproperlyConfigured(
             f"DATA_SOURCE={value!r} is not supported. Use one of: {supported}."
         )
+    return value
+
+
+def validate_webhook_secret(value: str) -> str:
+    """Empty switches the Telegram bot off. Telegram allows A-Z a-z 0-9 _ - only."""
+    if value and not re.fullmatch(r"[A-Za-z0-9_-]{16,256}", value):
+        raise ImproperlyConfigured(
+            "TELEGRAM_WEBHOOK_SECRET must be 16 to 256 letters, digits, '_' or '-'."
+        )
+    return value
+
+
+def validate_webapp_url(value: str) -> str:
+    """Telegram opens a Web App only from an https address. Empty means no button."""
+    if value and not (value.startswith("https://") and urlparse(value).hostname):
+        raise ImproperlyConfigured("TELEGRAM_WEBAPP_URL must be an https:// address.")
     return value
 
 
@@ -70,6 +88,7 @@ INSTALLED_APPS = [
     "apps.loads",
     "apps.ingest",
     "apps.stats",
+    "apps.tgbot",
 ]
 
 # No sessions, no auth, no admin: the public site has no accounts, so none of that
@@ -159,6 +178,12 @@ DEMO_CLOCK_GRACE_SECONDS = env.int("DEMO_CLOCK_GRACE_SECONDS", default=60)
 DEMO_STALE_AFTER_SECONDS = env.int("DEMO_STALE_AFTER_SECONDS", default=120)
 validate_stale_limit(DEMO_STALE_AFTER_SECONDS, DEMO_DRIP_MAX_SECONDS)
 
+# The Telegram bot (apps/tgbot). Both empty by default: no secret, no bot; no URL, no Web App
+# button. The bot's own token is never a setting of the server: replies go out as the answer
+# to Telegram's request, so the server never calls Telegram (see apps/tgbot/views.py).
+TELEGRAM_WEBHOOK_SECRET = validate_webhook_secret(env("TELEGRAM_WEBHOOK_SECRET", default=""))
+TELEGRAM_WEBAPP_URL = validate_webapp_url(env("TELEGRAM_WEBAPP_URL", default=""))
+
 # `expires` drops a tick that nobody picked up in time. Without it, a worker that is down for
 # an hour would come back to thousands of stale one-second ticks.
 CELERY_BEAT_SCHEDULE: dict[str, dict[str, object]] = {
@@ -192,6 +217,7 @@ REST_FRAMEWORK = {
         "public": env("THROTTLE_PUBLIC", default="240/min"),
         "stream": env("THROTTLE_STREAM", default="20/min"),
         "health": env("THROTTLE_HEALTH", default="300/min"),
+        "telegram": env("THROTTLE_TELEGRAM", default="600/min"),
     },
     # How many reverse proxies stand in front of the app. 0 means the X-Forwarded-For
     # header is ignored, so a client cannot dodge its limit by forging it. The production

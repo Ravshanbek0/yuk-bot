@@ -91,3 +91,37 @@ def test_the_idle_limit_must_be_longer_than_the_gap_between_two_released_loads()
     assert validate_stale_limit(50, 25) == 50
     with pytest.raises(ImproperlyConfigured, match="at least twice"):
         validate_stale_limit(20, 25)  # the setting I first tried by hand: it fired on its own
+
+
+def test_the_telegram_bot_is_off_unless_it_is_given_a_secret() -> None:
+    from django.conf import settings
+
+    assert settings.TELEGRAM_WEBHOOK_SECRET == ""
+    assert settings.TELEGRAM_WEBAPP_URL == ""
+
+
+@pytest.mark.parametrize("value", ["", "abcdefghijklmnop", "Aa0_-" * 10, "x" * 256])
+def test_a_webhook_secret_telegram_accepts_is_accepted(value: str) -> None:
+    from config.settings.base import validate_webhook_secret
+
+    assert validate_webhook_secret(value) == value
+
+
+@pytest.mark.parametrize(
+    "value", ["short", "x" * 257, "has space in it 123456", "ünïcode-secret-123456", "a+b/c=d" * 4]
+)
+def test_a_webhook_secret_telegram_would_refuse_fails_at_startup(value: str) -> None:
+    from config.settings.base import validate_webhook_secret
+
+    with pytest.raises(ImproperlyConfigured, match="TELEGRAM_WEBHOOK_SECRET"):
+        validate_webhook_secret(value)
+
+
+def test_the_web_app_address_must_be_https_or_empty() -> None:
+    from config.settings.base import validate_webapp_url
+
+    assert validate_webapp_url("") == ""
+    assert validate_webapp_url("https://freight.example.app") == "https://freight.example.app"
+    for bad in ("http://freight.example.app", "freight.example.app", "https://", "ftp://x.app"):
+        with pytest.raises(ImproperlyConfigured, match="TELEGRAM_WEBAPP_URL"):
+            validate_webapp_url(bad)
