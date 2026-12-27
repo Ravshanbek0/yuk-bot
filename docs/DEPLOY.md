@@ -151,6 +151,6 @@ Sources: [Render: deploy for free](https://render.com/docs/free),
 
 ## The Telegram bot
 
-Not part of this deployment, on purpose: it touches the bot system (`CLAUDE.md`, rule 1). If it
-is ever hosted, it needs its **own** database (never this one: the web project must not hold real
-messages), a paid always-on background worker, and its secrets only in that host's dashboard.
+Not part of this deployment, on purpose: it holds real data and is the bot system, which the web
+project must not touch. It has its own guide, its own database and its own (paid) services:
+`docs/DEPLOY_BOT.md`.

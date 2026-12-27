@@ -1,0 +1,111 @@
+# Render Blueprint for the Telegram bot system (the original project: backend, bot, scraper).
+# It only describes how to run those folders as they are; none of their files is changed.
+# Runbook: docs/DEPLOY_BOT.md. Paid: three always-on services, about $7 a month each.
+#
+# Paths are relative to the repository root, so this needs the WHOLE repository (not only web/).
+# Create it as its own Blueprint with the path web/deploy/bot/render.yaml, separate from the
+# website's web/render.yaml.
+#
+# No secret is written here. Variables marked `sync: false` are asked for in the Render
+# dashboard when the Blueprint is created.
+#
+# Why the backend is a private service (no public address): its /api/internal/source-groups/
+# endpoint has no login (AllowAny) and returns the source groups' real names and chat ids. On a
+# public address anyone could read them. Only the bot and the scraper need it, over Render's
+# private network. The cost is no Django admin from a browser; see the runbook.
+
+services:
+  - type: pserv
+    name: yukbot-backend
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    # The Dockerfile has no CMD; docker-compose.yml supplies this command. Two workers instead of
+    # three because the plan has 512 MB of memory (not measured; raise it if the logs show room).
+    dockerCommand: >-
+      /bin/sh -c 'python manage.py migrate --noinput &&
+      python manage.py collectstatic --noinput &&
+      exec gunicorn config.wsgi:application --bind 0.0.0.0:10000 --workers 2'
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: yukbot-backend # the private hostname the bot and scraper use
+      # A NEW, separate database (never the website's). Neon's direct address (no "-pooler"):
+      # the code opens a connection per request and may use server-side cursors, which a
+      # transaction pooler cannot do.
+      - key: DATABASE_URL
+        sync: false
+      # settings.py reads only the host, user, password and name from DATABASE_URL and drops
+      # "?sslmode=require", which Neon needs. libpq reads this variable itself.
+      - key: PGSSLMODE
+        value: require
+      - key: BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+
+  - type: worker
+    name: yukbot-bot
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    rootDir: bot
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    envVars:
+      # Same token as in the backend. Only ONE process may poll a token: stop every other copy of
+      # the bot (your computer, an old server) before this one starts.
+      - key: BOT_TOKEN
+        sync: false
+      # Render cannot join a scheme to a service address, so the private hostname is written out
+      # here. It is the backend's name above and the port its start command listens on.
+      - key: BACKEND_URL
+        value: http://yukbot-backend:10000
+
+  - type: worker
+    name: yukbot-scraper
+    runtime: docker
+    plan: 0.5c-512mb
+    region: frankfurt
+    rootDir: scraper
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    # The Telegram login (phone number and a code) cannot be answered by a background process.
+    # The scraper waits until you have logged in once from the Shell and created session/.ready
+    # (docs/DEPLOY_BOT.md, step 4); after that it starts by itself, also after every redeploy.
+    dockerCommand: >-
+      /bin/sh -c 'while [ ! -f session/.ready ]; do
+      echo "Waiting for the Telegram login. In the Shell: python create_session.py, then touch session/.ready";
+      sleep 60; done; exec python scraper.py'
+    # The session file lives under session/ (scraper.py: session/<TELETHON_SESSION_NAME>). It is a
+    # login to your Telegram account: it must survive redeploys and must never be committed.
+    disk:
+      name: telethon-session
+      mountPath: /app/session
+      sizeGB: 1
+    envVars:
+      - key: TELETHON_API_ID
+        sync: false
+      - key: TELETHON_API_HASH
+        sync: false
+      - key: TELETHON_SESSION_NAME
+        value: scraper_session
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: REPOST_DEDUP_WINDOW_HOURS
+        value: "3"
+      - key: BACKEND_URL
+        value: http://yukbot-backend:10000

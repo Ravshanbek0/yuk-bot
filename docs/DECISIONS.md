@@ -811,3 +811,50 @@ database. Runbook: `docs/DEPLOY.md`. Code and files: `web/render.yaml`, `web/fro
   refuses a limit under twice `DEMO_DRIP_MAX_SECONDS`.
 - The Telegram bot is not part of this (it is the bot system, hard rule 1). It was asked about
   separately; see DEPLOY.md, last section.
+
+## Deploying the bot system on Render (2026-12-27)
+
+The owner asked for the Telegram bot to run on Render too and approved preparing the files.
+Files: `web/deploy/bot/render.yaml` and `docs/DEPLOY_BOT.md`. The folders `backend/`, `bot/` and
+`scraper/` were only read; git shows no change in them, and the bot's database and `.env` were never
+opened.
+
+### What was chosen
+
+- **Three paid services, the folders as they are.** The blueprint builds each folder with its own
+  Dockerfile (`rootDir`) and adds what `docker-compose.yml` supplies: the backend's start command, the
+  environment, and the private address. No overlay settings file, no custom Dockerfile.
+- **The backend is a private service.** Its `/api/internal/source-groups/` is `AllowAny` and lists
+  the real group names; on a public address anyone could read them. The bot and the scraper call
+  it over Render's private network. The cost: no browser admin, the old React dashboard is not
+  deployed. The real fix (a shared secret on that endpoint) is a change in the bot system and was
+  left to the owner's decision.
+- **A separate database, direct Neon address.** `settings.py` drops `?sslmode=require` from
+  `DATABASE_URL`, and Neon needs SSL, so the blueprint sets `PGSSLMODE=require`, which libpq reads.
+  The direct (not pooled) address because the code may use server-side cursors. The website's
+  database is never reused: it must not hold real messages.
+- **The scraper waits for its Telegram login.** `create_session.py` needs a phone number and a
+  code. The start command waits for `session/.ready`, which the owner creates from the Shell after
+  logging in; the session lives on a 1 GB disk mounted at `/app/session` (where `scraper.py`
+  writes it), so it survives redeploys. A new login, not a copy of the old file: the same session
+  in two places gets revoked by Telegram.
+- **Two gunicorn workers, not three** (512 MB plan). A guess, not a measurement.
+- **`BACKEND_URL` is written out** (`http://yukbot-backend:10000`) because a blueprint cannot join
+  a scheme to a service's host; a check in the run below asserts it matches the backend's name and
+  port.
+
+### Measured / checked (rerunnable with the commands in `docs/DEPLOY_BOT.md`)
+
+- The backend image built from a clean `git archive` copy; the blueprint's own command (read out of the
+  YAML) ran against a scratch database: all migrations, gunicorn on 10000 with 2 workers; a second
+  container got 200 and `[]` from the internal address and 400 for a foreign `Host`; with
+  `PGSSLMODE=require` against a server without SSL it failed with "server does not support SSL, but
+  SSL was required", so SSL is requested. The scraper's wait loop printed its message without the
+  marker file and started with it (stand-in script). Everything created was deleted.
+
+### Not checked
+
+- Render accepting the Blueprint, a disk on a worker, the bot and scraper images running (no
+  Telegram or OpenAI contacted), a Telegram login from a data-centre address, Neon with this code,
+  memory use, OpenAI's cost. Prices come from Render's pricing page, not from an invoice.
+- Whether the server the bot runs on today exposes port 8000; no server was contacted.

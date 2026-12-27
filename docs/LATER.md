@@ -49,5 +49,7 @@ The free-tier deployment (Vercel + Render + Neon) is prepared: `docs/DEPLOY.md`.
 - **Re-read the free tiers' limits before launch**; they change (`docs/DEPLOY.md` lists where).
 - **If the demo ever needs to be always on and fast**: one small VPS running the existing
   `compose.yaml` needs no code change (Celery included).
-- **The Telegram bot in the cloud** is a separate decision (it touches the bot system): its own
-  database, a paid always-on worker, secrets only in the host's dashboard.
+- **The Telegram bot in the cloud**: prepared in `web/deploy/bot/render.yaml` and
+  `docs/DEPLOY_BOT.md`, not deployed. Open for the owner: a shared secret on the bot backend's
+  `/api/internal/source-groups/` (it is `AllowAny`), moving the existing data, and a check of
+  whether the current server exposes port 8000.
