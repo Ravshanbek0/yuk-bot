@@ -8,6 +8,12 @@ from django.core.exceptions import ImproperlyConfigured
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 env = environ.Env()
 
+# Who keeps the demo alive. "celery": a worker and a beat process (development, a VPS).
+# "inprocess": the web process itself, and only while someone is watching, so the whole site is
+# one free web service (see docs/DEPLOY.md and the Phase 7 notes in docs/DECISIONS.md).
+SUPPORTED_DEMO_CLOCKS = ("celery", "inprocess")
+
+
 # Sources the ingest layer knows how to read. Only synthetic data exists in this
 # version; a real source is added here later without touching the API or the UI.
 SUPPORTED_DATA_SOURCES = ("demo",)
@@ -23,11 +29,38 @@ def validate_data_source(value: str) -> str:
     return value
 
 
+def validate_stale_limit(stale_after: int, drip_max: int) -> int:
+    """A pause the clock itself makes between two loads must never look like an idle site."""
+    if stale_after < 2 * drip_max:
+        raise ImproperlyConfigured(
+            f"DEMO_STALE_AFTER_SECONDS={stale_after} must be at least twice "
+            f"DEMO_DRIP_MAX_SECONDS ({drip_max}), or a normal gap between two loads "
+            "would be taken for a site that was left idle."
+        )
+    return stale_after
+
+
+def validate_demo_clock(value: str) -> str:
+    if value not in SUPPORTED_DEMO_CLOCKS:
+        supported = ", ".join(SUPPORTED_DEMO_CLOCKS)
+        raise ImproperlyConfigured(
+            f"DEMO_CLOCK={value!r} is not supported. Use one of: {supported}."
+        )
+    return value
+
+
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 DEBUG = False
 ALLOWED_HOSTS: list[str] = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
+# Render names the service's public host in this variable.
+if render_host := env("RENDER_EXTERNAL_HOSTNAME", default=""):
+    ALLOWED_HOSTS.append(render_host)
 
 DATA_SOURCE = validate_data_source(env("DATA_SOURCE", default="demo"))
+DEMO_CLOCK = validate_demo_clock(env("DEMO_CLOCK", default="celery"))
+
+# Origins (scheme and host, no path) whose pages may call this API from a browser.
+CORS_ALLOWED_ORIGINS: list[str] = env.list("CORS_ALLOWED_ORIGINS", default=[])
 
 INSTALLED_APPS = [
     "rest_framework",
@@ -43,7 +76,12 @@ INSTALLED_APPS = [
 # attack surface exists.
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Answers the browser's cross-origin questions when the site and the API are on different
+    # hosts (Vercel and Render). Does nothing while CORS_ALLOWED_ORIGINS is empty.
+    "apps.core.cors.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
+    # Resumes the demo's clock after the site has been idle (only with DEMO_CLOCK=inprocess).
+    "apps.ingest.middleware.DemoCatchUpMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -53,6 +91,16 @@ ASGI_APPLICATION = "config.asgi.application"
 APPEND_SLASH = False
 
 DATABASES = {"default": env.db("DATABASE_URL")}
+# Neon's pooled endpoint (PgBouncer in transaction mode) cannot keep a server-side cursor between
+# statements. Set DATABASE_POOLED=true when DATABASE_URL points at a pooler.
+DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = env.bool("DATABASE_POOLED", default=False)
+if DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"]:
+    # The same pooler may hand each statement to a different server connection, where a
+    # statement prepared earlier does not exist. psycopg prepares after 5 uses by default.
+    DATABASES["default"].setdefault("OPTIONS", {})["prepare_threshold"] = None
+# 0 closes the connection after each request: right for a database that suspends when idle.
+DATABASES["default"]["CONN_MAX_AGE"] = env.int("DATABASE_CONN_MAX_AGE", default=0)
+DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Times are stored in UTC and converted to Asia/Tashkent only for display.
@@ -88,7 +136,9 @@ EVENT_STREAM_KEY = "lfm:events"
 EVENT_STREAM_MAXLEN = 2000
 STREAM_HEARTBEAT_SECONDS = 15
 # Connections are recycled so a stuck one cannot live forever; clients resume seamlessly.
-STREAM_MAX_SECONDS = 900
+# On a host that puts idle services to sleep, a stream that is recycled more often than the idle
+# limit doubles as the visitor's "I am still here" request (Render: 15 minutes, so use 600).
+STREAM_MAX_SECONDS = env.int("STREAM_MAX_SECONDS", default=900)
 STREAM_RETRY_MS = 3000
 # Each open stream is one task and one Redis connection. Past this the server answers 503
 # (with Retry-After) instead of running out of connections for everyone.
@@ -102,6 +152,12 @@ DEMO_DRIP_MIN_SECONDS = env.int("DEMO_DRIP_MIN_SECONDS", default=10)
 DEMO_DRIP_MAX_SECONDS = env.int("DEMO_DRIP_MAX_SECONDS", default=25)
 DEMO_DRIP_LIFETIME_HOURS = (1, 6)
 DEMO_HISTORY_DAYS = 90
+# DEMO_CLOCK=inprocess: the clock stops this long after the last viewer leaves, and when the
+# newest demo load is older than the stale limit the site was idle: its active loads are moved
+# forward in time (apps/ingest/clock.py).
+DEMO_CLOCK_GRACE_SECONDS = env.int("DEMO_CLOCK_GRACE_SECONDS", default=60)
+DEMO_STALE_AFTER_SECONDS = env.int("DEMO_STALE_AFTER_SECONDS", default=120)
+validate_stale_limit(DEMO_STALE_AFTER_SECONDS, DEMO_DRIP_MAX_SECONDS)
 
 # `expires` drops a tick that nobody picked up in time. Without it, a worker that is down for
 # an hour would come back to thousands of stale one-second ticks.

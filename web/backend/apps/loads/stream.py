@@ -25,6 +25,7 @@ import redis.asyncio as aioredis
 from django.conf import settings
 from redis.exceptions import RedisError
 
+from apps.ingest import clock
 from apps.loads.events import STREAM_RESYNC
 
 logger = logging.getLogger(__name__)
@@ -86,6 +87,10 @@ async def event_stream(last_event_id: str | None) -> AsyncIterator[str]:
                 yield format_event(STREAM_RESYNC, body, newest_id)
             else:
                 position = last_event_id
+
+        # With DEMO_CLOCK=inprocess the demo only moves while someone watches. Started after the
+        # position above is fixed, so anything the clock announces reaches this stream.
+        clock.ensure_running(open_streams)
 
         while (remaining := deadline - loop.time()) > 0:
             wait_ms = max(1, int(min(heartbeat, remaining) * 1000))
