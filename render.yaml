@@ -23,10 +23,9 @@ services:
     #
     # Migrations go through Neon's direct (unpooled) address, the app itself through the
     # pooled one. `migrate` is a no-op when nothing is new, so every deploy can run it.
-    dockerCommand: >-
-      /bin/sh -c 'DATABASE_URL="$DATABASE_URL_UNPOOLED"
-      python manage.py migrate --noinput &&
-      exec uvicorn config.asgi:application --host 0.0.0.0 --port 10000'
+    # The steps are in web/backend/start.sh and the command has no quotes on purpose: an inline
+    # `/bin/sh -c '...'` here exited with status 127 on Render.
+    dockerCommand: sh start.sh
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: config.settings.prod

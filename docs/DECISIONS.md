@@ -951,3 +951,23 @@ group names, so they stay ignored.
 
 Not checked: that Render accepts the file from the root (it parsed as YAML before and after the move;
 Render itself was never contacted).
+
+## The API's start command moved into a script (2026-12-27)
+
+The first real deploy on Render built the image and then exited at start with status 127 and
+`/bin/sh: 1: DATABASE_URL="$DATABASE_URL_UNPOOLED" python manage.py migrate ... --port 10000: not found`:
+Render did not run the inline `dockerCommand: /bin/sh -c '...'` as written but took the whole
+quoted string as one command name. I did not find out exactly how Render wraps the command (its
+documentation does not say), so instead of guessing at quoting the command is now `sh start.sh`:
+no quotes, nothing to misparse. `web/backend/start.sh` runs `migrate` through
+`DATABASE_URL_UNPOOLED`, then `exec`s uvicorn on `$PORT` (10000 if unset). It stops with a clear
+message if `DATABASE_URL_UNPOOLED` is missing. `.gitattributes` already forces LF on `*.sh`.
+
+Checked locally: the image was built from `web/backend` and `sh start.sh` run with
+`config.settings.prod` against the local dev database: `migrate` ran ("No migrations to apply"),
+uvicorn started as process 1 on port 10000, `/api/v1/health` returned 200 with database and Redis
+`ok`, `/api/v1/loads` 200, and `docker stop` ended it in 1 s (it receives SIGTERM, so the `exec`
+works). Not checked: that Render now runs `sh start.sh` correctly. It is the same kind of command
+Render documents for other runtimes, but this is the first deploy and Render was not driven from
+here; its next log is the test. The first `docker run` of this check failed on my side (the prod
+settings reject a short `DJANGO_SECRET_KEY`; Render generates a long one).
