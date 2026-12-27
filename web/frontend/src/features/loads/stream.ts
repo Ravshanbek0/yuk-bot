@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { apiUrl } from "../../lib/api/base";
 import type { Load } from "../../lib/domain";
 import type { ConnectionState } from "../../ui/Feedback";
 
@@ -126,7 +127,7 @@ export function useLoadStream(
       const query = lastId
         ? `?format=sse&last_event_id=${encodeURIComponent(lastId)}`
         : "?format=sse";
-      const next = new EventSource(`${STREAM_PATH}${query}`);
+      const next = new EventSource(apiUrl(`${STREAM_PATH}${query}`));
       source = next;
 
       next.onopen = () => {
