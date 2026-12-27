@@ -931,3 +931,23 @@ the first. Code: `web/backend/apps/tgbot/`. The old bot folders were not touched
   tells the owner to wake the service before showing the bot to anyone.
 - The Web App opening the site inside Telegram (the site was not built or tested for that frame:
   no theme or safe-area handling).
+
+## The website's Blueprint moved to the repository root (2026-12-27)
+
+The owner pushed the repository to GitHub and Render's "New > Blueprint" did not show
+`web/render.yaml`. Render looks for `render.yaml` at the repository root by default; a custom
+"Blueprint Path" exists since February 2026 (Render's changelog), but the owner could not find it, and
+I did not see their screen. So the file was moved with `git mv` to `render.yaml` at the root. Its
+paths were already relative to the root, so its content did not change apart from the header comment.
+The bot system's Blueprint stays at `web/deploy/bot/render.yaml` (a separate Blueprint, created with
+its own path). `docs/DEPLOY.md`, `CLAUDE.md` and the bot Blueprint's comment now name the new place.
+
+Same day, the owner decided to keep the repository **public** after being told it looked public (they
+had said private before). History was scanned first: no `.env`, `*.session`, `db.sqlite3`, key files,
+bot-token-shaped strings, Neon hosts or inline database passwords in any of the 28 commits, and the
+three ignored bot files never entered a commit. `docs/DEPLOY.md` section 1 says so and tells whoever
+pushes next to re-scan. The three files in the working tree still hold a plaintext password and real
+group names, so they stay ignored.
+
+Not checked: that Render accepts the file from the root (it parsed as YAML before and after the move;
+Render itself was never contacted).

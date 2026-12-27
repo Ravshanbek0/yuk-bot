@@ -4,7 +4,7 @@
 #
 # Paths are relative to the repository root, so this needs the WHOLE repository (not only web/).
 # Create it as its own Blueprint with the path web/deploy/bot/render.yaml, separate from the
-# website's web/render.yaml.
+# website's render.yaml at the repository root.
 #
 # No secret is written here. Variables marked `sync: false` are asked for in the Render
 # dashboard when the Blueprint is created.

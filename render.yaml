@@ -1,8 +1,9 @@
 # Render Blueprint for the API: a free web service and a free Key Value (Redis).
 # The database is Neon and the website is Vercel; both are set up by hand (docs/DEPLOY.md).
 #
-# Paths are relative to the repository root. If the repository holds only the contents of
-# web/, change `rootDir` to `backend` and put this file at the root.
+# This file sits at the repository root on purpose: Render looks for `render.yaml` there when
+# a Blueprint is created, so no custom Blueprint path is needed. Paths below are relative to
+# the root. If the repository holds only the contents of web/, change `rootDir` to `backend`.
 #
 # No secret is written here. Variables marked `sync: false` are asked for in the Render
 # dashboard when the Blueprint is created.

@@ -27,16 +27,18 @@ only into the dashboards and, for step 2, into your own shell.
 
 ## 1. The code on GitHub (private)
 
-Render and Vercel deploy from a Git host. The repository holds the bot system too, and
-`CLAUDE.md` says it must not be public until the three bot files named at the end of
-`.gitignore` are cleaned. They are git-ignored and were never committed, but keep the
-repository **private**. Both Render and Vercel can read a private repository once you let their
-GitHub app see it.
+Render and Vercel deploy from a Git host. The repository is `Ravshanbek0/yuk-bot` on GitHub and
+holds the bot system too. The owner chose to keep it **public**. The three bot files named at the
+end of `.gitignore` (a plaintext password, real group names) were never committed and must stay
+git-ignored; the whole history was scanned for secrets before the first push. Re-scan new commits
+before each push. Render and Vercel both need their GitHub app to be allowed to see the
+repository (Render: Account Settings, GitHub; Vercel: Add GitHub Account or Configure).
 
-Pushing is your decision; Claude does not push. Two layouts work:
+Two layouts work:
 
-- **The whole repository** (this one): paths below are as written.
-- **Only `web/` as its own repository** (a clean portfolio repo): in `web/render.yaml` change
+- **The whole repository** (this one): paths below are as written. The website's Blueprint is
+  `render.yaml` at the repository root, which is where Render looks by default.
+- **Only `web/` as its own repository** (a clean portfolio repo): in `render.yaml` change
   `rootDir: web/backend` to `rootDir: backend`, and the Vercel root directory is `frontend`.
 
 ## 2. Create the tables and the demo data (once, from your machine)
@@ -58,8 +60,11 @@ rebuilds it around the current time.
 ## 3. The API on Render
 
 1. Dashboard → New → **Blueprint** → pick the repository.
-2. Blueprint path: `web/render.yaml` (Render added custom Blueprint paths in February 2026; if
-   your dashboard has no such field, use the second layout in step 1).
+2. Leave the **Blueprint Path** field empty: the default is `render.yaml` at the repository root,
+   and that is where this file is. (Render has allowed other paths since February 2026, but the
+   file used to live in `web/` and Render did not show it, so it was moved to the root.) If the
+   repository itself is not in the list, Render's GitHub app cannot see it yet: allow it in
+   Render's account settings, GitHub section.
 3. Render asks for the variables marked `sync: false`:
    - `DATABASE_URL`: Neon's **pooled** address (has `-pooler`).
    - `DATABASE_URL_UNPOOLED`: Neon's direct address.
