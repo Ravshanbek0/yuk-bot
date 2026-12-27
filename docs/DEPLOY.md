@@ -41,10 +41,19 @@ Two layouts work:
 - **Only `web/` as its own repository** (a clean portfolio repo): in `render.yaml` change
   `rootDir: web/backend` to `rootDir: backend`, and the Vercel root directory is `frontend`.
 
-## 2. Create the tables and the demo data (once, from your machine)
+## 2. The tables and the demo data (the API creates them when it starts)
 
-Render has no shell on the free plan, so seed the database from your computer, through Neon's
-**direct** address (the one without `-pooler`). From `web/`, in PowerShell:
+**You do not need to do anything here.** The Blueprint sets `SEED_DEMO_ON_START=true`, so each
+time the API starts, `web/backend/start.sh` runs `migrate` and then `seed_demo` through
+`DATABASE_URL_UNPOOLED`. On an empty database the first start fills it; every later start prints
+"Demo data is already there" and goes on. The database password never leaves Render. The log
+line to look for is `Demo data ready in … s`. Run locally on an empty database under a 512 MB
+memory limit (the free plan's), it took 20 s and the container's peak memory was 214 MB; the
+time on Render and Neon was **not measured**. A failed seed does not stop the API: it starts
+empty and the log says `seed_demo failed`.
+
+By hand, from your computer, is still possible (for example for `--days 30` or `--reset`), through
+Neon's **direct** address (the one without `-pooler`). From `web/`, in PowerShell:
 
 ```powershell
 docker build -t lfm-seed backend

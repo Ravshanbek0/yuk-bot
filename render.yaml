@@ -33,6 +33,10 @@ services:
         generateValue: true
       - key: DATA_SOURCE
         value: demo
+      # Fill an empty database with the demo data when the service starts (backend/start.sh).
+      # Does nothing once the data is there.
+      - key: SEED_DEMO_ON_START
+        value: "true"
       - key: LOG_LEVEL
         value: INFO
 

@@ -971,3 +971,24 @@ works). Not checked: that Render now runs `sh start.sh` correctly. It is the sam
 Render documents for other runtimes, but this is the first deploy and Render was not driven from
 here; its next log is the test. The first `docker run` of this check failed on my side (the prod
 settings reject a short `DJANGO_SECRET_KEY`; Render generates a long one).
+
+## The API fills an empty database when it starts (2026-12-27)
+
+After the deploy went live, `/api/v1/stats/overview` showed 0 loads and `/locations` was empty:
+the tables existed (the deploy runs `migrate`) but the demo data was never loaded, and the owner
+could not get the manual `seed_demo` run from their computer to land in the right database (one
+attempt had also built the image from the old bot's `backend/` folder instead of `web/backend`).
+Asking for the Neon password again was not an option, so `web/backend/start.sh` now runs
+`seed_demo` after `migrate` when `SEED_DEMO_ON_START=true` (set in `render.yaml`). The command
+was already idempotent: with data present it prints "already there" and returns.
+
+Choices: it runs **before** the server starts, because the in-process demo clock moves loads
+forward on requests and must not do that while they are being created; a failure is logged and the
+API starts empty rather than the whole service staying down; the manual command stays documented.
+
+Checked locally with the production settings, an empty database and `--memory=512m` (the free
+plan's limit): 33 907 loads in 20.3 s, `stats/overview` 492 active loads, `/locations` and
+`/loads` filled, container peak memory 214 MB (cgroup `memory.peak`); a restart did not seed
+again ("already there", server up in about 3 s). Not checked: the time on Render and Neon (same
+region, so probably shorter than the owner's laptop, but not measured), and how long Render waits
+for the port to open while the seed runs.

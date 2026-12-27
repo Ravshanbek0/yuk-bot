@@ -14,5 +14,16 @@ set -e
 
 DATABASE_URL="$DATABASE_URL_UNPOOLED" python manage.py migrate --noinput
 
+# Optional (SEED_DEMO_ON_START=true, set in render.yaml): fill an empty database with the
+# synthetic demo dataset. Render has no shell on the free plan, and this way the database
+# password never has to leave Render. `seed_demo` changes nothing when the data is already
+# there, so it is safe on every start. It runs BEFORE the server starts on purpose: the demo
+# clock must not shift loads while they are still being created. If it fails, the API still
+# starts (empty) and the log says why, instead of the whole service being down.
+if [ "${SEED_DEMO_ON_START:-}" = "true" ]; then
+    DATABASE_URL="$DATABASE_URL_UNPOOLED" python manage.py seed_demo \
+        || echo "seed_demo failed (exit $?); starting without demo data"
+fi
+
 # Render sets PORT (10000 by default) and expects the service to listen on it.
 exec uvicorn config.asgi:application --host 0.0.0.0 --port "${PORT:-10000}"
